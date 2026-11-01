@@ -170,6 +170,8 @@ Không được ghi “đã kiểm tra thành công” nếu lệnh tương ứn
 
 **Sửa vị trí/viền intro ngày 2026-10-27:** giữ đúng tỉ lệ video và căn giữa; làm sạch viền logo PNG/ICO/sidebar, giữ mắt trắng. Đã đo tâm logo trên screenshot Launcher 1440×900 là `(720; 450,5)` và xác minh pixel trắng chỉ còn ở mắt. Build qua, executable thật đã kiểm tra; dữ liệu QA được khôi phục theo hash.
 
+**Thay intro ngày 2026-11-01 (1.0.9):** dùng video Seedance người dùng tạo (5 giây). Chuyển sang H.264 full range, AAC im lặng, nền kéo về #000000, tăng nét (CAS); timeout intro 4→6 giây; overlay intro nền đen. Build 0 warning, test 28/28 và 36/36 qua; người dùng đã xem trên Launcher thật và duyệt. Ảnh/video thử nghiệm không dùng trong `images/logo` đã chuyển vào Thùng rác.
+
 **Công việc:**
 
 1. Màn hình danh sách game và trạng thái.

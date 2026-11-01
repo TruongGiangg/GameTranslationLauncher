@@ -94,7 +94,8 @@ public partial class MainWindow : Window
             StartupVideo.Source = new Uri(System.IO.Path.Combine(
                 AppContext.BaseDirectory, "Resources", "Media", "tg-dragon-intro.mp4"));
             StartupVideo.Play();
-            var completed = await Task.WhenAny(completion.Task, Task.Delay(TimeSpan.FromSeconds(4)));
+            // Intro clip is 5 s; the extra second covers decoder start-up before MediaEnded.
+            var completed = await Task.WhenAny(completion.Task, Task.Delay(TimeSpan.FromSeconds(6)));
             return completed == completion.Task && await completion.Task;
         }
         finally
