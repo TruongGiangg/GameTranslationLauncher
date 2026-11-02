@@ -100,11 +100,10 @@
                                                                   Content="{Binding SelectionBoxItem, RelativeSource={RelativeSource AncestorType=ComboBox}}"
                                                                   ContentTemplate="{Binding SelectionBoxItemTemplate, RelativeSource={RelativeSource AncestorType=ComboBox}}"
                                                                   ContentTemplateSelector="{Binding ItemTemplateSelector, RelativeSource={RelativeSource AncestorType=ComboBox}}" />
-                                                <Path HorizontalAlignment="Right"
+                                                <materialDesign:PackIcon Kind="ChevronDown" Width="18" Height="18" HorizontalAlignment="Right"
                                                       Margin="0,0,12,0"
                                                       VerticalAlignment="Center"
-                                                      Fill="{DynamicResource BrushTextMuted}"
-                                                      Data="M 0 0 L 9 0 L 4.5 5.5 Z" />
+                                                      Foreground="{DynamicResource BrushTextMuted}" />
                                             </Grid>
                                         </Border>
                                     </ControlTemplate>
@@ -133,8 +132,8 @@
         </Style>
 
         <Style x:Key="SettingsCloseButton" TargetType="Button">
-            <Setter Property="Width" Value="34" />
-            <Setter Property="Height" Value="34" />
+            <Setter Property="Width" Value="36" />
+            <Setter Property="Height" Value="36" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderBrush" Value="Transparent" />
@@ -222,7 +221,7 @@
                         VerticalAlignment="Center"
                         ToolTip="{Binding Settings.Text.CloseLabel}"
                         automation:AutomationProperties.Name="Đóng cài đặt">
-                    <TextBlock Text="×" FontSize="20" FontWeight="Light" />
+                    <materialDesign:PackIcon Kind="Close" Width="20" Height="20" />
                 </Button>
             </Grid>
 
@@ -262,7 +261,7 @@
                                                     automation:AutomationProperties.Name="Chọn tiếng Việt">
                                                 <Button.Style>
                                                     <Style TargetType="Button" BasedOn="{StaticResource ChoiceButton}">
-                                                        <Setter Property="Margin" Value="0,0,7,0" />
+                                                        <Setter Property="Margin" Value="0,0,8,0" />
                                                         <Style.Triggers>
                                                             <DataTrigger Binding="{Binding Settings.IsVietnameseSelected}" Value="True">
                                                                 <Setter Property="Background" Value="{DynamicResource BrushAccent}" />
@@ -403,7 +402,7 @@
                                            Foreground="{DynamicResource BrushTextMuted}"
                                            FontSize="10.5" />
                                 <StackPanel Orientation="Horizontal">
-                                    <Button Width="48" Height="36" Padding="0" Margin="0,0,7,0" Command="{Binding Settings.OpenFacebookCommand}" Style="{StaticResource SecondaryActionButton}" ToolTip="Facebook" automation:AutomationProperties.Name="Mở Facebook">
+                                    <Button Width="48" Height="36" Padding="0" Margin="0,0,8,0" Command="{Binding Settings.OpenFacebookCommand}" Style="{StaticResource SecondaryActionButton}" ToolTip="Facebook" automation:AutomationProperties.Name="Mở Facebook">
                                         <materialDesign:PackIcon Kind="Facebook"
                                                                 Width="20"
                                                                 Height="20"
@@ -411,7 +410,7 @@
                                                                 VerticalAlignment="Center"
                                                                 Foreground="{DynamicResource BrushTextPrimary}" />
                                     </Button>
-                                    <Button Width="48" Height="36" Padding="0" Margin="0,0,7,0" Command="{Binding Settings.OpenInstagramCommand}" Style="{StaticResource SecondaryActionButton}" ToolTip="Instagram" automation:AutomationProperties.Name="Mở Instagram">
+                                    <Button Width="48" Height="36" Padding="0" Margin="0,0,8,0" Command="{Binding Settings.OpenInstagramCommand}" Style="{StaticResource SecondaryActionButton}" ToolTip="Instagram" automation:AutomationProperties.Name="Mở Instagram">
                                         <materialDesign:PackIcon Kind="Instagram"
                                                                 Width="20"
                                                                 Height="20"
@@ -463,15 +462,15 @@
                                     <TextBlock Text="{Binding Settings.Text.ReportTypeLabel}" Foreground="{DynamicResource BrushTextMuted}" FontSize="10.5" />
                                     <StackPanel Margin="0,7,0,0" Orientation="Horizontal">
                                         <Button Command="{Binding Settings.Report.SelectBugReportCommand}" ToolTip="{Binding Settings.Text.ReportBugLabel}" automation:AutomationProperties.Name="Loại báo lỗi">
-                                            <TextBlock Text="!" FontWeight="Bold" />
-                                            <Button.Style><Style TargetType="Button" BasedOn="{StaticResource ReportTypeButton}"><Setter Property="Margin" Value="0,0,6,0" /><Style.Triggers><DataTrigger Binding="{Binding Settings.Report.IsBugReportSelected}" Value="True"><Setter Property="Background" Value="{DynamicResource BrushAccent}" /><Setter Property="BorderBrush" Value="{DynamicResource BrushAccent}" /><Setter Property="Foreground" Value="{DynamicResource BrushButtonPrimaryForeground}" /></DataTrigger></Style.Triggers></Style></Button.Style>
+                                            <materialDesign:PackIcon Kind="BugOutline" Width="18" Height="18" />
+<Button.Style><Style TargetType="Button" BasedOn="{StaticResource ReportTypeButton}"><Setter Property="Margin" Value="0,0,8,0" /><Style.Triggers><DataTrigger Binding="{Binding Settings.Report.IsBugReportSelected}" Value="True"><Setter Property="Background" Value="{DynamicResource BrushAccent}" /><Setter Property="BorderBrush" Value="{DynamicResource BrushAccent}" /><Setter Property="Foreground" Value="{DynamicResource BrushButtonPrimaryForeground}" /></DataTrigger></Style.Triggers></Style></Button.Style>
                                         </Button>
                                         <Button Command="{Binding Settings.Report.SelectUpdateReportCommand}" ToolTip="{Binding Settings.Text.ReportUpdateLabel}" automation:AutomationProperties.Name="Loại yêu cầu cập nhật">
-                                            <TextBlock Text="↻" FontSize="16" />
-                                            <Button.Style><Style TargetType="Button" BasedOn="{StaticResource ReportTypeButton}"><Setter Property="Margin" Value="0,0,6,0" /><Style.Triggers><DataTrigger Binding="{Binding Settings.Report.IsUpdateReportSelected}" Value="True"><Setter Property="Background" Value="{DynamicResource BrushAccent}" /><Setter Property="BorderBrush" Value="{DynamicResource BrushAccent}" /><Setter Property="Foreground" Value="{DynamicResource BrushButtonPrimaryForeground}" /></DataTrigger></Style.Triggers></Style></Button.Style>
+                                            <materialDesign:PackIcon Kind="Update" Width="18" Height="18" />
+                                            <Button.Style><Style TargetType="Button" BasedOn="{StaticResource ReportTypeButton}"><Setter Property="Margin" Value="0,0,8,0" /><Style.Triggers><DataTrigger Binding="{Binding Settings.Report.IsUpdateReportSelected}" Value="True"><Setter Property="Background" Value="{DynamicResource BrushAccent}" /><Setter Property="BorderBrush" Value="{DynamicResource BrushAccent}" /><Setter Property="Foreground" Value="{DynamicResource BrushButtonPrimaryForeground}" /></DataTrigger></Style.Triggers></Style></Button.Style>
                                         </Button>
                                         <Button Command="{Binding Settings.Report.SelectRequestReportCommand}" ToolTip="{Binding Settings.Text.ReportRequestLabel}" automation:AutomationProperties.Name="Loại yêu cầu Việt hóa">
-                                            <TextBlock Text="＋" FontSize="16" />
+                                            <materialDesign:PackIcon Kind="Plus" Width="18" Height="18" />
                                             <Button.Style><Style TargetType="Button" BasedOn="{StaticResource ReportTypeButton}"><Style.Triggers><DataTrigger Binding="{Binding Settings.Report.IsRequestReportSelected}" Value="True"><Setter Property="Background" Value="{DynamicResource BrushAccent}" /><Setter Property="BorderBrush" Value="{DynamicResource BrushAccent}" /><Setter Property="Foreground" Value="{DynamicResource BrushButtonPrimaryForeground}" /></DataTrigger></Style.Triggers></Style></Button.Style>
                                         </Button>
                                     </StackPanel>

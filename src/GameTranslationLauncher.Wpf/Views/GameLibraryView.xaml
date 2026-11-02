@@ -39,9 +39,12 @@
                 </Style>
             </Grid.Style>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="168" />
+                <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
+            <Grid.InputBindings>
+                <KeyBinding Key="B" Modifiers="Control" Command="{Binding Browse.ToggleExpandCommand}" />
+            </Grid.InputBindings>
 
         <controls:GlassBorder Grid.Column="0"
                               Panel.ZIndex="1"
@@ -50,15 +53,58 @@
                               BorderBrush="{DynamicResource BrushSidebarBorder}"
                               BorderThickness="{DynamicResource SidebarBorderThickness}"
                               CornerRadius="{DynamicResource RadiusSidebar}">
+            <!-- Collapsed 224 (one column) / expanded 520 (three columns, filters and sort). -->
+            <controls:GlassBorder.Style>
+                <Style TargetType="controls:GlassBorder">
+                    <Setter Property="Width" Value="224" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Browse.IsExpanded}" Value="True">
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Width" To="520" Duration="0:0:0.28">
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                            <DataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Width" To="224" Duration="0:0:0.28">
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.ExitActions>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </controls:GlassBorder.Style>
             <Grid Margin="0,22,0,18">
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <StackPanel HorizontalAlignment="Center" Margin="0,0,0,22">
+                <!-- Logo (centred when collapsed) + library title (expanded only). -->
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="HorizontalAlignment" Value="Center" />
+                            <Setter Property="Margin" Value="0,0,0,18" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Browse.IsExpanded}" Value="True">
+                                    <Setter Property="HorizontalAlignment" Value="Left" />
+                                    <Setter Property="Margin" Value="18,0,0,14" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
                     <Border Width="68"
                             Height="68"
                             ClipToBounds="True"
@@ -69,60 +115,173 @@
                                Source="/Resources/tg-minimal-logo-red.png"
                                Stretch="Fill" />
                     </Border>
+                    <StackPanel Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                Visibility="{Binding Browse.IsExpanded, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource BrushTextPrimary}"
+                                   Text="{Binding Browse.Text.Title}" />
+                        <TextBlock Margin="0,2,0,0"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource BrushTextMuted}"
+                                   Text="{Binding Browse.Summary}" />
+                    </StackPanel>
                 </StackPanel>
 
-                <Border Grid.Row="1"
-                        Height="32"
-                        Margin="16,0,16,14"
-                        Background="{DynamicResource BrushPanel}"
-                        BorderBrush="{DynamicResource BrushBorder}"
-                        BorderThickness="1"
-                        CornerRadius="8">
-                    <Grid>
-                        <materialDesign:PackIcon Kind="Magnify"
+                <!-- Search box + expand/collapse button. -->
+                <Grid Grid.Row="1" Margin="16,0,16,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border Height="32"
+                            Background="{DynamicResource BrushPanel}"
+                            BorderBrush="{DynamicResource BrushBorder}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                        <Grid>
+                            <materialDesign:PackIcon Kind="Magnify"
+                                                     Width="18"
+                                                     Height="18"
+                                                     Margin="8,0,0,0"
+                                                     HorizontalAlignment="Left"
+                                                     VerticalAlignment="Center"
+                                                     Foreground="{DynamicResource BrushTextMuted}"
+                                                     IsHitTestVisible="False" />
+                            <TextBox x:Name="GameSearchBox"
+                                     Margin="31,0,8,0"
+                                     Padding="0"
+                                     VerticalContentAlignment="Center"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Foreground="{DynamicResource BrushTextPrimary}"
+                                     CaretBrush="{DynamicResource BrushTextPrimary}"
+                                     FontSize="11"
+                                     Text="{Binding GameSearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="{Binding SearchGamesPlaceholder}"
+                                     controls:GameListKeyboard.List="{Binding ElementName=GameList}" />
+                            <TextBlock Margin="31,0,8,0"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource BrushTextMuted}"
+                                       FontSize="11"
+                                       IsHitTestVisible="False"
+                                       Text="{Binding SearchGamesPlaceholder}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, ElementName=GameSearchBox}" Value="">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </Border>
+                    <Button Grid.Column="1"
+                            Margin="6,0,0,0"
+                            Style="{StaticResource SidebarExpandButton}"
+                            Command="{Binding Browse.ToggleExpandCommand}"
+                            ToolTip="{Binding Browse.ToggleTooltip}"
+                            AutomationProperties.Name="{Binding Browse.ToggleTooltip}">
+                        <materialDesign:PackIcon Kind="DockLeft"
                                                  Width="18"
                                                  Height="18"
-                                                 Margin="8,0,0,0"
-                                                 HorizontalAlignment="Left"
-                                                 VerticalAlignment="Center"
-                                                 Foreground="{DynamicResource BrushTextMuted}"
-                                                 IsHitTestVisible="False" />
-                        <TextBox x:Name="GameSearchBox"
-                                 Margin="31,0,8,0"
-                                 Padding="0"
-                                 VerticalContentAlignment="Center"
-                                 Background="Transparent"
-                                 BorderThickness="0"
-                                 Foreground="{DynamicResource BrushTextPrimary}"
-                                 CaretBrush="{DynamicResource BrushTextPrimary}"
-                                 FontSize="11"
-                                 Text="{Binding GameSearchQuery, UpdateSourceTrigger=PropertyChanged}"
-                                 ToolTip="{Binding SearchGamesPlaceholder}" />
-                        <TextBlock Margin="31,0,8,0"
-                                   VerticalAlignment="Center"
-                                   Foreground="{DynamicResource BrushTextMuted}"
+                                                 Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    </Button>
+                </Grid>
+
+                <!-- Filters, result count and sort: expanded only. -->
+                <StackPanel Grid.Row="2"
+                            Margin="18,0,18,6"
+                            Visibility="{Binding Browse.IsExpanded, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <ItemsControl ItemsSource="{Binding Browse.Filters}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Margin="0,0,6,6" Style="{StaticResource LibraryChipButton}" Command="{Binding SelectCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Label}" />
+                                        <TextBlock Margin="5,0,0,0" Opacity="0.7" Text="{Binding Count}" />
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <DockPanel Margin="0,2,0,0">
+                        <ItemsControl DockPanel.Dock="Right" ItemsSource="{Binding Browse.Sorts}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Margin="4,0,0,0" Style="{StaticResource LibrarySortButton}" Command="{Binding SelectCommand}" Content="{Binding Label}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock VerticalAlignment="Center"
                                    FontSize="11"
-                                   IsHitTestVisible="False"
-                                   Text="{Binding SearchGamesPlaceholder}">
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Setter Property="Visibility" Value="Collapsed" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Text, ElementName=GameSearchBox}" Value="">
-                                            <Setter Property="Visibility" Value="Visible" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
-                    </Grid>
+                                   Foreground="{DynamicResource BrushTextMuted}"
+                                   Text="{Binding Browse.ResultCount}" />
+                    </DockPanel>
+                </StackPanel>
+
+                <!-- Collapsed with an active filter: say so, and let the user clear it. -->
+                <Border Grid.Row="3"
+                        Margin="16,0,16,10"
+                        Padding="9,5"
+                        CornerRadius="8"
+                        Background="#1FE74343"
+                        BorderBrush="#55E74343"
+                        BorderThickness="1">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding Browse.HasActiveFilter}" Value="True" />
+                                        <Condition Binding="{Binding Browse.IsExpanded}" Value="False" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right"
+                                Style="{StaticResource SidebarIconButton}"
+                                Width="18"
+                                Height="18"
+                                Command="{Binding Browse.ClearFilterCommand}">
+                            <materialDesign:PackIcon Kind="Close" Width="12" Height="12" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        </Button>
+                        <TextBlock VerticalAlignment="Center"
+                                   FontSize="10.5"
+                                   Foreground="{DynamicResource BrushTextPrimary}"
+                                   Text="{Binding Browse.ActiveFilterLabel}"
+                                   TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
                 </Border>
 
-                <Grid Grid.Row="2">
-                    <ListBox ItemsSource="{Binding FilteredGames}"
+                <Grid Grid.Row="4">
+                    <!-- Not virtualized: a sidebar of a few hundred games is cheap, and a real (not estimated)
+                         extent is what lets the wheel reach the last game. -->
+                    <ListBox x:Name="GameList"
+                             Padding="11,0"
+                             ItemsSource="{Binding FilteredGames}"
                              SelectedItem="{Binding SelectedGame, Mode=TwoWay}"
+                             TextSearch.TextPath="DisplayName"
                              ItemContainerStyle="{StaticResource GameNavigationListBoxItem}"
-                             HorizontalContentAlignment="Center"
+                             HorizontalContentAlignment="Stretch"
                              Background="Transparent"
                              BorderThickness="0"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
@@ -131,27 +290,79 @@
                              ScrollViewer.PanningDeceleration="0.0015"
                              ScrollViewer.PanningRatio="1"
                              IsManipulationEnabled="True"
-                             VirtualizingPanel.ScrollUnit="Pixel"
-                             VirtualizingPanel.VirtualizationMode="Recycling"
-                             controls:SmoothWheelScroll.IsEnabled="True">
+                             ScrollViewer.CanContentScroll="False"
+                             controls:SmoothWheelScroll.IsEnabled="True"
+                             controls:ScrollEdgeFade.IsEnabled="True">
+                        <!-- With grouping, ItemsPanel lays out the games inside each group (1 or 3 columns)
+                             and GroupStyle.Panel stacks the groups. -->
                         <ListBox.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <VirtualizingStackPanel HorizontalAlignment="Center" />
+                                <UniformGrid VerticalAlignment="Top" Columns="{Binding DataContext.Browse.Columns, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                             </ItemsPanelTemplate>
                         </ListBox.ItemsPanel>
+                        <ListBox.GroupStyle>
+                            <GroupStyle>
+                                <GroupStyle.Panel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel />
+                                    </ItemsPanelTemplate>
+                                </GroupStyle.Panel>
+                                <GroupStyle.HeaderTemplate>
+                                    <DataTemplate>
+                                        <DockPanel Margin="7,6,7,8">
+                                            <DockPanel.Style>
+                                                <Style TargetType="DockPanel">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Name}" Value="-1">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </DockPanel.Style>
+                                            <TextBlock DockPanel.Dock="Right"
+                                                       FontSize="10"
+                                                       Foreground="{DynamicResource BrushTextMuted}"
+                                                       Text="{Binding ItemCount}" />
+                                            <TextBlock FontSize="10"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource BrushTextMuted}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Text" Value="{Binding DataContext.Browse.Text.GroupComingSoon, RelativeSource={RelativeSource AncestorType=ListBox}}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Name}" Value="0">
+                                                                <Setter Property="Text" Value="{Binding DataContext.Browse.Text.GroupOnPc, RelativeSource={RelativeSource AncestorType=ListBox}}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Name}" Value="1">
+                                                                <Setter Property="Text" Value="{Binding DataContext.Browse.Text.GroupAvailable, RelativeSource={RelativeSource AncestorType=ListBox}}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </GroupStyle.HeaderTemplate>
+                            </GroupStyle>
+                        </ListBox.GroupStyle>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel ToolTip="{Binding DisplayName}">
-                                    <Border Height="58"
+                                    <!-- The cover fills the item frame; its top corners follow the frame radius. -->
+                                    <Border x:Name="Cover"
                                             Background="{Binding CoverBrush}"
-                                            CornerRadius="6"
-                                            ClipToBounds="True">
-                                        <Grid RenderTransformOrigin="0.5,0.5">
-                                            <Grid.RenderTransform>
-                                                <ScaleTransform x:Name="ThumbnailScaleTransform" ScaleX="1" ScaleY="1" />
-                                            </Grid.RenderTransform>
-                                            <Image Source="{Binding CoverImage}" Stretch="UniformToFill" />
-                                            <Rectangle Fill="#2608090A" RadiusX="6" RadiusY="6" />
+                                            CornerRadius="{DynamicResource RadiusGameItemCover}">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Height" Value="92" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.Browse.IsExpanded, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True">
+                                                        <Setter Property="Height" Value="82" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <Grid>
                                             <TextBlock HorizontalAlignment="Center"
                                                        VerticalAlignment="Center"
                                                        Foreground="White"
@@ -169,51 +380,29 @@
                                                     </Style>
                                                 </TextBlock.Style>
                                             </TextBlock>
+                                            <!-- ImageBrush on a Border keeps the rounded corners (an Image would be square). -->
+                                            <Border x:Name="CoverImage" CornerRadius="{DynamicResource RadiusGameItemCover}">
+                                                <Border.Background>
+                                                    <ImageBrush ImageSource="{Binding CoverImage}" Stretch="UniformToFill">
+                                                        <ImageBrush.RelativeTransform>
+                                                            <ScaleTransform CenterX="0.5" CenterY="0.5" />
+                                                        </ImageBrush.RelativeTransform>
+                                                    </ImageBrush>
+                                                </Border.Background>
+                                            </Border>
+                                            <Ellipse x:Name="StatusDot"
+                                                     Width="9"
+                                                     Height="9"
+                                                     Margin="0,6,6,0"
+                                                     HorizontalAlignment="Right"
+                                                     VerticalAlignment="Top"
+                                                     Stroke="#AA000000"
+                                                     StrokeThickness="1.5"
+                                                     Visibility="Collapsed" />
                                         </Grid>
-                                        <Border.Triggers>
-                                            <EventTrigger RoutedEvent="MouseEnter">
-                                                <BeginStoryboard>
-                                                    <Storyboard>
-                                                        <DoubleAnimation Storyboard.TargetName="ThumbnailScaleTransform"
-                                                                         Storyboard.TargetProperty="ScaleX"
-                                                                         To="1.08" Duration="0:0:0.18">
-                                                            <DoubleAnimation.EasingFunction>
-                                                                <QuadraticEase EasingMode="EaseOut" />
-                                                            </DoubleAnimation.EasingFunction>
-                                                        </DoubleAnimation>
-                                                        <DoubleAnimation Storyboard.TargetName="ThumbnailScaleTransform"
-                                                                         Storyboard.TargetProperty="ScaleY"
-                                                                         To="1.08" Duration="0:0:0.18">
-                                                            <DoubleAnimation.EasingFunction>
-                                                                <QuadraticEase EasingMode="EaseOut" />
-                                                            </DoubleAnimation.EasingFunction>
-                                                        </DoubleAnimation>
-                                                    </Storyboard>
-                                                </BeginStoryboard>
-                                            </EventTrigger>
-                                            <EventTrigger RoutedEvent="MouseLeave">
-                                                <BeginStoryboard>
-                                                    <Storyboard>
-                                                        <DoubleAnimation Storyboard.TargetName="ThumbnailScaleTransform"
-                                                                         Storyboard.TargetProperty="ScaleX"
-                                                                         To="1" Duration="0:0:0.18">
-                                                            <DoubleAnimation.EasingFunction>
-                                                                <QuadraticEase EasingMode="EaseOut" />
-                                                            </DoubleAnimation.EasingFunction>
-                                                        </DoubleAnimation>
-                                                        <DoubleAnimation Storyboard.TargetName="ThumbnailScaleTransform"
-                                                                         Storyboard.TargetProperty="ScaleY"
-                                                                         To="1" Duration="0:0:0.18">
-                                                            <DoubleAnimation.EasingFunction>
-                                                                <QuadraticEase EasingMode="EaseOut" />
-                                                            </DoubleAnimation.EasingFunction>
-                                                        </DoubleAnimation>
-                                                    </Storyboard>
-                                                </BeginStoryboard>
-                                            </EventTrigger>
-                                        </Border.Triggers>
                                     </Border>
-                                    <TextBlock Margin="2,7,2,0"
+                                    <TextBlock Margin="6,6,6,7"
+                                               MaxHeight="28"
                                                Foreground="{DynamicResource BrushTextPrimary}"
                                                FontSize="10.5"
                                                FontWeight="SemiBold"
@@ -222,12 +411,79 @@
                                                TextTrimming="CharacterEllipsis"
                                                TextWrapping="Wrap" />
                                 </StackPanel>
+                                <DataTemplate.Triggers>
+                                    <!-- Status dot: only for states worth noticing at a glance. -->
+                                    <DataTrigger Binding="{Binding LibraryState}" Value="Installed">
+                                        <Setter TargetName="StatusDot" Property="Fill" Value="#5BC08A" />
+                                        <Setter TargetName="StatusDot" Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding LibraryState}" Value="UpdateAvailable">
+                                        <Setter TargetName="StatusDot" Property="Fill" Value="#D6A351" />
+                                        <Setter TargetName="StatusDot" Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding LibraryState}" Value="ComingSoon">
+                                        <Setter TargetName="CoverImage" Property="Opacity" Value="0.7" />
+                                    </DataTrigger>
+                                    <EventTrigger SourceName="Cover" RoutedEvent="MouseEnter">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="CoverImage" Storyboard.TargetProperty="(Border.Background).(Brush.RelativeTransform).(ScaleTransform.ScaleX)" To="1.08" Duration="0:0:0.18">
+                                                    <DoubleAnimation.EasingFunction><QuadraticEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                                <DoubleAnimation Storyboard.TargetName="CoverImage" Storyboard.TargetProperty="(Border.Background).(Brush.RelativeTransform).(ScaleTransform.ScaleY)" To="1.08" Duration="0:0:0.18">
+                                                    <DoubleAnimation.EasingFunction><QuadraticEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                    <EventTrigger SourceName="Cover" RoutedEvent="MouseLeave">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="CoverImage" Storyboard.TargetProperty="(Border.Background).(Brush.RelativeTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.18">
+                                                    <DoubleAnimation.EasingFunction><QuadraticEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                                <DoubleAnimation Storyboard.TargetName="CoverImage" Storyboard.TargetProperty="(Border.Background).(Brush.RelativeTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.18">
+                                                    <DoubleAnimation.EasingFunction><QuadraticEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </DataTemplate.Triggers>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
+                    <StackPanel Margin="12,30,12,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding Browse.HasResults}" Value="False" />
+                                            <Condition Binding="{Binding IsLoading}" Value="False" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock HorizontalAlignment="Center"
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap"
+                                   FontSize="11.5"
+                                   Foreground="{DynamicResource BrushTextMuted}"
+                                   Text="{Binding Browse.Text.NoResults}" />
+                        <Button Margin="0,10,0,0"
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource LibrarySortButton}"
+                                Command="{Binding Browse.ShowAllCommand}"
+                                Content="{Binding Browse.Text.ShowAll}" />
+                    </StackPanel>
                 </Grid>
 
-                <StackPanel Grid.Row="3" HorizontalAlignment="Center">
+                <StackPanel Grid.Row="5" HorizontalAlignment="Center" Margin="0,20,0,0">
                     <TextBlock MaxWidth="136"
                                Margin="0,0,0,12"
                                HorizontalAlignment="Center"
@@ -247,9 +503,9 @@
                                                  Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
                     </Button>
                     <Button Margin="0,10,0,0"
+                            Command="{Binding ShowInfoCommand}"
                             Style="{StaticResource SidebarIconButton}"
-                            AutomationProperties.Name="Thông tin phiên bản"
-                            Focusable="False"
+                            AutomationProperties.Name="Giới thiệu và trợ giúp"
                             ToolTipService.InitialShowDelay="0"
                             ToolTipService.ShowDuration="20000">
                         <Button.ToolTip>
@@ -309,6 +565,12 @@
                 Background="{DynamicResource BrushModalOverlay}"
                 Visibility="{Binding IsSettingsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
             <local:LauncherSettingsView />
+        </Border>
+
+        <Border Panel.ZIndex="11"
+                Background="{DynamicResource BrushModalOverlay}"
+                Visibility="{Binding IsInfoVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <local:LauncherInfoView />
         </Border>
 
         <Border Panel.ZIndex="20"

@@ -23,12 +23,12 @@ public sealed class GameLibraryViewModel : ObservableObject
     private GameLibraryItemViewModel? selectedGame;
     private bool isLoading;
     private bool isSettingsVisible;
+    private bool isInfoVisible;
     private int catalogGameCount;
     private int catalogErrorCount;
     private bool catalogLoadFailed;
     private bool hasLoadedCatalog;
     private string catalogMessage = string.Empty;
-    private string gameSearchQuery = string.Empty;
 
     public GameLibraryViewModel(
         LoadGameCatalogUseCase loadCatalogUseCase,
@@ -47,11 +47,8 @@ public sealed class GameLibraryViewModel : ObservableObject
         this.settings = settings ?? throw new ArgumentNullException(nameof(settings));
         this.update = update ?? throw new ArgumentNullException(nameof(update));
         Details = new GameDetailsViewModel();
-        FilteredGames = CollectionViewSource.GetDefaultView(Games);
-        FilteredGames.Filter = MatchesSearch;
-        FilteredGames.SortDescriptions.Add(new SortDescription(
-            nameof(GameLibraryItemViewModel.DisplayName),
-            ListSortDirection.Ascending));
+        Browse = new GameLibraryBrowseViewModel(Games, this.settings.Text.Application.Library);
+        Browse.Refreshed += KeepSelectionVisible;
         this.operations.CatalogRefreshRequested += LoadAsync;
         this.operations.StatusCheckRequested += CheckStatusAsync;
         this.settings.PresentationChanged += ApplyPresentationText;
@@ -59,25 +56,30 @@ public sealed class GameLibraryViewModel : ObservableObject
         RefreshCatalogCommand = new AsyncRelayCommand(LoadAsync, () => !IsLoading);
         ShowSettingsCommand = new RelayCommand(ShowSettings);
         HideSettingsCommand = new RelayCommand(HideSettings);
+        ShowInfoCommand = new RelayCommand(() => { IsSettingsVisible = false; IsInfoVisible = true; });
+        HideInfoCommand = new RelayCommand(() => IsInfoVisible = false);
     }
 
     public ObservableCollection<GameLibraryItemViewModel> Games { get; } = [];
 
     /// <summary>
-    /// View chỉ phục vụ tìm kiếm tại sidebar; danh sách gốc vẫn là nguồn catalog duy nhất.
+    /// View của sidebar (tìm, lọc, sắp xếp, nhóm); danh sách gốc vẫn là nguồn catalog duy nhất.
     /// </summary>
-    public ICollectionView FilteredGames { get; }
+    public ICollectionView FilteredGames => Browse.View;
+
+    public GameLibraryBrowseViewModel Browse { get; }
 
     public GameDetailsViewModel Details { get; }
 
     public string GameSearchQuery
     {
-        get => gameSearchQuery;
+        get => Browse.Query;
         set
         {
-            if (SetProperty(ref gameSearchQuery, value))
+            if (Browse.Query != (value ?? string.Empty))
             {
-                FilteredGames.Refresh();
+                Browse.Query = value ?? string.Empty;
+                OnPropertyChanged();
             }
         }
     }
@@ -96,6 +98,16 @@ public sealed class GameLibraryViewModel : ObservableObject
 
     public ICommand HideSettingsCommand { get; }
 
+    public ICommand ShowInfoCommand { get; }
+
+    public ICommand HideInfoCommand { get; }
+
+    public bool IsInfoVisible
+    {
+        get => isInfoVisible;
+        private set => SetProperty(ref isInfoVisible, value);
+    }
+
     public bool IsSettingsVisible
     {
         get => isSettingsVisible;
@@ -107,6 +119,13 @@ public sealed class GameLibraryViewModel : ObservableObject
         get => selectedGame;
         set
         {
+            // The ListBox pushes null when a filter hides the selected game; keep showing a game instead of
+            // an empty details screen (KeepSelectionVisible then moves to the first visible one).
+            if (value is null && Games.Count > 0)
+            {
+                return;
+            }
+
             if (!SetProperty(ref selectedGame, value))
             {
                 return;
@@ -156,6 +175,7 @@ public sealed class GameLibraryViewModel : ObservableObject
             hasLoadedCatalog = true;
             catalogLoadFailed = false;
             UpdateCatalogMessage();
+            _ = RefreshInstalledStatusesAsync();
         }
         catch (Exception)
         {
@@ -190,10 +210,37 @@ public sealed class GameLibraryViewModel : ObservableObject
 
         var updatedItem = await checkGameStatusUseCase.ExecuteAsync(catalogItem);
         game.UpdateCatalogItem(updatedItem);
+        Browse.Refresh();
 
         if (ReferenceEquals(SelectedGame, game))
         {
             Details.Show(game);
+            Operations.RefreshSelectedGame();
+        }
+    }
+
+    /// <summary>
+    /// Kiểm tra (chỉ đọc) trạng thái các game đã chọn thư mục, để bộ lọc "Có cập nhật"/nhóm "Trên máy" đúng
+    /// ngay khi mở Launcher. Chạy sau khi catalog đã hiện nên không làm chậm khởi động.
+    /// </summary>
+    private async Task RefreshInstalledStatusesAsync()
+    {
+        foreach (var game in Games.Where(game => game.CatalogItem?.GameRoot is not null).ToArray())
+        {
+            try
+            {
+                game.UpdateCatalogItem(await checkGameStatusUseCase.ExecuteAsync(game.CatalogItem!));
+            }
+            catch (Exception)
+            {
+                // NOTE: a failed background check keeps the "not checked" state; the user can still check manually.
+            }
+        }
+
+        Browse.Refresh();
+        if (SelectedGame is { } selected)
+        {
+            Details.Show(selected);
             Operations.RefreshSelectedGame();
         }
     }
@@ -224,7 +271,21 @@ public sealed class GameLibraryViewModel : ObservableObject
         settings.SetAvailableGames(Games.Select(game => new ReportGameOption(game.Id, game.DisplayName)));
     }
 
-    private void ShowSettings() => IsSettingsVisible = true;
+    private void KeepSelectionVisible()
+    {
+        if (selectedGame is not null && Browse.Matches(selectedGame))
+        {
+            return;
+        }
+
+        // Empty result: keep the current game on screen until the filter changes again.
+        if (Browse.View.Cast<GameLibraryItemViewModel>().FirstOrDefault() is { } first)
+        {
+            SelectedGame = first;
+        }
+    }
+
+    private void ShowSettings() { IsInfoVisible = false; IsSettingsVisible = true; }
 
     private void HideSettings() => IsSettingsVisible = false;
 
@@ -233,25 +294,9 @@ public sealed class GameLibraryViewModel : ObservableObject
         Details.ApplyText(value.Application);
         operations.ApplyText(value.Operation);
         update.ApplyText(value.Update);
+        Browse.ApplyText(value.Application.Library);
         OnPropertyChanged(nameof(SearchGamesPlaceholder));
         UpdateCatalogMessage();
-    }
-
-    private bool MatchesSearch(object item)
-    {
-        if (item is not GameLibraryItemViewModel game)
-        {
-            return false;
-        }
-
-        if (string.IsNullOrWhiteSpace(GameSearchQuery))
-        {
-            return true;
-        }
-
-        var query = GameSearchQuery.Trim();
-        return game.DisplayName.Contains(query, StringComparison.CurrentCultureIgnoreCase) ||
-               game.Id.Contains(query, StringComparison.OrdinalIgnoreCase);
     }
 
     private void UpdateCatalogMessage()

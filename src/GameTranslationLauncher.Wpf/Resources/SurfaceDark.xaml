@@ -42,6 +42,8 @@
     <Thickness x:Key="SidebarMargin">0</Thickness>
     <Thickness x:Key="SidebarBorderThickness">0,0,1,0</Thickness>
     <Thickness x:Key="DetailsContentMargin">56,42,56,40</Thickness>
+    <!-- The dark surface pushes the details column instead, so no extra offset. -->
+    <sys:Double x:Key="DetailsExpandOffset">0</sys:Double>
     <Thickness x:Key="DividerMargin">0,20,0,20</Thickness>
     <Thickness x:Key="DockBorderThickness">0</Thickness>
     <Thickness x:Key="DockPadding">0</Thickness>
@@ -54,6 +56,8 @@
     <CornerRadius x:Key="RadiusDialog">14</CornerRadius>
     <CornerRadius x:Key="RadiusNotice">7</CornerRadius>
     <CornerRadius x:Key="RadiusGameItem">10</CornerRadius>
+    <!-- Cover inside the item frame: outer radius minus the 2px border, top corners only. -->
+    <CornerRadius x:Key="RadiusGameItemCover">8,8,0,0</CornerRadius>
 
     <sys:Int32 x:Key="DetailsColumn">1</sys:Int32>
     <sys:Int32 x:Key="DetailsColumnSpan">1</sys:Int32>

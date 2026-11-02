@@ -121,6 +121,7 @@
     </Style>
 
     <Style x:Key="SecondaryActionButton" TargetType="Button">
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="Height" Value="54" />
         <Setter Property="Padding" Value="22,0" />
         <Setter Property="Background" Value="{DynamicResource BrushPanel}" />
@@ -140,7 +141,7 @@
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{DynamicResource RadiusButton}">
                         <ContentPresenter Margin="{TemplateBinding Padding}"
-                                          HorizontalAlignment="Center"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           VerticalAlignment="Center" />
                     </Border>
                     <ControlTemplate.Triggers>
@@ -209,11 +210,90 @@
         <Setter Property="Foreground" Value="#E19A9A" />
     </Style>
 
+    <!-- Expand/collapse button next to the sidebar search box: quiet until hovered, then accent. -->
+    <Style x:Key="SidebarExpandButton" TargetType="Button">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Background" Value="{DynamicResource BrushPanel}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{DynamicResource BrushTextMuted}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource BrushAccent}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource BrushAccent}" />
+                            <Setter Property="Foreground" Value="White" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource BrushAccent}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Filter chip (DataContext = LibraryOptionViewModel). -->
+    <Style x:Key="LibraryChipButton" TargetType="Button">
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Background" Value="{DynamicResource BrushPanel}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{DynamicResource BrushTextMuted}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="11">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="#66F5F5F5" />
+                            <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
+                        </Trigger>
+                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource BrushAccent}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource BrushAccent}" />
+                            <Setter Property="Foreground" Value="White" />
+                        </DataTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.35" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Sort option / small text button: a quieter variant of the chip. -->
+    <Style x:Key="LibrarySortButton" TargetType="Button" BasedOn="{StaticResource LibraryChipButton}">
+        <Setter Property="Padding" Value="9,3" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
     <Style x:Key="GameNavigationListBoxItem" TargetType="ListBoxItem">
-        <Setter Property="Width" Value="128" />
-        <Setter Property="MinHeight" Value="94" />
-        <Setter Property="Margin" Value="0,0,0,14" />
-        <Setter Property="Padding" Value="6" />
+        <!-- Width comes from the sidebar grid (1 or 3 columns); the cover fills the frame edge to edge. -->
+        <Setter Property="Margin" Value="5,0,5,12" />
+        <Setter Property="Padding" Value="1" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="{DynamicResource BrushGameItemBorder}" />
         <Setter Property="BorderThickness" Value="1" />
@@ -231,12 +311,14 @@
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{DynamicResource RadiusGameItem}"
                             SnapsToDevicePixels="True">
-                        <ContentPresenter />
+                        <ContentPresenter Margin="{TemplateBinding Padding}" />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource BrushAccent}" />
                             <Setter TargetName="Root" Property="BorderThickness" Value="2" />
+                            <!-- The 1px thicker border is taken from the padding so the cover does not shift. -->
+                            <Setter Property="Padding" Value="0" />
                             <Setter TargetName="Root" Property="Background" Value="{DynamicResource BrushGameItemSelected}" />
                             <Setter Property="Opacity" Value="1" />
                         </Trigger>

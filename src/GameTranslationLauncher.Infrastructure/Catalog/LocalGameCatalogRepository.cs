@@ -8,41 +8,53 @@ namespace GameTranslationLauncher.Infrastructure.Catalog;
 /// </summary>
 public sealed class LocalGameCatalogRepository : IGameCatalogRepository
 {
-    private readonly string gamesRoot;
+    private readonly IReadOnlyList<string> gamesRoots;
     private readonly IGamePackageRepository packageRepository;
 
     public LocalGameCatalogRepository(string gamesRoot, IGamePackageRepository packageRepository)
+        : this(new[] { gamesRoot }, packageRepository)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(gamesRoot);
-        this.gamesRoot = Path.GetFullPath(gamesRoot);
+    }
+
+    public LocalGameCatalogRepository(IEnumerable<string> gamesRoots, IGamePackageRepository packageRepository)
+    {
+        this.gamesRoots = gamesRoots.Select(root =>
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(root);
+            return Path.GetFullPath(root);
+        }).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
         this.packageRepository = packageRepository;
     }
 
     public async Task<GameCatalogSnapshot> LoadAsync(CancellationToken cancellationToken = default)
     {
-        if (!Directory.Exists(gamesRoot))
-        {
-            return new GameCatalogSnapshot([], []);
-        }
-
         var packages = new List<AvailableGamePackage>();
         var errors = new List<GameCatalogError>();
         var gameIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        foreach (var gameDirectory in Directory.EnumerateDirectories(gamesRoot).Order())
+        foreach (var gamesRoot in gamesRoots)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            var manifestPath = Path.Combine(
-                gameDirectory,
-                "dist",
-                "launcher",
-                "launcher-package.json");
-            if (!File.Exists(manifestPath))
+            if (!Directory.Exists(gamesRoot))
             {
                 continue;
             }
 
-            await TryAddPackageAsync(manifestPath, packages, errors, gameIds, cancellationToken);
+            var preferredGameIds = new HashSet<string>(gameIds, StringComparer.OrdinalIgnoreCase);
+            foreach (var gameDirectory in Directory.EnumerateDirectories(gamesRoot).Order())
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var manifestPath = Path.Combine(
+                    gameDirectory,
+                    "dist",
+                    "launcher",
+                    "launcher-package.json");
+                if (!File.Exists(manifestPath))
+                {
+                    continue;
+                }
+
+                await TryAddPackageAsync(manifestPath, packages, errors, gameIds, preferredGameIds, cancellationToken);
+            }
         }
 
         return new GameCatalogSnapshot(
@@ -58,12 +70,18 @@ public sealed class LocalGameCatalogRepository : IGameCatalogRepository
         List<AvailableGamePackage> packages,
         List<GameCatalogError> errors,
         HashSet<string> gameIds,
+        HashSet<string> preferredGameIds,
         CancellationToken cancellationToken)
     {
         try
         {
             var package = await packageRepository.LoadAsync(manifestPath, cancellationToken);
-            if (!gameIds.Add(package.GameId))
+            if (preferredGameIds.Contains(package.GameId))
+            {
+                return;
+            }
+
+            if (gameIds.Contains(package.GameId))
             {
                 errors.Add(new GameCatalogError(
                     manifestPath,
@@ -73,6 +91,7 @@ public sealed class LocalGameCatalogRepository : IGameCatalogRepository
 
             var manifestSha256 = await ComputeSha256Async(manifestPath, cancellationToken);
             packages.Add(new AvailableGamePackage(package, manifestPath, manifestSha256));
+            gameIds.Add(package.GameId);
         }
         catch (GamePackageContractException exception)
         {

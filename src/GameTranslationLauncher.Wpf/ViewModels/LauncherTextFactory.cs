@@ -108,7 +108,13 @@ public static class LauncherTextFactory
         "KIỂM TRA CẬP NHẬT", "MỞ THƯ MỤC GAME", "GỠ BẢN DỊCH", "MỞ THƯ MỤC", "ĐỔI THƯ MỤC GAME", "Hỗ trợ: ", "Ngôn ngữ: ", "Xác minh: ",
         "TRẠNG THÁI", "DUNG LƯỢNG", "PACKAGE", "GỠ BẢN VIỆT HÓA", "Đang tải catalog local…", "Chưa có package hợp lệ trong catalog local.", "Không thể tải catalog local. Hãy kiểm tra lại package và thử tải lại.",
         "Đã tải {0} game từ catalog local.", "Đã tải {0} game; bỏ qua {1} package lỗi.", "Đang xử lý bản Việt hóa", "HỦY SAU ĐIỂM AN TOÀN", "QUAY LẠI",
-        "Thu nhỏ", "Phóng to / khôi phục", "Đóng", VersionLabel, "Tìm game…", "Đang chuẩn bị");
+        "Thu nhỏ", "Phóng to / khôi phục", "Đóng", VersionLabel, "Tìm game…", "Đang chuẩn bị",
+        new LauncherLibraryText(
+            "Kho game", "{0} game · {1} đã Việt hóa", "{0} game", "Mở rộng danh sách (Ctrl+B)", "Thu gọn danh sách (Ctrl+B)",
+            "Tất cả", "Trên máy", "Có cập nhật", "Đã Việt hóa", "Sắp có",
+            "Đề xuất", "A–Z", "Mới nhất",
+            "Trên máy bạn", "Có bản Việt hóa", "Sắp ra mắt",
+            "Đang lọc: {0}", "Không có game nào khớp.", "Xem tất cả game"));
 
     private static LauncherApplicationText CreateEnglishApplicationText() => new(
         "en", "GAME LIBRARY", "No translation package was found in the local catalog.",
@@ -118,7 +124,13 @@ public static class LauncherTextFactory
         "CHECK FOR UPDATES", "OPEN GAME FOLDER", "UNINSTALL TRANSLATION", "OPEN FOLDER", "CHANGE GAME FOLDER", "Support: ", "Language: ", "Verified: ",
         "STATUS", "SIZE", "PACKAGE", "UNINSTALL TRANSLATION", "Loading local catalog…", "No valid package was found in the local catalog.", "Unable to load the local catalog. Check the packages and try again.",
         "Loaded {0} games from the local catalog.", "Loaded {0} games; skipped {1} invalid packages.", "Processing translation", "CANCEL AFTER SAFE POINT", "GO BACK",
-        "Minimize", "Maximize / restore", "Close", VersionLabel, "Search games…", "In preparation");
+        "Minimize", "Maximize / restore", "Close", VersionLabel, "Search games…", "In preparation",
+        new LauncherLibraryText(
+            "Game library", "{0} games · {1} translated", "{0} games", "Expand list (Ctrl+B)", "Collapse list (Ctrl+B)",
+            "All", "On this PC", "Updates", "Translated", "Coming soon",
+            "Suggested", "A–Z", "Newest",
+            "On this PC", "Translation available", "Coming soon",
+            "Filter: {0}", "No game matches.", "Show all games"));
 
     private static LauncherOperationText CreateVietnameseOperationText() => new(
         "Đã kiểm tra trạng thái game.", "Đã kiểm tra bản dịch và trạng thái file.", "Không thể kiểm tra trạng thái game.", "Chưa thay đổi thư mục game.", "Đã xác nhận và lưu thư mục game.",

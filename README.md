@@ -1,6 +1,6 @@
-# Game Translation Launcher
+# Translation Game Launcher
 
-Game Translation Launcher là ứng dụng Windows dùng để quản lý các bản Việt hóa đã hoàn thành trong repository này. Ứng dụng sẽ đọc các gói game theo một cấu trúc thống nhất, cho phép người dùng chọn thư mục game, kiểm tra trạng thái, cài đặt, cập nhật và gỡ bỏ bản Việt hóa một cách an toàn. Game đã có tab nhưng **chưa Việt hóa** chỉ hiện phần giới thiệu/trạng thái và không cho thao tác file. Artwork đặt tại `../images/<game-id>/`; logo riêng của Launcher đặt tại `../images/logo/`.
+Translation Game Launcher là ứng dụng Windows dùng để quản lý các bản Việt hóa đã hoàn thành trong repository này. Ứng dụng sẽ đọc các gói game theo một cấu trúc thống nhất, cho phép người dùng chọn thư mục game, kiểm tra trạng thái, cài đặt, cập nhật và gỡ bỏ bản Việt hóa một cách an toàn. Game đã có tab nhưng **chưa Việt hóa** chỉ hiện phần giới thiệu/trạng thái và không cho thao tác file. Artwork đặt tại `../images/<game-id>/`; logo riêng của Launcher đặt tại `../images/logo/`.
 
 Launcher là một phần độc lập với pipeline tạo bản dịch:
 

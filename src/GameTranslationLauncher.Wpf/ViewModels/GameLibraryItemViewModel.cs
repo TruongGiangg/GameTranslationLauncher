@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Media;
 using GameTranslationLauncher.Application.Catalog;
+using GameTranslationLauncher.Domain.Installation;
 using GameTranslationLauncher.Wpf.Services;
 
 namespace GameTranslationLauncher.Wpf.ViewModels;
@@ -63,8 +64,37 @@ public sealed class GameLibraryItemViewModel : ObservableObject
     public GameCatalogItem? CatalogItem
     {
         get => catalogItem;
-        private set => SetProperty(ref catalogItem, value);
+        private set
+        {
+            if (SetProperty(ref catalogItem, value))
+            {
+                OnPropertyChanged(nameof(LibraryState));
+                OnPropertyChanged(nameof(IsOnPc));
+                OnPropertyChanged(nameof(LibraryGroup));
+            }
+        }
     }
+
+    public LibraryState LibraryState => !HasTranslationPackage
+        ? LibraryState.ComingSoon
+        : catalogItem?.Status switch
+        {
+            InstallationStatus.Installed => LibraryState.Installed,
+            InstallationStatus.UpdateAvailable => LibraryState.UpdateAvailable,
+            _ when catalogItem?.GameRoot is not null => LibraryState.OnPc,
+            _ => LibraryState.Available
+        };
+
+    public bool IsOnPc => LibraryState <= LibraryState.OnPc;
+
+    /// <summary>0 = trên máy, 1 = có bản Việt hóa, 2 = sắp có; dùng làm khóa nhóm.</summary>
+    public int LibraryGroup => IsOnPc ? 0 : HasTranslationPackage ? 1 : 2;
+
+    /// <summary>Khóa nhóm duy nhất (-1, không hiện tiêu đề) cho kiểu sắp xếp A–Z và Mới nhất.</summary>
+    public int SingleGroup => -1;
+
+    /// <summary>Ngày xác minh bản dịch gần nhất (DayNumber); game chưa có bản dịch là -1.</summary>
+    public int LastUpdatedDay => catalogItem?.AvailablePackage.Package.LastVerifiedWorkingInGame.DayNumber ?? -1;
 
     public string Id => id;
 

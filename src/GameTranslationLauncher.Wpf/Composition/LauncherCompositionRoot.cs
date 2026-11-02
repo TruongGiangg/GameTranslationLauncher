@@ -56,7 +56,7 @@ public static class LauncherCompositionRoot
             receiptRepository,
             installedFileStateReader);
         var catalogRepository = new LocalGameCatalogRepository(
-            FindGamesRoot(),
+            FindGamesRoots(),
             new JsonGamePackageRepository());
         var loadCatalogUseCase = new LoadGameCatalogUseCase(
             catalogRepository,
@@ -97,21 +97,27 @@ public static class LauncherCompositionRoot
             updateViewModel);
     }
 
-    private static string FindGamesRoot()
+    private static IReadOnlyList<string> FindGamesRoots()
     {
-        // NOTE(catalog-root): Bản phát hành có thể chưa mang catalog cùng executable.
-        // Fallback vẫn trả một đường dẫn hợp lệ để use case cho catalog rỗng thay vì làm app lỗi.
+        var roots = new List<string>();
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory);
              directory is not null;
              directory = directory.Parent)
         {
             var candidate = Path.Combine(directory.FullName, "games");
-            if (Directory.Exists(candidate))
+            if (roots.Count == 0 && Directory.Exists(candidate))
             {
-                return candidate;
+                roots.Add(candidate);
+            }
+
+            // Khi chạy trong source, bổ sung catalog dự án mà vẫn ưu tiên các gói cạnh executable.
+            if (File.Exists(Path.Combine(directory.FullName, "Launcher", "GameTranslationLauncher.sln")))
+            {
+                roots.Add(candidate);
+                break;
             }
         }
 
-        return Path.Combine(AppContext.BaseDirectory, "games");
+        return roots.Count > 0 ? roots : [Path.Combine(AppContext.BaseDirectory, "games")];
     }
 }

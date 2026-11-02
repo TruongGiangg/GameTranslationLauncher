@@ -53,4 +53,5 @@ public sealed record LauncherApplicationText(
     string CloseTooltip,
     string VersionTooltip,
     string SearchGamesPlaceholder,
-    string SupportInPreparation);
+    string SupportInPreparation,
+    LauncherLibraryText Library);

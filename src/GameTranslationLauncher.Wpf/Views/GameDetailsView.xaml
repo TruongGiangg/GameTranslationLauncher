@@ -51,6 +51,40 @@
             </Rectangle>
         </Grid>
 
+        <!-- Glassy: the sidebar floats over the hero, so the content slides right while the sidebar expands.
+             The spacer width is a theme resource (0 on the dark surface, where the column pushes instead). -->
+        <DockPanel LastChildFill="True">
+        <Border DockPanel.Dock="Left" Width="{DynamicResource DetailsExpandOffset}">
+            <Border.LayoutTransform>
+                <ScaleTransform ScaleX="0" />
+            </Border.LayoutTransform>
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Browse.IsExpanded}" Value="True">
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="LayoutTransform.ScaleX" To="1" Duration="0:0:0.28">
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                            <DataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="LayoutTransform.ScaleX" To="0" Duration="0:0:0.28">
+                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.ExitActions>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+        </Border>
         <Grid Margin="{DynamicResource DetailsContentMargin}" VerticalAlignment="Bottom">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
@@ -321,5 +355,6 @@
             </StackPanel>
             </controls:GlassBorder>
         </Grid>
+        </DockPanel>
     </Grid>
 </UserControl>

@@ -71,7 +71,7 @@
     <OutputType>WinExe</OutputType>
     <AssemblyName>TGLauncher</AssemblyName>
     <ApplicationIcon>..\..\..\images\logo\tg-dragon-satin.ico</ApplicationIcon>
-    <Product>Game Translation Launcher</Product>
+    <Product>Translation Game Launcher</Product>
     <OutputPath>$(MSBuildThisFileDirectory)..\..\App\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
@@ -81,7 +81,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <Version>1.0.9</Version>
+    <Version>1.1.0</Version>
     <AssemblyVersion>$(Version)</AssemblyVersion>
     <FileVersion>$(Version)</FileVersion>
   </PropertyGroup>

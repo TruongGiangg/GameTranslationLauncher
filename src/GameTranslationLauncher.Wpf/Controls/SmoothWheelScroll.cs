@@ -96,7 +96,9 @@ public static class SmoothWheelScroll
         public void Add(double distance)
         {
             var start = isAnimating ? target : viewer.VerticalOffset;
-            target = Math.Clamp(start + distance, 0, viewer.ScrollableHeight);
+            // Only the lower bound here: the extent can still grow while items are measured,
+            // and OnRendering clamps against the live ScrollableHeight every frame.
+            target = Math.Max(0, start + distance);
             if (!isAnimating)
             {
                 isAnimating = true;
