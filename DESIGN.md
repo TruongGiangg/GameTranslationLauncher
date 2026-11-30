@@ -77,31 +77,33 @@ Launcher/
 ├── GameTranslationLauncher.sln
 ├── src/
 │   ├── GameTranslationLauncher.Domain/
-│   │   ├── Games/
 │   │   ├── Installation/
 │   │   ├── Packages/
-│   │   └── ValueObjects/
+│   │   ├── Settings/
+│   │   └── Updates/
 │   ├── GameTranslationLauncher.Application/
-│   │   ├── Abstractions/
 │   │   ├── Catalog/
 │   │   ├── Installation/
-│   │   └── Settings/
+│   │   ├── Settings/
+│   │   ├── State/
+│   │   └── Updates/
 │   ├── GameTranslationLauncher.Infrastructure/
 │   │   ├── Catalog/
-│   │   ├── FileSystem/
-│   │   ├── Hashing/
+│   │   ├── FileSystem/        (gồm SHA-256)
+│   │   ├── Logging/
 │   │   ├── Persistence/
-│   │   └── Logging/
+│   │   ├── Serialization/
+│   │   └── Updates/
 │   └── GameTranslationLauncher.Wpf/
 │       ├── Views/
 │       ├── ViewModels/
 │       ├── Commands/
-│       ├── Dialogs/
+│       ├── Controls/
 │       ├── Converters/
 │       ├── Resources/
+│       ├── Services/
 │       └── Composition/
 └── tests/
-    ├── GameTranslationLauncher.Domain.Tests/
     ├── GameTranslationLauncher.Application.Tests/
     └── GameTranslationLauncher.Infrastructure.Tests/
 ```
@@ -157,19 +159,19 @@ Chứa UI theo MVVM:
 - `GameLibraryViewModel` hiển thị danh sách game.
 - `GameDetailsViewModel` hiển thị chi tiết; `GameOperationViewModel` điều phối command presentation và progress.
 - Hộp thoại tiến trình cài/cập nhật/gỡ dùng `ProgressRing`: vòng lớn có phần trăm ở giữa, cung trượt mượt tới giá trị mới; khi chưa có tiến trình (preflight/hash) một cung ngắn chạy vòng để không trông như bị treo. Bên dưới là tên game, nhãn giai đoạn theo `InstallationProgressStage` (chuỗi vi/en trong `LauncherOperationText.StageLabels`) và tên file đang xử lý trên một dòng. Khi thao tác thành công, vòng đầy và dấu ✓ phóng nhẹ ra trong khoảng 1,3 giây rồi hộp thoại mới đóng; báo cáo tiến trình đến trễ và việc tải lại catalog không được kéo vòng về 0. Phần trăm tính theo từng giai đoạn nên vòng có thể bắt đầu lại khi sang giai đoạn xác minh.
-- WPF có màn hình thư viện/chi tiết game và modal Settings ở giữa cửa sổ. Khi modal mở, nội dung Launcher phía sau bị làm mờ và không nhận thao tác; modal co giãn theo cửa sổ và có vùng cuộn dự phòng, không cắt nội dung. Settings đổi toàn bộ chuỗi presentation do WPF sở hữu giữa `vi`/`en`, màu nhấn (`crimson`/`blue`/`emerald`/`violet`/`white`/`orange`/`cyan`) và kiểu bề mặt (`glass` mặc định / `dark`) qua use case lưu preference; logo và dữ liệu package không đổi. Màu, bo góc và khoảng cách phụ thuộc kiểu bề mặt nằm trong `Resources/SurfaceGlass.xaml` và `Resources/SurfaceDark.xaml` (cùng bộ key, view chỉ dùng `DynamicResource`); `LauncherThemeManager` thay dictionary này lúc chạy. `dark` giữ nguyên giao diện tối cũ. `glass` cho ảnh hero phủ cả cửa sổ; các tấm cấp cao (`GlassBorder`: sidebar, dock thông tin, nhãn trạng thái, cảnh báo, Settings, dialog) vẽ bản hero đã thu nhỏ và làm mờ trước (`GlassBackdropImageFilter`, tự hạ sáng ảnh sáng để chữ trắng đọc được), nhuộm màu chủ đạo của game và hạt nhiễu mịn; quanh bốn mép cửa sổ có quầng sáng Ambilight cùng màu chủ đạo (`GlassBackdrop.GlowBrush`, chuyển màu cùng lúc với lớp nhuộm); thẻ con bên trong chỉ là nền sáng nhẹ, không làm mờ thêm. Cả hai kiểu đều có chuyển ảnh hero mờ dần, zoom chậm và nội dung hiện lệch nhau; các chuyển động này tắt khi Windows tắt animation. Mục Report mở email nháp bằng `mailto:` tới địa chỉ do Launcher cấu hình, để người dùng tự xác nhận gửi; Launcher không lưu thông tin SMTP hay tự gửi mail. Báo lỗi và yêu cầu cập nhật dùng danh sách game hiện có từ catalog local, còn yêu cầu Việt hóa nhận tên game tự do. Các liên kết mạng xã hội chỉ được mở bằng shell sau thao tác click rõ ràng của người dùng.
+- WPF có màn hình thư viện/chi tiết game và modal Settings ở giữa cửa sổ. Khi modal mở, nội dung Launcher phía sau bị làm mờ và không nhận thao tác; modal co giãn theo cửa sổ và có vùng cuộn dự phòng, không cắt nội dung. Settings đổi toàn bộ chuỗi presentation do WPF sở hữu giữa `vi`/`en`, màu nhấn (`crimson`/`blue`/`emerald`/`violet`/`white`/`orange`/`cyan`) và kiểu bề mặt (`glass` mặc định / `dark`) qua use case lưu preference; logo và dữ liệu package không đổi. Màu, bo góc và khoảng cách phụ thuộc kiểu bề mặt nằm trong `Resources/SurfaceGlass.xaml` và `Resources/SurfaceDark.xaml` (cùng bộ key, view chỉ dùng `DynamicResource`); `LauncherThemeManager` thay dictionary này lúc chạy. `dark` giữ nguyên giao diện tối cũ. `glass` cho ảnh hero phủ cả cửa sổ; các tấm cấp cao (`GlassBorder`: sidebar, dock thông tin, nhãn trạng thái, cảnh báo, Settings, dialog) vẽ bản hero đã thu nhỏ và làm mờ trước (`GlassBackdropImageFilter`, tự hạ sáng ảnh sáng để chữ trắng đọc được), nhuộm màu chủ đạo của game và hạt nhiễu mịn; quanh bốn mép cửa sổ có quầng sáng Ambilight cùng màu chủ đạo (`GlassBackdrop.GlowBrush`, chuyển màu cùng lúc với lớp nhuộm); thẻ con bên trong chỉ là nền sáng nhẹ, không làm mờ thêm. Cả hai kiểu đều có chuyển ảnh hero mờ dần, zoom chậm và nội dung hiện lệch nhau; các chuyển động này tắt khi Windows tắt animation. Mục Report mở email nháp bằng `mailto:` tới địa chỉ nhận là hằng số trong code (`LauncherReportViewModel.ReportRecipient`), để người dùng tự xác nhận gửi; Launcher không lưu thông tin SMTP hay tự gửi mail. Báo lỗi và yêu cầu cập nhật dùng danh sách game hiện có từ catalog local, còn yêu cầu Việt hóa nhận tên game tự do. Các liên kết mạng xã hội chỉ được mở bằng shell sau thao tác click rõ ràng của người dùng.
 - ViewModel gọi use case, quản lý trạng thái bận/progress và chuyển kết quả thành nội dung hiển thị. Khi trạng thái là `Conflict`, WPF mở modal giải thích rằng Launcher không có đủ bằng chứng ownership để tự ghi đè hoặc xóa; modal chỉ hướng dẫn người dùng mở thư mục hoặc kiểm tra lại, không thay đổi file.
 - Dialog chọn folder, confirmation và error presentation là dịch vụ UI, không nằm trong Application.
 - `SelectGameInstallationUseCase` thuộc Application: nó xác minh marker game và lưu installation được chọn; WPF chỉ lấy đường dẫn từ dialog rồi gọi use case này.
 - `PrepareTranslationPlanUseCase` chỉ đọc file state để tạo preview replacement chính xác; sau khi người dùng đồng ý, install/update vẫn lập plan lại trước transaction.
-- Artwork và metadata presentation tĩnh của game (mô tả ngắn, engine hỗ trợ) được đóng gói/tra theo `gameId` qua các resolver WPF; chúng không thay đổi package manifest hay quy tắc cài đặt. Source artwork của mỗi game được giữ riêng tại `images/<game-id>/`, còn logo Launcher tại `images/logo/`; file `ARTWORK-SOURCES.md` ghi nguồn và mục đích của từng ảnh. Game đã lên kế hoạch nhưng **chưa Việt hóa** (hiện gồm Phantom Blade Zero, Grand Theft Auto VI, DRAGON BALL: Sparking! ZERO, Borderlands 4, ARK: Survival Evolved, Red Dead Redemption 2, ELDEN RING, The Witcher 3: Wild Hunt, Split Fiction, TIEBREAK: Grand Slam Edition, Cyberpunk 2077, DRAGON BALL XENOVERSE 2, God of War, Forza Horizon 6, Black Myth: Wukong và Resonance: A Plague Tale Legacy) được khai báo riêng qua `UntranslatedGameDefinition`; chúng hiện trong sidebar và Report, nhưng không có `GameCatalogItem`, không chọn game folder và không hiển thị thao tác install/update/uninstall. Khi package thật xuất hiện đúng `games/<slug>/dist/launcher/launcher-package.json`, package thay thế tab chờ này theo cùng `gameId`.
+- Artwork và metadata presentation tĩnh của game (mô tả ngắn, engine hỗ trợ) được đóng gói/tra theo `gameId` qua các resolver WPF; chúng không thay đổi package manifest hay quy tắc cài đặt. Source artwork của mỗi game được giữ riêng tại `images/<game-id>/`, còn logo Launcher tại `images/logo/`; file `ARTWORK-SOURCES.md` ghi nguồn và mục đích của từng ảnh. Game đã lên kế hoạch nhưng **chưa Việt hóa** (hiện gồm Phantom Blade Zero, Grand Theft Auto VI, DRAGON BALL: Sparking! ZERO, Borderlands 4, ARK: Survival Evolved, Red Dead Redemption 2, ELDEN RING, The Witcher 3: Wild Hunt, Split Fiction, TIEBREAK: Grand Slam Edition, Cyberpunk 2077, DRAGON BALL XENOVERSE 2, God of War, Forza Horizon 6, Black Myth: Wukong, Planet Zoo và Resonance: A Plague Tale Legacy) được khai báo riêng qua `UntranslatedGameDefinition`; chúng hiện trong sidebar và Report, nhưng không có `GameCatalogItem`, không chọn game folder và không hiển thị thao tác install/update/uninstall. Khi package thật xuất hiện đúng `games/<slug>/dist/launcher/launcher-package.json`, package thay thế tab chờ này theo cùng `gameId`.
 - Sidebar dùng thumbnail kèm tên game để nhận diện nhanh, có ô tìm kiếm cố định ngay dưới logo để lọc theo tên hoặc `gameId` trong catalog local. Khi danh sách dài, chỉ phần danh sách game cuộn bằng `ScrollViewer` của WPF; scrollbar được ẩn nhưng không bị disable, cuộn theo pixel (`VirtualizingPanel.ScrollUnit` đặt trên `ListBox`) và bật panning/quán tính dọc cho màn hình cảm ứng. Bánh xe chuột/touchpad dùng `SmoothWheelScroll`: quãng cuộn tỉ lệ với delta (một nấc ≈ 108px) và trượt dần tới đích; đích luôn tính lại từ offset thật khi đứng yên để tránh lỗi cuộn một chiều, và nhảy thẳng khi Windows tắt animation. Logo, tìm kiếm và nút tiện ích vẫn cố định. Khi chưa liên kết game root, chỉ một hành động rõ nghĩa là `Chọn thư mục game`; các hành động cài/cập nhật chỉ xuất hiện sau khi đường dẫn đã được xác minh. Sau khi mở Launcher hoặc tải lại catalog, game có game root đã lưu hiển thị `Chưa kiểm tra` và chỉ kiểm tra receipt/file/hash khi người dùng bấm `Kiểm tra trạng thái`; do đó số lượng game không làm chậm khởi động.
 - Sidebar thu gọn rộng 224px (1 cột), nút cạnh ô tìm hoặc Ctrl+B mở rộng thành 520px (3 cột) với chip lọc (Tất cả/Trên máy/Có cập nhật/Đã Việt hóa/Sắp có), sắp xếp (Đề xuất/A–Z/Mới nhất) và nhóm game; logic nằm ở `GameLibraryBrowseViewModel`, View chỉ bind. Danh sách không virtualize để cuộn tới game cuối, mép trên/dưới mờ khi còn nội dung. Ảnh bìa tràn hết khung chọn, góc trên theo `RadiusGameItemCover`. Ở Glassy, nội dung chi tiết dịch sang phải `DetailsExpandOffset` khi mở rộng. Sau khi tải catalog, Launcher kiểm tra ngầm (chỉ đọc) trạng thái các game đã chọn thư mục để bộ lọc đúng ngay.
 - Detail ưu tiên logo PNG trong suốt tùy chọn (`GameArtwork.LogoImage`, resource `Resources/Artwork/<gameId>/<gameId>-logo.png`) thay tiêu đề chữ; thiếu hoặc lỗi logo thì vẫn giữ hero/cover và tiêu đề chữ. Logo nằm trong cột tiêu đề riêng, tối đa 560 × 140, căn trái và có bóng nhẹ; nhãn trạng thái giữ cột riêng. Logo và tiêu đề dùng chung stagger của `TitleRow`, áp dụng cho cả Glassy/Tối và tôn trọng Windows animation. Theo yêu cầu của prompt, logo game được lưu trực tiếp tại folder resource này, là ngoại lệ của quy ước source artwork tại `images/<game-id>/`.
-- Startup/composition root đăng ký dependency và tạo cửa sổ chính. Intro TG là video H.264 không tiếng, 1920×1080/30fps/5 giây, dải màu đầy đủ (`yuvj420p`, nền đen #000000): hai rồng đỏ satin bay từ hai phía rồi tạo thành TG, kết bằng logo. Video phát bằng `MediaElement` trong overlay `MainWindow`, song song tải catalog; chỉ chuyển vào UI khi video và catalog đều hoàn tất, rồi fade 180ms. File video là Content tại `Resources/Media/tg-dragon-intro.mp4`, copy cùng build/publish; WPF không đọc video bằng pack resource. Nếu file thiếu/không giải mã được hoặc không kết thúc trong 6 giây, dùng logo dự phòng với timeline 800ms. Khi Windows tắt animation, bỏ cả video và hiệu ứng dự phòng. Artwork được chuẩn bị trên worker thread, `BitmapImage` được Freeze trước khi chuyển sang UI và phải chờ preload xong trước khi đọc cache, để giải mã ảnh không chặn intro. Việc chuẩn bị ảnh bắt đầu song song khởi tạo preference/cửa sổ. Overlay không nhận hit test, `Collapsed` khi xong và đóng media để thả tài nguyên; không chờ kiểm tra update mạng.
+- Startup/composition root đăng ký dependency và tạo cửa sổ chính. Intro TG là video H.264 không tiếng, 1920×1080/30fps/5 giây, dải màu đầy đủ (`yuvj420p`, nền đen #000000): hai rồng đỏ satin bay từ hai phía rồi tạo thành TG, kết bằng logo. Video phát bằng `MediaElement` trong overlay `MainWindow`, song song tải catalog; chỉ chuyển vào UI khi video và catalog đều hoàn tất, rồi fade 180ms. File video nguồn nằm tại `images/logo/tg-dragon-intro.mp4`, được csproj link thành Content `Resources/Media/tg-dragon-intro.mp4` và copy cùng build/publish (thư mục `Resources/Media` chỉ xuất hiện sau khi build); WPF không đọc video bằng pack resource. Nếu file thiếu/không giải mã được hoặc không kết thúc trong 6 giây, dùng logo dự phòng với timeline 800ms. Khi Windows tắt animation, bỏ cả video và hiệu ứng dự phòng. Artwork được chuẩn bị trên worker thread, `BitmapImage` được Freeze trước khi chuyển sang UI và phải chờ preload xong trước khi đọc cache, để giải mã ảnh không chặn intro. Việc chuẩn bị ảnh bắt đầu song song khởi tạo preference/cửa sổ. Overlay không nhận hit test, `Collapsed` khi xong và đóng media để thả tài nguyên; không chờ kiểm tra update mạng.
 - Từ 2026-11-01 intro là video AI (Seedance) do người dùng tạo, đã tắt tiếng, kéo nền về đen, tăng nét; overlay intro nền #000000 để liền màu với video. Mô tả bản 2 dưới đây là lịch sử.
 - Intro bản 2 dùng hai rồng minh họa có vảy/sừng/râu/chân vuốt, thân uốn theo đường đầu bay rồi cuộn về nét T/G. Phần cuối giữ logo 1,1 giây trên nền tối, bỏ ô trắng. MP4 giữ một track AAC hoàn toàn im lặng để WPF phát đúng nhịp. Trong intro, `HwndTarget.RenderMode` của cửa sổ tạm dùng `SoftwareOnly` để tránh decoder GPU chỉ hiện màn hình đen; khôi phục mode cũ khi đóng overlay, kể cả fallback.
-- Logo Launcher dùng mẫu TG-rồng đỏ satin đã duyệt: `.ico` gồm 16/24/32/48/64/128/256px cho executable/cửa sổ, PNG nền trong suốt cho sidebar và ảnh dự phòng. Asset nằm trong `images/logo/`, nhúng bằng Resource link. Giữ alias `Resources/tg-minimal-logo-red.png` cho sidebar để đổi nhận diện mà không sửa layout view.
+- Logo Launcher dùng mẫu TG-rồng đỏ satin đã duyệt: `.ico` gồm 16/24/32/48/64/128/256px cho executable/cửa sổ, PNG nền trong suốt cho sidebar và ảnh dự phòng. Asset nằm trong `images/logo/` (`tg-dragon-satin.ico`, `tg-dragon-satin-icon.png`, `tg-dragon-satin-sidebar.png`), nhúng bằng Resource link; cửa sổ dùng `tg-dragon-satin.ico` và `tg-dragon-satin-icon.png`. Giữ alias `Resources/tg-minimal-logo-red.png` cho sidebar để đổi nhận diện mà không sửa layout view.
 - Video startup giữ tỉ lệ bằng `Uniform` và căn giữa hai chiều; tâm logo dựa trên contour đỏ. Mép logo dùng contour SVG sạch, lùi bitmap satin vào trong để tránh viền trắng từ nền gốc. Chỉ chi tiết mắt rồng giữ màu trắng.
 - Settings schema v1 có `lastSelectedGameId` tùy chọn. Sau tải catalog, Launcher phục hồi game này nếu còn tồn tại, ngược lại chọn game đầu tiên. Selection được lưu lúc đóng bằng `SaveLastSelectedGameUseCase`, đọc settings mới nhất rồi dùng `with` để giữ preference/installation khác; ID không đổi thì không ghi. WPF tuần tự hóa lưu selection với lưu preference. Nếu lưu thất bại, Settings hiện lỗi một lần và lần đóng tiếp theo vẫn có thể thoát.
 
@@ -184,7 +186,7 @@ TG Launcher/
     └── <slug>/dist/launcher/
 ```
 
-`FindGamesRoot` tìm thư mục `games` từ `AppContext.BaseDirectory`, nên installer phải luôn cài cả catalog cùng ứng dụng; không được chỉ phát hành riêng `.exe`. Thuộc tính `<Version>` trong project WPF là nguồn version duy nhất: `AssemblyVersion`, `FileVersion`, Product Version của Advanced Installer và tên setup đều lấy từ nó. Project [`build/installer/TGLauncher.aip`](build/installer/TGLauncher.aip) là nguồn cấu hình Advanced Installer 21.2. `Build-Installer.ps1` publish vào staging riêng, reset/sync thư mục `APPDIR` của project để phản ánh catalog hiện tại, rồi build installer per-machine `x64` tại `Installer/TGLauncherSetup-<version>.exe`. Installer tạo shortcut Desktop tên `TGLauncher.exe` và shortcut Start Menu tên `TGLauncher`; vì shortcut Start Menu là entry của ứng dụng đã cài, Windows Search có thể tìm bằng `TGLauncher`. Uninstaller không xóa `%LOCALAPPDATA%/GameTranslationLauncher`: receipt/backup ở đó cần được giữ lại để lần cài Launcher sau vẫn có thể quản lý hoặc khôi phục các file game đã từng được cài.
+`FindGamesRoots` tìm thư mục `games` từ `AppContext.BaseDirectory` đi lên các thư mục cha và ưu tiên bản cạnh executable; khi chạy từ source, nó bổ sung thêm catalog của dự án (thư mục cha chứa `Launcher/GameTranslationLauncher.sln`). Vì vậy installer phải luôn cài cả catalog cùng ứng dụng; không được chỉ phát hành riêng `.exe`. Thuộc tính `<Version>` trong project WPF là nguồn version duy nhất: `AssemblyVersion`, `FileVersion`, Product Version của Advanced Installer và tên setup đều lấy từ nó. Project [`build/installer/TGLauncher.aip`](build/installer/TGLauncher.aip) là nguồn cấu hình Advanced Installer 21.2. `Build-Installer.ps1` publish vào staging riêng, reset/sync thư mục `APPDIR` của project để phản ánh catalog hiện tại, rồi build installer per-machine `x64` tại `Installer/TGLauncherSetup-<version>.exe`. Installer tạo shortcut Desktop tên `TGLauncher.exe` và shortcut Start Menu tên `TGLauncher`; vì shortcut Start Menu là entry của ứng dụng đã cài, Windows Search có thể tìm bằng `TGLauncher`. Uninstaller không xóa `%LOCALAPPDATA%/GameTranslationLauncher`: receipt/backup ở đó cần được giữ lại để lần cài Launcher sau vẫn có thể quản lý hoặc khôi phục các file game đã từng được cài.
 
 ## 6. Nguồn dữ liệu và một nguồn sự thật
 
@@ -327,7 +329,7 @@ Luồng MVP:
 
 1. Launcher dùng game root đã lưu nếu còn tồn tại.
 2. Nếu chưa có, người dùng chọn folder.
-3. `installDetection.requiredRelativePaths` được kiểm tra.
+3. Các marker trong `installDetection.requiredPaths` (mỗi marker có `path` và `kind`) được kiểm tra.
 4. Nếu marker thiếu hoặc không đúng loại, Application trả validation error và không lập install plan.
 5. Chỉ sau khi xác minh thành công mới lưu game root vào user settings.
 
@@ -436,7 +438,7 @@ Một số game Unreal có thể cần file hỗ trợ để nạp package. Đâ
 
 ## 13. Tiến độ, hủy và đồng thời
 
-- Application phát progress theo các stage ổn định: validating, backing up, staging, installing, verifying, rolling back và completed.
+- Application phát progress theo các stage ổn định (`InstallationProgressStage`): validating, backing up, staging, installing, verifying, rolling back, uninstalling và completed.
 - Cancellation được chấp nhận ở điểm an toàn. Sau khi bắt đầu commit, use case phải hoàn tất commit hoặc rollback trước khi trả về cancelled.
 - Mỗi installation chỉ có một operation thay đổi state tại một thời điểm.
 - Catalog/status read có thể chạy song song nếu không đọc file tạm chưa commit.
