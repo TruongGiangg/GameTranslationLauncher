@@ -169,6 +169,25 @@ public sealed class DetectInstallationStatusUseCaseTests
         Assert.AreEqual(expected, await useCase.ExecuteAsync(CreatePackage(originalSha256: [ManifestHash]), CreateInstallation()));
     }
 
+    [TestMethod]
+    [DataRow("1.1.0", InstallationStatus.UpdateAvailable)]
+    [DataRow("1.0.0", InstallationStatus.Damaged)]
+    public async Task ExecuteAsync_GameRestoredOriginalDeclaredByPackage_OffersUpdateOnlyForNewerPackage(
+        string availableVersion,
+        InstallationStatus expected)
+    {
+        var newOriginal = new string('c', 64);
+        var reader = CreateMatchingFileReader();
+        reader.States["Game/Mods/vi.pak"] = new InstalledFileState(true, 11, newOriginal);
+        var useCase = CreateUseCase(true, CreateReceipt(), reader);
+
+        var status = await useCase.ExecuteAsync(
+            CreatePackage(availableVersion, originalSha256: [newOriginal]),
+            CreateInstallation());
+
+        Assert.AreEqual(expected, status);
+    }
+
     private static DetectInstallationStatusUseCase CreateUseCase(
         bool isMatchingGame,
         InstallationReceipt? receipt = null,

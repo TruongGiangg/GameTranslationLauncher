@@ -129,6 +129,7 @@ public sealed class DetectInstallationStatusUseCase
         CancellationToken cancellationToken)
     {
         var payload = package.PayloadFiles.ToDictionary(file => file.Destination, StringComparer.OrdinalIgnoreCase);
+        var isNewerPackage = Version.Parse(package.PackageVersion) > Version.Parse(receipt.PackageVersion);
         var status = InstallationStatus.Installed;
         foreach (var file in receipt.Files)
         {
@@ -146,6 +147,13 @@ public sealed class DetectInstallationStatusUseCase
                     && target.HasUnknownGameHash(state.Sha256))
                 {
                     return InstallationStatus.GameUpdated;
+                }
+
+                // Game updated and the newer package already supports its new originals: let the version check offer the update.
+                if (isNewerPackage
+                    && InstallPlanFileClassifier.IsReplacedByGameUpdate(file, payload.GetValueOrDefault(file.Destination), state))
+                {
+                    continue;
                 }
 
                 // Steam có thể chỉ thay một phần gói. Kiểm tra tiếp để ưu tiên GameUpdated.

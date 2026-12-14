@@ -54,11 +54,30 @@ internal sealed class InstallPlanFileClassifier
                 continue;
             }
 
-            files.Add(ClassifyOwnedDestination(packageFile, previousFile));
+            var ownedState = await fileStateReader.ReadAsync(
+                request.Installation.GameRoot,
+                packageFile.Destination,
+                cancellationToken);
+            files.Add(IsReplacedByGameUpdate(previousFile, packageFile, ownedState)
+                // The game put back its own (new) original: back it up again instead of keeping the stale backup.
+                ? CreateExternalReplacement(packageFile, ownedState)
+                : ClassifyOwnedDestination(packageFile, previousFile));
         }
 
         return files;
     }
+
+    /// <summary>
+    /// True when a game update overwrote our installed file with an original that the newer package declares.
+    /// </summary>
+    public static bool IsReplacedByGameUpdate(
+        InstalledFileReceipt receiptFile,
+        GamePackageFile? packageFile,
+        InstalledFileState state) =>
+        packageFile is not null
+        && state.Exists
+        && !string.Equals(state.Sha256, receiptFile.InstalledSha256, StringComparison.OrdinalIgnoreCase)
+        && packageFile.IsOriginalFile(state.Sha256);
 
     public static IReadOnlyList<InstallPlanRemoval> BuildRemovals(
         InstallationReceipt receipt,

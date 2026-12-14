@@ -116,8 +116,8 @@ public sealed class BuildInstallPlanUseCase
         CancellationToken cancellationToken)
     {
         ValidateReceiptIdentity(receipt, request);
-        await EnsureReceiptFilesIntactAsync(receipt, cancellationToken);
         ValidateVersionTransition(kind, receipt, request);
+        await EnsureReceiptFilesIntactAsync(kind, receipt, request, cancellationToken);
 
         var files = await fileClassifier.BuildWithReceiptAsync(receipt, request, cancellationToken);
         var removals = InstallPlanFileClassifier.BuildRemovals(receipt, files);
@@ -134,15 +134,26 @@ public sealed class BuildInstallPlanUseCase
     }
 
     private async Task EnsureReceiptFilesIntactAsync(
+        InstallationOperationKind kind,
         InstallationReceipt receipt,
+        ApplyTranslationRequest request,
         CancellationToken cancellationToken)
     {
+        var packageFiles = GamePackageFileEnumerator.Enumerate(request.AvailablePackage.Package)
+            .ToDictionary(file => file.Destination, StringComparer.OrdinalIgnoreCase);
         foreach (var file in receipt.Files)
         {
             var state = await fileStateReader.ReadAsync(
                 receipt.GameRoot,
                 file.Destination,
                 cancellationToken);
+            if (kind == InstallationOperationKind.Update
+                && InstallPlanFileClassifier.IsReplacedByGameUpdate(
+                    file, packageFiles.GetValueOrDefault(file.Destination), state))
+            {
+                continue;
+            }
+
             if (!state.Exists
                 || state.SizeBytes != file.InstalledSizeBytes
                 || !string.Equals(state.Sha256, file.InstalledSha256, StringComparison.OrdinalIgnoreCase))

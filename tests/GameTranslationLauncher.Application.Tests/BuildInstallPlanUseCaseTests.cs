@@ -84,11 +84,44 @@ public sealed class BuildInstallPlanUseCaseTests
         Assert.AreEqual(InstallationErrorCode.Conflict, exception.ErrorCode);
     }
 
-    private static BuildInstallPlanUseCase CreateUseCase(FakeFileStateReader? fileReader = null)
+    [TestMethod]
+    public async Task BuildUpdateAsync_GameRestoredNewOriginal_BacksUpNewOriginalAndReplaces()
+    {
+        var newOriginal = new string('d', 64);
+        var fileReader = new FakeFileStateReader();
+        fileReader.States["Game/Mods/vi.pak"] = new InstalledFileState(true, 10, newOriginal);
+        var request = CreateRequest(CreatePackage(originalSha256: [newOriginal], packageVersion: "1.1.0"));
+        var receipt = new InstallationReceipt(
+            1,
+            request.Installation.InstallationId,
+            "sample-game",
+            request.Installation.GameRoot,
+            "1.0.0",
+            new string('e', 64),
+            "1.0.0",
+            DateTimeOffset.UtcNow,
+            [],
+            [
+                new InstalledFileReceipt(
+                    "Game/Mods/vi.pak", new string('a', 64), 20, PackageFileRole.Translation, null,
+                    InstalledFileOwnership.Replaced, "Game/Mods/vi.pak.original", FileHash, 10)
+            ]);
+        var useCase = CreateUseCase(fileReader, receipt);
+
+        var plan = await useCase.BuildUpdateAsync(Guid.NewGuid(), request);
+
+        var file = plan.Files.Single();
+        Assert.AreEqual(InstallFileAction.ReplaceExternal, file.Action);
+        Assert.AreEqual(newOriginal, file.OriginalFileState!.Sha256);
+    }
+
+    private static BuildInstallPlanUseCase CreateUseCase(
+        FakeFileStateReader? fileReader = null,
+        InstallationReceipt? receipt = null)
     {
         return new BuildInstallPlanUseCase(
             new MatchingDetector(),
-            new EmptyReceiptRepository(),
+            new EmptyReceiptRepository(receipt),
             fileReader ?? new FakeFileStateReader(),
             new ValidIntegrityVerifier());
     }
@@ -111,7 +144,8 @@ public sealed class BuildInstallPlanUseCaseTests
 
     private static AvailableGamePackage CreatePackage(
         bool withPrerequisite = false,
-        IReadOnlyList<string>? originalSha256 = null)
+        IReadOnlyList<string>? originalSha256 = null,
+        string packageVersion = "1.0.0")
     {
         var prerequisites = withPrerequisite
             ? new[]
@@ -136,7 +170,7 @@ public sealed class BuildInstallPlanUseCaseTests
             1,
             "sample-game",
             "Sample Game",
-            "1.0.0",
+            packageVersion,
             "vi",
             new DateOnly(2026, 9, 12),
             new GameInstallDetection([], []),
@@ -162,13 +196,13 @@ public sealed class BuildInstallPlanUseCaseTests
             Task.FromResult(true);
     }
 
-    private sealed class EmptyReceiptRepository : IInstallationReceiptRepository
+    private sealed class EmptyReceiptRepository(InstallationReceipt? receipt = null) : IInstallationReceiptRepository
     {
         public Task<InstallationReceipt?> FindAsync(
             string gameId,
             Guid installationId,
             CancellationToken cancellationToken = default) =>
-            Task.FromResult<InstallationReceipt?>(null);
+            Task.FromResult(receipt);
 
         public Task SaveAsync(
             InstallationReceipt receipt,
