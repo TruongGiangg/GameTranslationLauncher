@@ -5,9 +5,19 @@ namespace GameTranslationLauncher.Wpf;
 /// </summary>
 public partial class App : System.Windows.Application
 {
+    // Held for the app's lifetime; Windows releases it when the process exits.
+    private static System.Threading.Mutex? singleInstanceMutex;
+
     protected override async void OnStartup(System.Windows.StartupEventArgs e)
     {
         base.OnStartup(e);
+        singleInstanceMutex = new System.Threading.Mutex(true, @"Local\TGLauncher.SingleInstance", out var isFirstInstance);
+        if (!isFirstInstance)
+        {
+            ActivateRunningInstance();
+            Shutdown();
+            return;
+        }
 
         var artworkResolver = new Services.GameArtworkResolver();
         var viewModel = Composition.LauncherCompositionRoot.CreateGameLibraryViewModel(artworkResolver);
@@ -56,4 +66,28 @@ public partial class App : System.Windows.Application
             await viewModel.LoadAsync();
         }), viewModel.CheckForUpdatesAsync());
     }
+
+    private static void ActivateRunningInstance()
+    {
+        using var current = System.Diagnostics.Process.GetCurrentProcess();
+        foreach (var process in System.Diagnostics.Process.GetProcessesByName(current.ProcessName))
+        {
+            using (process)
+            {
+                if (process.Id != current.Id && process.MainWindowHandle != IntPtr.Zero)
+                {
+                    const int SwRestore = 9;
+                    ShowWindow(process.MainWindowHandle, SwRestore);
+                    SetForegroundWindow(process.MainWindowHandle);
+                    return;
+                }
+            }
+        }
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool SetForegroundWindow(IntPtr hWnd);
 }

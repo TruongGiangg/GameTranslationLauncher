@@ -608,6 +608,10 @@ public sealed class GameOperationViewModel : ObservableObject
             return;
         }
 
+        // Reading a ggpk index takes tens of seconds; show it is running and block repeat clicks.
+        isCheckingStatus = true;
+        RaiseCommandStates();
+        ShowResult(false, text.CheckingStatus);
         try
         {
             await checkStatus(game);
@@ -616,6 +620,11 @@ public sealed class GameOperationViewModel : ObservableObject
         catch (Exception)
         {
             ShowResult(true, text.StatusCheckFailed);
+        }
+        finally
+        {
+            isCheckingStatus = false;
+            RaiseCommandStates();
         }
     }
 
@@ -648,7 +657,9 @@ public sealed class GameOperationViewModel : ObservableObject
         OnPropertyChanged(nameof(HasOperationMessage));
     }
 
-    private bool CanInteract() => selectedGame?.HasTranslationPackage == true && !IsOperationInProgress && !IsConfirmationVisible;
+    private bool isCheckingStatus;
+
+    private bool CanInteract() => selectedGame?.HasTranslationPackage == true && !IsOperationInProgress && !IsConfirmationVisible && !isCheckingStatus;
 
     private void RaiseCommandStates()
     {

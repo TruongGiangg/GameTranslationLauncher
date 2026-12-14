@@ -7,6 +7,7 @@ public sealed record LauncherOperationText(
     string StatusRefreshed,
     string UpdatesChecked,
     string StatusCheckFailed,
+    string CheckingStatus,
     string FolderNotChanged,
     string FolderSaved,
     string FolderVerificationFailed,

@@ -133,7 +133,7 @@ public static class LauncherTextFactory
             "Filter: {0}", "No game matches.", "Show all games"));
 
     private static LauncherOperationText CreateVietnameseOperationText() => new(
-        "Đã kiểm tra trạng thái game.", "Đã kiểm tra bản dịch và trạng thái file.", "Không thể kiểm tra trạng thái game.", "Chưa thay đổi thư mục game.", "Đã xác nhận và lưu thư mục game.",
+        "Đã kiểm tra trạng thái game.", "Đã kiểm tra bản dịch và trạng thái file.", "Không thể kiểm tra trạng thái game.", "Đang kiểm tra trạng thái game, có thể mất vài chục giây...", "Chưa thay đổi thư mục game.", "Đã xác nhận và lưu thư mục game.",
         "Không thể xác nhận thư mục game đã chọn.", "Đang tải bản Việt hóa", "Không thể tải hoặc xác minh bản Việt hóa.",
         "Đang kiểm tra package và lập kế hoạch an toàn.", "Đã hủy trước khi thao tác file.", "Không thể lập kế hoạch cài đặt an toàn.",
         "Xóa thông tin cài đặt?", "Game đã cập nhật. Launcher chỉ xóa thông tin cài đặt, giữ nguyên file game và bản sao lưu.", "XÓA THÔNG TIN",
@@ -154,7 +154,7 @@ public static class LauncherTextFactory
         "Hoàn tất!");
 
     private static LauncherOperationText CreateEnglishOperationText() => new(
-        "Game status was checked.", "Translation and file status were checked.", "Unable to check the game status.", "The game folder was not changed.", "The game folder was verified and saved.",
+        "Game status was checked.", "Translation and file status were checked.", "Unable to check the game status.", "Checking the game status, this can take up to a minute...", "The game folder was not changed.", "The game folder was verified and saved.",
         "The selected game folder could not be verified.", "Downloading translation", "Unable to download or verify the translation.",
         "Checking the package and preparing a safe plan.", "Cancelled before changing any files.", "Unable to prepare a safe installation plan.",
         "Forget installation?", "The game has updated. Only the installation record will be removed. Game files and backups will stay unchanged.", "FORGET INSTALLATION",
