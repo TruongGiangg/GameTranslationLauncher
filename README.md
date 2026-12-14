@@ -1,116 +1,59 @@
-# Translation Game Launcher
+# TG Launcher
 
-Translation Game Launcher là ứng dụng Windows dùng để quản lý các bản Việt hóa đã hoàn thành trong repository này. Ứng dụng sẽ đọc các gói game theo một cấu trúc thống nhất, cho phép người dùng chọn thư mục game, kiểm tra trạng thái, cài đặt, cập nhật và gỡ bỏ bản Việt hóa một cách an toàn. Game đã có tab nhưng **chưa Việt hóa** chỉ hiện phần giới thiệu/trạng thái và không cho thao tác file. Artwork đặt tại `../images/<game-id>/`; logo riêng của Launcher đặt tại `../images/logo/`.
+**TG Launcher** is a Windows app that installs, updates and removes Vietnamese translations for PC games — safely, with backups, and without touching anything it did not put there.
 
-Launcher là một phần độc lập với pipeline tạo bản dịch:
+Pick a game, point the launcher at its install folder, and click install. When a new translation version is published, the launcher tells you on start-up and updates it in place: no need to download a new installer.
 
-- Pipeline ở thư mục [`../scripts/`](../scripts/) chịu trách nhiệm tạo các file phát hành.
-- Dữ liệu từng game nằm trong [`../games/`](../games/).
-- Launcher chỉ quản lý package đã được tạo; không thực hiện dịch, giải nén tài nguyên hoặc chỉnh sửa CSV.
+![Game details](docs/screenshots/game-details.png)
 
-## Thứ tự đọc bắt buộc
+## Features
 
-Trước khi phân tích hoặc chỉnh sửa Launcher, con người và AI phải đọc theo thứ tự sau:
+- **One place for every translation** — a library of supported and upcoming games, with search (accent-insensitive, short aliases like `pz2`), filters and sorting.
+- **Safe install / update / uninstall** — every original game file is backed up and verified by SHA-256 before it is replaced; uninstall restores exactly those originals.
+- **Clear status per game** — not installed, installed, update available, damaged, or *game updated, waiting for a new translation* (the launcher refuses to install an old translation over a newer game build).
+- **Translations update over the internet** — the launcher reads a package catalog from this repository's [`packages`](https://github.com/TruongGiangg/GameTranslationLauncher/releases/tag/packages) release. Downloads are size- and hash-checked and safely extracted before anything is installed. Offline, the bundled packages keep working.
+- **Launcher self-update** — new launcher versions are announced from [GitHub Releases](https://github.com/TruongGiangg/GameTranslationLauncher/releases/latest).
+- **Self-contained** — ships its own .NET runtime; no SDK or runtime to install.
 
-1. [`README.md`](README.md): phạm vi, mục tiêu và cách sử dụng bộ tài liệu.
-2. [`WORKFLOW.md`](WORKFLOW.md): quy trình thực hiện công việc, các giai đoạn và tiêu chí hoàn thành.
-3. [`RULES.md`](RULES.md): quy tắc bắt buộc về SOLID, MVVM, đặt tên, chia class, viết hàm, kiểm thử và an toàn file.
-4. [`DESIGN.md`](DESIGN.md): kiến trúc, cấu trúc solution, mô hình dữ liệu và luồng cài đặt/cập nhật/gỡ bỏ.
+| Game library | Path of Exile 2 |
+|---|---|
+| ![Game library](docs/screenshots/game-library.png) | ![Path of Exile 2](docs/screenshots/path-of-exile-2.png) |
 
-Các quy tắc chung của repository trong [`../README.md`](../README.md), [`../docs/system-architecture.md`](../docs/system-architecture.md) và [`../docs/code-standards.md`](../docs/code-standards.md) vẫn được giữ nguyên. Tài liệu trong thư mục này chỉ bổ sung quy định dành riêng cho Launcher.
+## Translated games
 
-## Mục tiêu của phiên bản đầu tiên
+Path of Exile 2 (standalone and Steam/Epic), No Rest for the Wicked, Planet Zoo 2, Crimson Moon, Tiny Eden, The Witcher 3: Wild Hunt — plus more listed as *coming soon* in the app.
 
-Phiên bản MVP phải cung cấp được các chức năng sau:
+## Install
 
-- Đọc danh sách game đã có package tương thích với Launcher.
-- Cho phép chọn hoặc xác nhận thư mục cài game trên máy người dùng.
-- Kiểm tra thư mục được chọn có đúng game hay không.
-- Hiển thị một trong các trạng thái: chưa cài, đã cài, có bản cập nhật, thiếu file hoặc file đã bị thay đổi.
-- Cài đặt bản Việt hóa từ package local.
-- Cập nhật bản Việt hóa mà không làm mất file gốc đã backup.
-- Gỡ đúng các file do Launcher quản lý và khôi phục file gốc khi cần.
-- Hiển thị tiến độ, kết quả và lỗi có thể xử lý được.
-- Lưu trạng thái cài đặt riêng cho từng máy trong `%LOCALAPPDATA%`.
+1. Download `TGLauncherSetup.exe` from the [latest release](https://github.com/TruongGiangg/GameTranslationLauncher/releases/latest) (Windows 10/11, 64-bit).
+2. Run it, then open **TG Launcher** from the Desktop or Start menu.
+3. Select a game, choose its install folder, and click install. Close the game first.
 
-Update qua Internet, tự cập nhật Launcher và tự động phát hiện mọi nền tảng phân phối game không thuộc MVP. Các phần đó chỉ được thực hiện sau khi quy trình local đã được kiểm thử đầy đủ.
+Uninstalling the launcher does not delete `%LOCALAPPDATA%\GameTranslationLauncher`: it holds the receipts and backups needed to restore your game files.
 
-## Nguyên tắc nền tảng
+> Modifying game files can be against a game's terms of service. Use translations at your own risk.
 
-- **An toàn dữ liệu trước tiện lợi:** không xóa hoặc ghi đè file ngoài kế hoạch cài đặt đã xác minh.
-- **Manifest điều khiển hành vi:** không hardcode tên game, đường dẫn game hoặc danh sách file trong ViewModel hay dịch vụ cài đặt.
-- **Có thể hoàn tác:** thao tác thay đổi file phải có backup, xác minh và rollback phù hợp.
-- **Một nguồn sự thật:** package manifest mô tả nội dung phát hành; installation receipt mô tả những gì đã được cài trên máy.
-- **UI không chứa nghiệp vụ:** WPF dùng MVVM; ViewModel gọi use case thay vì tự đọc, copy hoặc xóa file.
-- **Tái sử dụng có chủ đích:** logic dùng chung nằm ở Domain/Application/Infrastructure phù hợp, không sao chép giữa các game.
-- **Class và hàm có trách nhiệm rõ:** không để một class tích lũy hàng nghìn dòng hoặc một hàm xử lý toàn bộ quy trình.
+## For developers
 
-Chi tiết bắt buộc được quy định tại [`RULES.md`](RULES.md). Sơ đồ phụ thuộc và vị trí từng loại class nằm tại [`DESIGN.md`](DESIGN.md).
-
-## Cấu trúc hiện tại
-
-```text
-Launcher/
-├── README.md
-├── WORKFLOW.md
-├── RULES.md
-├── DESIGN.md
-├── contracts/
-│   ├── launcher-package.schema.json
-│   ├── installation-receipt.schema.json
-│   └── launcher-settings.schema.json
-├── build/
-│   └── installer/
-│       └── TGLauncher.aip
-├── GameTranslationLauncher.sln
-├── Build-Installer.ps1
-├── Installer/                 # artifact tạo ra, không lưu source
-├── src/
-│   ├── GameTranslationLauncher.Domain/
-│   ├── GameTranslationLauncher.Application/
-│   ├── GameTranslationLauncher.Infrastructure/
-│   └── GameTranslationLauncher.Wpf/
-└── tests/
-    ├── GameTranslationLauncher.Application.Tests/
-    └── GameTranslationLauncher.Infrastructure.Tests/
-```
-
-Project test Domain chỉ được tạo khi có behavior cần kiểm thử tại layer đó; không tạo project hoặc file placeholder. Thư mục `App/` là đầu ra duy nhất của WPF cho cả build `Debug`, `Release` và publish; người dùng chỉ chạy Launcher từ đây. WPF build `Debug`/`Release` là self-contained `win-x64`, nên chạy hoặc debug không phụ thuộc .NET runtime cài trên máy. Vì hai configuration dùng chung một thư mục, lần build sau sẽ thay file đầu ra của lần build trước. Trạng thái triển khai thực tế được cập nhật trong [`WORKFLOW.md`](WORKFLOW.md).
-
-Build và chạy test từ thư mục `Launcher/`:
+Requirements: Windows, .NET 10 SDK. Optional: Advanced Installer 21.2 for the installer.
 
 ```powershell
 dotnet build GameTranslationLauncher.sln
 dotnet test GameTranslationLauncher.sln --no-build
+.\Publish-App.ps1        # self-contained app -> App/TGLauncher.exe
+.\Build-Installer.ps1    # installer -> Installer/TGLauncherSetup-<version>.exe
 ```
 
-Để tạo bản phát hành Windows độc lập, chạy:
+The version comes from `<Version>` in `src/GameTranslationLauncher.Wpf/GameTranslationLauncher.Wpf.csproj`.
 
-```powershell
-.\Publish-App.ps1
+```text
+src/
+  GameTranslationLauncher.Domain/          packages, detection, installation models
+  GameTranslationLauncher.Application/     use cases: catalog, status, install/update/uninstall plans
+  GameTranslationLauncher.Infrastructure/  file system, ggpk container patching, GitHub catalog/updates
+  GameTranslationLauncher.Wpf/             WPF + MVVM user interface
+tests/                                     MSTest projects for Application and Infrastructure
+contracts/                                 JSON schemas: package manifest, installation receipt, settings
 ```
 
-Sau khi hoàn tất, chỉ cần mở `App/TGLauncher.exe`. Tên project nội bộ `GameTranslationLauncher.Wpf` chỉ mô tả layer giao diện; không xuất hiện trong tên ứng dụng phát hành.
-
-Để tạo bộ cài Windows, cần có Advanced Installer 21.2 rồi chạy:
-
-```powershell
-.\Build-Installer.ps1
-```
-
-Script lấy version từ thuộc tính `<Version>` của project WPF, đồng bộ catalog vào project [`build/installer/TGLauncher.aip`](build/installer/TGLauncher.aip), rồi tạo file `Installer/TGLauncherSetup-<version>.exe`. Có thể mở file `.aip` trực tiếp bằng Advanced Installer để xem hoặc chỉnh các tùy chọn bộ cài. Bộ cài bao gồm bản self-contained `win-x64`, catalog package hiện có trong `../games/*/dist/launcher/`, shortcut Desktop tên `TGLauncher.exe`, shortcut Start Menu tên `TGLauncher` để Windows Search tìm thấy, và uninstaller; người nhận không cần cài .NET SDK hoặc runtime. Gỡ Launcher chỉ gỡ ứng dụng/package đã phát hành, không xóa `%LOCALAPPDATA%/GameTranslationLauncher` vì nơi này có receipt và backup cần thiết để khôi phục file game an toàn.
-
-## Quy tắc duy trì tài liệu
-
-Khi yêu cầu mới làm thay đổi phạm vi, dữ liệu, kiến trúc hoặc quy chuẩn:
-
-1. Cập nhật file tài liệu chịu trách nhiệm cho nội dung đó.
-2. Kiểm tra và cập nhật các liên kết hoặc nội dung liên quan trong ba file còn lại.
-3. Sau khi tài liệu phản ánh đúng quyết định mới, mới áp dụng thay đổi vào code.
-4. Khi hoàn thành, cập nhật trạng thái và bằng chứng kiểm thử trong [`WORKFLOW.md`](WORKFLOW.md).
-
-Không sao chép cùng một quy tắc chi tiết vào nhiều file. Mỗi nội dung chỉ có một file làm nguồn chính; các file khác liên kết đến nguồn đó.
-
-## Bắt đầu một công việc mới
-
-Thực hiện checklist tại phần **Quy trình cho mỗi yêu cầu** trong [`WORKFLOW.md`](WORKFLOW.md). Nếu thay đổi cần tạo hoặc di chuyển class, phải đối chiếu cấu trúc trong [`DESIGN.md`](DESIGN.md) và quy tắc chia trách nhiệm trong [`RULES.md`](RULES.md) trước khi viết code.
+Project documents (Vietnamese): [WORKFLOW.md](WORKFLOW.md) (process and status), [RULES.md](RULES.md) (coding rules), [DESIGN.md](DESIGN.md) (architecture and install flow), [docs/remote-packages.md](docs/remote-packages.md) (publishing translation packages).
