@@ -22,10 +22,10 @@
     <ROW Property="ARPPRODUCTICON" Value="tgminimallogored.exe" Type="8"/>
     <ROW Property="ARPSYSTEMCOMPONENT" Value="1"/>
     <ROW Property="Manufacturer" Value="TGLauncher"/>
-    <ROW Property="ProductCode" Value="1033:{8F3785D1-2507-4767-AB6A-E145219FB66D} " Type="16"/>
+    <ROW Property="ProductCode" Value="1033:{EE9D3481-41D9-4B57-8DC3-D2012141676C} " Type="16"/>
     <ROW Property="ProductLanguage" Value="1033"/>
     <ROW Property="ProductName" Value="TGLauncher"/>
-    <ROW Property="ProductVersion" Value="1.2.0" Options="32"/>
+    <ROW Property="ProductVersion" Value="1.2.1" Options="32"/>
     <ROW Property="SecureCustomProperties" Value="OLDPRODUCTS;AI_NEWERPRODUCTFOUND;AI_SETUPEXEPATH;SETUPEXEDIR"/>
     <ROW Property="UpgradeCode" Value="{36AC48D4-E47D-4F21-BDCF-0B7FD70B75CB}"/>
     <ROW Property="WindowsType9X" MultiBuildValue="DefaultBuild:Windows 9x/ME" ValueLocId="-"/>
@@ -210,256 +210,256 @@
     <ROW Directory="worldcutter_Dir" Directory_Parent="specific_skill_stat_description_Dir" DefaultDir="WORLDC~1|worldcutter"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiCompsComponent">
-    <ROW Component="AI_CustomARPName" ComponentId="{2A71CFDE-1560-4930-AD14-FCB51E8ECF7A}" Directory_="APPDIR" Attributes="260" KeyPath="DisplayName" Options="1"/>
+    <ROW Component="AI_CustomARPName" ComponentId="{02D67170-5509-4E21-84E1-1CC0151C00B3}" Directory_="APPDIR" Attributes="260" KeyPath="DisplayName" Options="1"/>
     <ROW Component="AI_ExePath" ComponentId="{6F370AE1-57BD-4146-9B95-3C2CDCD86899}" Directory_="APPDIR" Attributes="260" KeyPath="AI_ExePath"/>
-    <ROW Component="AsmResolver.DotNet.dll" ComponentId="{AE07DD46-C577-4538-83F3-75F559B6C727}" Directory_="net35_Dir" Attributes="0" KeyPath="AsmResolver.DotNet.dll"/>
-    <ROW Component="AsmResolver.DotNet.dll_1" ComponentId="{C6930CAF-4A71-4A93-BC87-8F8FC5A76762}" Directory_="net6_Dir" Attributes="0" KeyPath="AsmResolver.DotNet.dll_1"/>
-    <ROW Component="AsmResolver.PE.File.dll" ComponentId="{82467209-F801-4281-AABF-3A8C85C129E9}" Directory_="net35_Dir" Attributes="0" KeyPath="AsmResolver.PE.File.dll"/>
-    <ROW Component="AsmResolver.PE.File.dll_1" ComponentId="{E1177423-EC61-4A5E-8699-2D58848A342E}" Directory_="net6_Dir" Attributes="0" KeyPath="AsmResolver.PE.File.dll_1"/>
-    <ROW Component="AsmResolver.PE.dll" ComponentId="{063D1F27-0EF0-4557-B970-3918E30B5DFB}" Directory_="net35_Dir" Attributes="0" KeyPath="AsmResolver.PE.dll"/>
-    <ROW Component="AsmResolver.PE.dll_1" ComponentId="{0B11310C-07D7-4CBB-ADDF-AC4FEF40CB91}" Directory_="net6_Dir" Attributes="0" KeyPath="AsmResolver.PE.dll_1"/>
-    <ROW Component="AsmResolver.dll" ComponentId="{C6BFC75B-5C32-47AC-AC3B-2635AF7EBB66}" Directory_="net35_Dir" Attributes="0" KeyPath="AsmResolver.dll"/>
-    <ROW Component="AsmResolver.dll_1" ComponentId="{1676BDC3-F0B2-4944-B96D-6A1A7BE06E2D}" Directory_="net6_Dir" Attributes="0" KeyPath="AsmResolver.dll_1"/>
-    <ROW Component="AssetRipper.Primitives.dll" ComponentId="{B759141C-1455-40EA-BEED-E2BA3409E9B5}" Directory_="net35_Dir" Attributes="0" KeyPath="AssetRipper.Primitives.dll"/>
-    <ROW Component="AssetRipper.Primitives.dll_1" ComponentId="{DAA7F4E5-A3D1-4A0C-BABB-8608FA9C47D6}" Directory_="net6_Dir" Attributes="0" KeyPath="AssetRipper.Primitives.dll_1"/>
-    <ROW Component="AssetsTools.NET.dll" ComponentId="{10524F1C-A43F-4A5B-BFF5-2691DD43B6A0}" Directory_="net35_Dir" Attributes="0" KeyPath="AssetsTools.NET.dll"/>
-    <ROW Component="AssetsTools.NET.dll_1" ComponentId="{CEE20C60-7C88-4303-A28A-9A4C71F1C45A}" Directory_="net6_Dir" Attributes="0" KeyPath="AssetsTools.NET.dll_1"/>
-    <ROW Component="CHANGELOG.md" ComponentId="{2880D86D-EC5D-4A41-A59A-4DD834A32F31}" Directory_="Documentation_Dir" Attributes="0" KeyPath="CHANGELOG.md" Type="0"/>
-    <ROW Component="Demeo.dll" ComponentId="{02B4D593-0B2D-46AB-8D6F-1F0D72444AD4}" Directory_="CompatibilityLayers_Dir" Attributes="256" KeyPath="Demeo.dll"/>
-    <ROW Component="Harmony.dll" ComponentId="{4BE5D567-0110-4A62-99B6-E412A6C6F850}" Directory_="net35_Dir" Attributes="0" KeyPath="Harmony.dll"/>
-    <ROW Component="Harmony.dll_1" ComponentId="{DF6898C3-8018-4450-A47C-4C11B6FE6A22}" Directory_="net6_Dir" Attributes="0" KeyPath="Harmony.dll_1"/>
-    <ROW Component="IPA.dll" ComponentId="{2F7EA09F-3929-4A4F-A084-F94E5DBDD05D}" Directory_="CompatibilityLayers_Dir" Attributes="256" KeyPath="IPA.dll"/>
-    <ROW Component="IPA.dll.mdb" ComponentId="{68715574-DD69-4A10-9219-E25D65DF63B3}" Directory_="CompatibilityLayers_Dir" Attributes="0" KeyPath="IPA.dll.mdb" Type="0"/>
-    <ROW Component="Iced.dll" ComponentId="{20DBE05D-FDAC-4FA2-A528-D28CF9B7682F}" Directory_="net6_Dir" Attributes="0" KeyPath="Iced.dll"/>
-    <ROW Component="Il2Cpp.deps.json" ComponentId="{6E3DFA0B-BCC6-468E-9225-760F973C2764}" Directory_="SupportModules_Dir" Attributes="0" KeyPath="Il2Cpp.deps.json" Type="0"/>
-    <ROW Component="Il2Cpp.dll" ComponentId="{BA0FA44F-98CC-4805-994D-F1139290BC7C}" Directory_="SupportModules_Dir" Attributes="256" KeyPath="Il2Cpp.dll"/>
-    <ROW Component="Il2CppAssemblyGenerator.deps.json" ComponentId="{26C94F81-5657-4586-B456-2AE30DD8A13A}" Directory_="Il2CppAssemblyGenerator_Dir" Attributes="0" KeyPath="Il2CppAssemblyGenerator.deps.json" Type="0"/>
-    <ROW Component="Il2CppAssemblyGenerator.dll" ComponentId="{B5E58F45-8B1A-49CE-83E3-6B44D2D2B6EC}" Directory_="Il2CppAssemblyGenerator_Dir" Attributes="256" KeyPath="Il2CppAssemblyGenerator.dll"/>
-    <ROW Component="Il2CppInterop.Common.dll" ComponentId="{6296A9D0-A3B3-4101-B0D4-C54D782FAC2B}" Directory_="net6_Dir" Attributes="0" KeyPath="Il2CppInterop.Common.dll"/>
-    <ROW Component="Il2CppInterop.Generator.dll" ComponentId="{8E5D7357-F861-4066-9A8C-12B2C0F530A7}" Directory_="net6_Dir" Attributes="0" KeyPath="Il2CppInterop.Generator.dll"/>
-    <ROW Component="Il2CppInterop.HarmonySupport.dll" ComponentId="{430C3635-9E71-48AC-8B91-230C84A19558}" Directory_="net6_Dir" Attributes="0" KeyPath="Il2CppInterop.HarmonySupport.dll"/>
-    <ROW Component="Il2CppInterop.Runtime.dll" ComponentId="{464B6C95-0743-4BF8-A886-A1102DF90E7A}" Directory_="net6_Dir" Attributes="0" KeyPath="Il2CppInterop.Runtime.dll"/>
-    <ROW Component="IndexRange.dll" ComponentId="{BD31228E-FB76-4F73-B2CB-51C54BDB90A5}" Directory_="net35_Dir" Attributes="0" KeyPath="IndexRange.dll"/>
-    <ROW Component="IndexRange.dll_1" ComponentId="{81A84F6F-87F2-42F8-95E4-0AF9E67689AE}" Directory_="net6_Dir" Attributes="0" KeyPath="IndexRange.dll_1"/>
-    <ROW Component="Loc.ovl" ComponentId="{34597D4D-EA62-454F-A81D-C92CC9CBB3AB}" Directory_="payload_3_Dir" Attributes="0" KeyPath="Loc.ovl" Type="0"/>
-    <ROW Component="MelonLoader.NativeHost.dll" ComponentId="{E789432D-2B06-46B5-BB52-83447BCBB64F}" Directory_="net6_Dir" Attributes="256" KeyPath="MelonLoader.NativeHost.dll"/>
-    <ROW Component="MelonLoader.deps.json" ComponentId="{8027B5BB-0DDF-489A-9868-6A2720ABE6C3}" Directory_="net6_Dir" Attributes="0" KeyPath="MelonLoader.deps.json" Type="0"/>
-    <ROW Component="MelonLoader.dll" ComponentId="{0469C775-0BBC-4D36-AAFB-BFAF9BFB895F}" Directory_="net35_Dir" Attributes="256" KeyPath="MelonLoader.dll"/>
-    <ROW Component="MelonLoader.dll.mdb" ComponentId="{59D7C8C2-1D0A-4349-8C18-C9095929B24C}" Directory_="net35_Dir" Attributes="0" KeyPath="MelonLoader.dll.mdb" Type="0"/>
-    <ROW Component="MelonLoader.dll_1" ComponentId="{2CA93F9A-4DDA-491F-ABE6-93914B38C37A}" Directory_="net6_Dir" Attributes="256" KeyPath="MelonLoader.dll_1"/>
-    <ROW Component="Microsoft.Bcl.AsyncInterfaces.dll" ComponentId="{A37C9F16-B125-49B9-AA24-4CA7FEE6578A}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Bcl.AsyncInterfaces.dll"/>
-    <ROW Component="Microsoft.Bcl.Memory.dll" ComponentId="{3367738C-6DA6-458E-82F4-3202CEF6A2B2}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Bcl.Memory.dll"/>
-    <ROW Component="Microsoft.Diagnostics.NETCore.Client.dll" ComponentId="{4A8768AD-2619-498C-948F-EE8DB593C58F}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Diagnostics.NETCore.Client.dll"/>
-    <ROW Component="Microsoft.Diagnostics.Runtime.dll" ComponentId="{7CFB70F0-1D88-4151-BCE1-A1FD3E7CBD2E}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Diagnostics.Runtime.dll"/>
-    <ROW Component="Microsoft.Extensions.Configuration.Abstractions.dll" ComponentId="{F3409AF6-93C7-4F12-8AB2-2E6BD8720CBA}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.Configuration.Abstractions.dll"/>
-    <ROW Component="Microsoft.Extensions.Configuration.dll" ComponentId="{5A4CECC5-0099-417C-B1B1-FAB91532C205}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.Configuration.dll"/>
-    <ROW Component="Microsoft.Extensions.DependencyInjection.Abstractions.dll" ComponentId="{16A8C06D-74D7-4C74-8E26-EFA67354158E}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.DependencyInjection.Abstractions.dll"/>
-    <ROW Component="Microsoft.Extensions.DependencyInjection.dll" ComponentId="{E497CBDA-8778-49C6-91EC-7C3B0C8D9A1B}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.DependencyInjection.dll"/>
-    <ROW Component="Microsoft.Extensions.Logging.Abstractions.dll" ComponentId="{383FB61B-C8EF-4B67-8F23-570423F8DE1E}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.Logging.Abstractions.dll"/>
-    <ROW Component="Microsoft.Extensions.Logging.dll" ComponentId="{DA13AA2A-0263-4260-8628-EA7F31DC7CF3}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.Logging.dll"/>
-    <ROW Component="Microsoft.Extensions.Options.dll" ComponentId="{EE91B3BD-AE36-4D9A-AA24-02275915D943}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.Options.dll"/>
-    <ROW Component="Microsoft.Extensions.Primitives.dll" ComponentId="{29E81B75-E675-4780-8CA0-A7E0620FC71E}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.Primitives.dll"/>
-    <ROW Component="Mono.Cecil.Mdb.dll" ComponentId="{2C15F188-8D4A-4A28-8BF0-56E2A0B4ED64}" Directory_="net35_Dir" Attributes="0" KeyPath="Mono.Cecil.Mdb.dll"/>
-    <ROW Component="Mono.Cecil.Mdb.dll_1" ComponentId="{414294E8-9CC1-454B-9078-F5C80762F389}" Directory_="net6_Dir" Attributes="0" KeyPath="Mono.Cecil.Mdb.dll_1"/>
-    <ROW Component="Mono.Cecil.Pdb.dll" ComponentId="{4AEC2D59-4CE3-4B0F-A175-C6D790DF77D5}" Directory_="net35_Dir" Attributes="0" KeyPath="Mono.Cecil.Pdb.dll"/>
-    <ROW Component="Mono.Cecil.Pdb.dll_1" ComponentId="{3D2BBC49-F14C-4F76-AA5A-130FAC1F9BE0}" Directory_="net6_Dir" Attributes="0" KeyPath="Mono.Cecil.Pdb.dll_1"/>
-    <ROW Component="Mono.Cecil.Rocks.dll" ComponentId="{FE4FBD0D-E72B-4ABA-B577-B7BA227024A0}" Directory_="net35_Dir" Attributes="0" KeyPath="Mono.Cecil.Rocks.dll"/>
-    <ROW Component="Mono.Cecil.Rocks.dll_1" ComponentId="{4A826CE4-B8AC-4D85-A4F1-12E9AABF8958}" Directory_="net6_Dir" Attributes="0" KeyPath="Mono.Cecil.Rocks.dll_1"/>
-    <ROW Component="Mono.Cecil.dll" ComponentId="{08627915-B270-4759-B29F-0B7BC0C3C1AF}" Directory_="net35_Dir" Attributes="0" KeyPath="Mono.Cecil.dll"/>
-    <ROW Component="Mono.Cecil.dll_1" ComponentId="{47CD35EF-BA3C-4973-8B86-4078CD8B2E81}" Directory_="net6_Dir" Attributes="0" KeyPath="Mono.Cecil.dll_1"/>
-    <ROW Component="Mono.dll" ComponentId="{44FCF1A7-3EB3-43C5-82F5-80360A48F0E2}" Directory_="SupportModules_Dir" Attributes="256" KeyPath="Mono.dll"/>
-    <ROW Component="MonoMod.Backports.dll" ComponentId="{6C279FA9-9CD4-47EA-8641-35B2FD83DC1D}" Directory_="net35_Dir" Attributes="0" KeyPath="MonoMod.Backports.dll"/>
-    <ROW Component="MonoMod.Backports.dll_1" ComponentId="{832753C9-4F74-4205-97CB-224C8CFA6575}" Directory_="net6_Dir" Attributes="0" KeyPath="MonoMod.Backports.dll_1"/>
-    <ROW Component="MonoMod.ILHelpers.dll" ComponentId="{24DCAFA8-60CE-4883-9F22-6056BC9FC1E7}" Directory_="net35_Dir" Attributes="0" KeyPath="MonoMod.ILHelpers.dll"/>
-    <ROW Component="MonoMod.ILHelpers.dll_1" ComponentId="{E7365A35-00E2-43A4-97D8-77D9318259DA}" Directory_="net6_Dir" Attributes="0" KeyPath="MonoMod.ILHelpers.dll_1"/>
-    <ROW Component="MonoMod.RuntimeDetour.dll" ComponentId="{81F25D43-2137-4ABC-AB70-C48107091805}" Directory_="net35_Dir" Attributes="0" KeyPath="MonoMod.RuntimeDetour.dll"/>
-    <ROW Component="MonoMod.RuntimeDetour.dll_1" ComponentId="{C3B5F08E-32E6-4842-B9BE-A85FA6210446}" Directory_="net6_Dir" Attributes="0" KeyPath="MonoMod.RuntimeDetour.dll_1"/>
-    <ROW Component="MonoMod.Utils.dll" ComponentId="{6827FC6F-EA74-4E28-AF4A-C9DEFF9A7D0C}" Directory_="net35_Dir" Attributes="0" KeyPath="MonoMod.Utils.dll"/>
-    <ROW Component="MonoMod.Utils.dll_1" ComponentId="{F022D42B-BACE-4246-903F-C6E77A99CA17}" Directory_="net6_Dir" Attributes="0" KeyPath="MonoMod.Utils.dll_1"/>
-    <ROW Component="MonoMod.dll" ComponentId="{094C3115-37A9-4A3B-8B0C-B42CA0A33322}" Directory_="net6_Dir" Attributes="0" KeyPath="MonoMod.dll"/>
-    <ROW Component="MonoMod.exe" ComponentId="{6408660C-285F-48FD-B776-EEC3E077F606}" Directory_="net35_Dir" Attributes="0" KeyPath="MonoMod.exe"/>
-    <ROW Component="Muse_Dash_Mono.dll" ComponentId="{FC347F62-7047-4F79-ADCF-BFC3C6127545}" Directory_="CompatibilityLayers_Dir" Attributes="256" KeyPath="Muse_Dash_Mono.dll"/>
-    <ROW Component="Newtonsoft.Json.dll" ComponentId="{89DD5FD0-4622-4A0C-963F-9EA6EAD69FE5}" Directory_="net35_Dir" Attributes="0" KeyPath="Newtonsoft.Json.dll"/>
-    <ROW Component="Newtonsoft.Json.dll_1" ComponentId="{0DEC4A18-E2DE-4375-AC26-07D9D2766D18}" Directory_="net6_Dir" Attributes="0" KeyPath="Newtonsoft.Json.dll_1"/>
+    <ROW Component="AsmResolver.DotNet.dll" ComponentId="{CAB0002F-FF6D-4060-8642-D7FD3CCC09ED}" Directory_="net35_Dir" Attributes="0" KeyPath="AsmResolver.DotNet.dll"/>
+    <ROW Component="AsmResolver.DotNet.dll_1" ComponentId="{C61F5F8D-B66E-460A-819E-ED6FA6507716}" Directory_="net6_Dir" Attributes="0" KeyPath="AsmResolver.DotNet.dll_1"/>
+    <ROW Component="AsmResolver.PE.File.dll" ComponentId="{13747567-D24C-4CFF-88EB-F4D0411EE3A6}" Directory_="net35_Dir" Attributes="0" KeyPath="AsmResolver.PE.File.dll"/>
+    <ROW Component="AsmResolver.PE.File.dll_1" ComponentId="{3DA841AE-9AD0-4607-8EC1-C40DA2C9FD06}" Directory_="net6_Dir" Attributes="0" KeyPath="AsmResolver.PE.File.dll_1"/>
+    <ROW Component="AsmResolver.PE.dll" ComponentId="{375FF4E4-8998-4E72-BF03-D141821C9F5F}" Directory_="net35_Dir" Attributes="0" KeyPath="AsmResolver.PE.dll"/>
+    <ROW Component="AsmResolver.PE.dll_1" ComponentId="{224DCF44-C2CB-428B-9E13-74F43A5FE53B}" Directory_="net6_Dir" Attributes="0" KeyPath="AsmResolver.PE.dll_1"/>
+    <ROW Component="AsmResolver.dll" ComponentId="{BF150BA9-6734-4B54-88AD-C3C04617771F}" Directory_="net35_Dir" Attributes="0" KeyPath="AsmResolver.dll"/>
+    <ROW Component="AsmResolver.dll_1" ComponentId="{7D2A85C0-E244-40B2-B495-58FC71E8D7B7}" Directory_="net6_Dir" Attributes="0" KeyPath="AsmResolver.dll_1"/>
+    <ROW Component="AssetRipper.Primitives.dll" ComponentId="{B51394A4-F22B-48EB-B82C-ACAE918A1DAF}" Directory_="net35_Dir" Attributes="0" KeyPath="AssetRipper.Primitives.dll"/>
+    <ROW Component="AssetRipper.Primitives.dll_1" ComponentId="{FE2AA6CF-23E3-4E51-953D-33C75BD001A5}" Directory_="net6_Dir" Attributes="0" KeyPath="AssetRipper.Primitives.dll_1"/>
+    <ROW Component="AssetsTools.NET.dll" ComponentId="{14B70056-65C8-4C02-8079-AB3C121EDF42}" Directory_="net35_Dir" Attributes="0" KeyPath="AssetsTools.NET.dll"/>
+    <ROW Component="AssetsTools.NET.dll_1" ComponentId="{5E7B5E61-E986-4CCF-8E0B-6F52BC489764}" Directory_="net6_Dir" Attributes="0" KeyPath="AssetsTools.NET.dll_1"/>
+    <ROW Component="CHANGELOG.md" ComponentId="{451E0CE3-03E8-4DA6-B5D3-C8E5E0C5F92B}" Directory_="Documentation_Dir" Attributes="0" KeyPath="CHANGELOG.md" Type="0"/>
+    <ROW Component="Demeo.dll" ComponentId="{E1AE482A-E545-4C04-B9C8-48CE8AE23728}" Directory_="CompatibilityLayers_Dir" Attributes="256" KeyPath="Demeo.dll"/>
+    <ROW Component="Harmony.dll" ComponentId="{DAB70286-06A4-4FC6-9ABC-E315AA6D4380}" Directory_="net35_Dir" Attributes="0" KeyPath="Harmony.dll"/>
+    <ROW Component="Harmony.dll_1" ComponentId="{54C39AD6-7E9D-42F3-9D1D-D7C1A3A854E2}" Directory_="net6_Dir" Attributes="0" KeyPath="Harmony.dll_1"/>
+    <ROW Component="IPA.dll" ComponentId="{3A1E9D08-D5CD-4E9A-B861-5959FE18B6DC}" Directory_="CompatibilityLayers_Dir" Attributes="256" KeyPath="IPA.dll"/>
+    <ROW Component="IPA.dll.mdb" ComponentId="{95955C8B-6C6D-4EA6-A51F-B3AE9200F4F3}" Directory_="CompatibilityLayers_Dir" Attributes="0" KeyPath="IPA.dll.mdb" Type="0"/>
+    <ROW Component="Iced.dll" ComponentId="{C8BF12B6-380D-4299-A029-3D02D09C0CFE}" Directory_="net6_Dir" Attributes="0" KeyPath="Iced.dll"/>
+    <ROW Component="Il2Cpp.deps.json" ComponentId="{63F25CC3-8A18-4F5B-A3ED-BFE133E72059}" Directory_="SupportModules_Dir" Attributes="0" KeyPath="Il2Cpp.deps.json" Type="0"/>
+    <ROW Component="Il2Cpp.dll" ComponentId="{39B44A80-C61B-43B3-990F-F5015BB5E28D}" Directory_="SupportModules_Dir" Attributes="256" KeyPath="Il2Cpp.dll"/>
+    <ROW Component="Il2CppAssemblyGenerator.deps.json" ComponentId="{B5E96E18-D0F4-4586-ABE7-6BE2A6C669DF}" Directory_="Il2CppAssemblyGenerator_Dir" Attributes="0" KeyPath="Il2CppAssemblyGenerator.deps.json" Type="0"/>
+    <ROW Component="Il2CppAssemblyGenerator.dll" ComponentId="{9DEAAD40-C716-4A07-8DA4-642797D80D3F}" Directory_="Il2CppAssemblyGenerator_Dir" Attributes="256" KeyPath="Il2CppAssemblyGenerator.dll"/>
+    <ROW Component="Il2CppInterop.Common.dll" ComponentId="{F6A9EDCD-A1EC-4386-8B78-DDAC1E93C7CB}" Directory_="net6_Dir" Attributes="0" KeyPath="Il2CppInterop.Common.dll"/>
+    <ROW Component="Il2CppInterop.Generator.dll" ComponentId="{2FF49DCF-4AB5-4C34-B3D4-2C0D4DC6B6F4}" Directory_="net6_Dir" Attributes="0" KeyPath="Il2CppInterop.Generator.dll"/>
+    <ROW Component="Il2CppInterop.HarmonySupport.dll" ComponentId="{EBCC2CD2-DAB3-4610-B2B7-4C40B4072B73}" Directory_="net6_Dir" Attributes="0" KeyPath="Il2CppInterop.HarmonySupport.dll"/>
+    <ROW Component="Il2CppInterop.Runtime.dll" ComponentId="{DA4C04C1-BADE-4667-B39D-09F54D2A508E}" Directory_="net6_Dir" Attributes="0" KeyPath="Il2CppInterop.Runtime.dll"/>
+    <ROW Component="IndexRange.dll" ComponentId="{6F0A79E3-4A3F-4F8D-866F-C2EDB254B4BF}" Directory_="net35_Dir" Attributes="0" KeyPath="IndexRange.dll"/>
+    <ROW Component="IndexRange.dll_1" ComponentId="{8A76C86B-7A5D-4090-AB75-B39E9872D70E}" Directory_="net6_Dir" Attributes="0" KeyPath="IndexRange.dll_1"/>
+    <ROW Component="Loc.ovl" ComponentId="{0EF3C846-E793-48DA-B7B3-8E8EBE26712F}" Directory_="payload_3_Dir" Attributes="0" KeyPath="Loc.ovl" Type="0"/>
+    <ROW Component="MelonLoader.NativeHost.dll" ComponentId="{E4909198-A780-4690-8F3B-A91DE3B2D02D}" Directory_="net6_Dir" Attributes="256" KeyPath="MelonLoader.NativeHost.dll"/>
+    <ROW Component="MelonLoader.deps.json" ComponentId="{BDD938D7-7E0F-49FD-85AB-1230D28C4B42}" Directory_="net6_Dir" Attributes="0" KeyPath="MelonLoader.deps.json" Type="0"/>
+    <ROW Component="MelonLoader.dll" ComponentId="{B5D7D8EB-A5B0-44EC-A9F5-4AA827BAAA3D}" Directory_="net35_Dir" Attributes="256" KeyPath="MelonLoader.dll"/>
+    <ROW Component="MelonLoader.dll.mdb" ComponentId="{5A3E4DDA-ED20-4DC4-A12B-6C0C6E00215C}" Directory_="net35_Dir" Attributes="0" KeyPath="MelonLoader.dll.mdb" Type="0"/>
+    <ROW Component="MelonLoader.dll_1" ComponentId="{6B2ACCE0-9A45-4B15-A410-0342665386E9}" Directory_="net6_Dir" Attributes="256" KeyPath="MelonLoader.dll_1"/>
+    <ROW Component="Microsoft.Bcl.AsyncInterfaces.dll" ComponentId="{CD5BA831-D515-4FD5-A58A-7B4F255DA0FF}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Bcl.AsyncInterfaces.dll"/>
+    <ROW Component="Microsoft.Bcl.Memory.dll" ComponentId="{794B0D8D-B8AB-4A9B-B2BD-5923967EB0AB}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Bcl.Memory.dll"/>
+    <ROW Component="Microsoft.Diagnostics.NETCore.Client.dll" ComponentId="{C15F42E6-7214-46C9-9446-A9B446FF34F4}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Diagnostics.NETCore.Client.dll"/>
+    <ROW Component="Microsoft.Diagnostics.Runtime.dll" ComponentId="{DB7FEB6C-1A74-47B9-B8BB-9C2DC4E97511}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Diagnostics.Runtime.dll"/>
+    <ROW Component="Microsoft.Extensions.Configuration.Abstractions.dll" ComponentId="{908E7050-4C08-42F3-9F90-F3DD5569B2AE}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.Configuration.Abstractions.dll"/>
+    <ROW Component="Microsoft.Extensions.Configuration.dll" ComponentId="{A0A79E9B-93AA-47C3-B8FD-4A3D2A064A5B}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.Configuration.dll"/>
+    <ROW Component="Microsoft.Extensions.DependencyInjection.Abstractions.dll" ComponentId="{5C2215D6-309A-40E9-A0F2-6F73CD67C952}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.DependencyInjection.Abstractions.dll"/>
+    <ROW Component="Microsoft.Extensions.DependencyInjection.dll" ComponentId="{18262E66-BE24-4174-BECD-A1AAB5D6FB67}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.DependencyInjection.dll"/>
+    <ROW Component="Microsoft.Extensions.Logging.Abstractions.dll" ComponentId="{226FD208-887C-4289-9507-C439DF7357B7}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.Logging.Abstractions.dll"/>
+    <ROW Component="Microsoft.Extensions.Logging.dll" ComponentId="{42A6F252-8D05-4B3F-8ED6-3FCDFD7ABE33}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.Logging.dll"/>
+    <ROW Component="Microsoft.Extensions.Options.dll" ComponentId="{318FC110-DEF0-433A-8CB9-78E25EA8BDBD}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.Options.dll"/>
+    <ROW Component="Microsoft.Extensions.Primitives.dll" ComponentId="{7FF7C963-3030-4825-BB47-CAF597582EA9}" Directory_="net6_Dir" Attributes="0" KeyPath="Microsoft.Extensions.Primitives.dll"/>
+    <ROW Component="Mono.Cecil.Mdb.dll" ComponentId="{E9FB3107-C28C-4686-AE72-05EA80472376}" Directory_="net35_Dir" Attributes="0" KeyPath="Mono.Cecil.Mdb.dll"/>
+    <ROW Component="Mono.Cecil.Mdb.dll_1" ComponentId="{9EA24B73-C837-4BF6-B693-FB8C7353A68F}" Directory_="net6_Dir" Attributes="0" KeyPath="Mono.Cecil.Mdb.dll_1"/>
+    <ROW Component="Mono.Cecil.Pdb.dll" ComponentId="{214AEE73-5CFF-435C-A2A6-6E8C8E075B01}" Directory_="net35_Dir" Attributes="0" KeyPath="Mono.Cecil.Pdb.dll"/>
+    <ROW Component="Mono.Cecil.Pdb.dll_1" ComponentId="{2C614DF0-9751-4461-A5A0-81A87FE4E5FF}" Directory_="net6_Dir" Attributes="0" KeyPath="Mono.Cecil.Pdb.dll_1"/>
+    <ROW Component="Mono.Cecil.Rocks.dll" ComponentId="{0B0ED370-1C2A-411E-95D9-D495C7BDB3F3}" Directory_="net35_Dir" Attributes="0" KeyPath="Mono.Cecil.Rocks.dll"/>
+    <ROW Component="Mono.Cecil.Rocks.dll_1" ComponentId="{5F534C5A-3BA8-4B55-AF4F-2933F9A8C7F6}" Directory_="net6_Dir" Attributes="0" KeyPath="Mono.Cecil.Rocks.dll_1"/>
+    <ROW Component="Mono.Cecil.dll" ComponentId="{C3894CC9-D6F3-40C1-8072-687CCF1543C3}" Directory_="net35_Dir" Attributes="0" KeyPath="Mono.Cecil.dll"/>
+    <ROW Component="Mono.Cecil.dll_1" ComponentId="{91C04640-1D7E-448F-A082-B9F5FF6055DD}" Directory_="net6_Dir" Attributes="0" KeyPath="Mono.Cecil.dll_1"/>
+    <ROW Component="Mono.dll" ComponentId="{6F4B2C7B-053A-4F44-980D-FF9BCBE2154B}" Directory_="SupportModules_Dir" Attributes="256" KeyPath="Mono.dll"/>
+    <ROW Component="MonoMod.Backports.dll" ComponentId="{81D8350F-5F45-485B-BF65-97A63E369D4E}" Directory_="net35_Dir" Attributes="0" KeyPath="MonoMod.Backports.dll"/>
+    <ROW Component="MonoMod.Backports.dll_1" ComponentId="{DD659B04-A482-4CED-80EB-A7798F84603A}" Directory_="net6_Dir" Attributes="0" KeyPath="MonoMod.Backports.dll_1"/>
+    <ROW Component="MonoMod.ILHelpers.dll" ComponentId="{5891F37B-7517-4253-B120-EFABE00B634D}" Directory_="net35_Dir" Attributes="0" KeyPath="MonoMod.ILHelpers.dll"/>
+    <ROW Component="MonoMod.ILHelpers.dll_1" ComponentId="{C009093E-5A5C-4FDF-980B-8B3B6941ABE8}" Directory_="net6_Dir" Attributes="0" KeyPath="MonoMod.ILHelpers.dll_1"/>
+    <ROW Component="MonoMod.RuntimeDetour.dll" ComponentId="{B7AC94D2-1746-44DD-A54E-3AA7F20A3F7E}" Directory_="net35_Dir" Attributes="0" KeyPath="MonoMod.RuntimeDetour.dll"/>
+    <ROW Component="MonoMod.RuntimeDetour.dll_1" ComponentId="{9B7249B8-BED3-4AFC-90EE-1787ACF65B79}" Directory_="net6_Dir" Attributes="0" KeyPath="MonoMod.RuntimeDetour.dll_1"/>
+    <ROW Component="MonoMod.Utils.dll" ComponentId="{F2E69F57-0117-490C-A1DC-8788E1EF1DEC}" Directory_="net35_Dir" Attributes="0" KeyPath="MonoMod.Utils.dll"/>
+    <ROW Component="MonoMod.Utils.dll_1" ComponentId="{43E6FEC4-53C4-48E1-8460-7342BF700B59}" Directory_="net6_Dir" Attributes="0" KeyPath="MonoMod.Utils.dll_1"/>
+    <ROW Component="MonoMod.dll" ComponentId="{D99CAF43-3A62-40BE-A764-A4EF63B6BB81}" Directory_="net6_Dir" Attributes="0" KeyPath="MonoMod.dll"/>
+    <ROW Component="MonoMod.exe" ComponentId="{75B330B4-0056-43B0-8C91-3E3012231C7C}" Directory_="net35_Dir" Attributes="0" KeyPath="MonoMod.exe"/>
+    <ROW Component="Muse_Dash_Mono.dll" ComponentId="{529900B1-C2D6-4272-9DDC-AFE6A1F7B28D}" Directory_="CompatibilityLayers_Dir" Attributes="256" KeyPath="Muse_Dash_Mono.dll"/>
+    <ROW Component="Newtonsoft.Json.dll" ComponentId="{EAE62C27-4F15-4DC5-947E-7B79FBCC1F33}" Directory_="net35_Dir" Attributes="0" KeyPath="Newtonsoft.Json.dll"/>
+    <ROW Component="Newtonsoft.Json.dll_1" ComponentId="{0C2E2E07-D8C9-4330-AA61-A4121FF37744}" Directory_="net6_Dir" Attributes="0" KeyPath="Newtonsoft.Json.dll_1"/>
     <ROW Component="ProductInformation" ComponentId="{6B716294-DC35-463D-A6EA-C6787E390026}" Directory_="APPDIR" Attributes="4" KeyPath="Version"/>
-    <ROW Component="README.md" ComponentId="{478618EF-C2A7-4702-9517-57792212D6EB}" Directory_="launcher_Dir" Attributes="0" KeyPath="README.md" Type="0"/>
-    <ROW Component="README.md_1" ComponentId="{9ED75C44-B4EE-43EA-83CD-BF75DEF0DD96}" Directory_="launcher_1_Dir" Attributes="0" KeyPath="README.md_1" Type="0"/>
-    <ROW Component="README.md_2" ComponentId="{BC041CE6-BD16-47D6-A832-E23EF4B04618}" Directory_="launcher_3_Dir" Attributes="0" KeyPath="README.md_2" Type="0"/>
-    <ROW Component="README.md_3" ComponentId="{409C95D1-B858-43CB-8096-CC486EAD74F8}" Directory_="launcher_4_Dir" Attributes="0" KeyPath="README.md_3" Type="0"/>
-    <ROW Component="README.md_4" ComponentId="{B6071858-91C7-4957-948C-0FB5084736FC}" Directory_="launcher_7_Dir" Attributes="0" KeyPath="README.md_6" Type="0"/>
+    <ROW Component="README.md" ComponentId="{CF5F68AA-3CED-4977-953E-5AD2553BF9FA}" Directory_="launcher_Dir" Attributes="0" KeyPath="README.md" Type="0"/>
+    <ROW Component="README.md_1" ComponentId="{49D4724E-0797-4352-8826-88EE288B8C65}" Directory_="launcher_1_Dir" Attributes="0" KeyPath="README.md_1" Type="0"/>
+    <ROW Component="README.md_2" ComponentId="{D78C714A-B1AF-4647-AC1E-A6F3BA387379}" Directory_="launcher_3_Dir" Attributes="0" KeyPath="README.md_2" Type="0"/>
+    <ROW Component="README.md_3" ComponentId="{E44418AE-C790-4ECF-9766-2A4EEC65D749}" Directory_="launcher_4_Dir" Attributes="0" KeyPath="README.md_3" Type="0"/>
+    <ROW Component="README.md_4" ComponentId="{71D6644E-0F2A-4CB3-B99B-546841297588}" Directory_="launcher_7_Dir" Attributes="0" KeyPath="README.md_6" Type="0"/>
     <ROW Component="SHORTCUTDIR" ComponentId="{1B12B9BC-35C5-477B-9940-1F8775FB44E2}" Directory_="SHORTCUTDIR" Attributes="0"/>
-    <ROW Component="Stress_Level_Zero_Il2Cpp.dll" ComponentId="{14228A1B-9B2B-4BB3-ABC7-F13669823ABD}" Directory_="CompatibilityLayers_Dir" Attributes="256" KeyPath="Stress_Level_Zero_Il2Cpp.dll"/>
-    <ROW Component="System.Buffers.dll" ComponentId="{2543BC2C-4CB5-4980-ABDD-1C6378DCBADA}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Buffers.dll"/>
-    <ROW Component="System.Collections.Immutable.dll" ComponentId="{FBAF6553-6A51-4C52-8630-BA99582E584C}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Collections.Immutable.dll"/>
-    <ROW Component="System.ComponentModel.Composition.dll" ComponentId="{22913EF5-18E1-41C9-8630-298589DB5AA3}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.ComponentModel.Composition.dll"/>
-    <ROW Component="System.Configuration.ConfigurationManager.dll" ComponentId="{A2DAD785-F499-4454-B3FE-634302919DC8}" Directory_="net6_Dir" Attributes="0" KeyPath="System.Configuration.ConfigurationManager.dll"/>
-    <ROW Component="System.Configuration.dll" ComponentId="{75EABDA3-E1E3-490A-920E-73F5D45E3C45}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Configuration.dll"/>
-    <ROW Component="System.Configuration.dll_1" ComponentId="{A11184F5-4FD4-46B8-94AE-A502DA152E3F}" Directory_="NetStandardPatches_Dir" Attributes="0" KeyPath="System.Configuration.dll_1"/>
-    <ROW Component="System.Core.dll" ComponentId="{DEFC8A3A-B0AC-48D2-A27F-DC29A36E31AC}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Core.dll"/>
-    <ROW Component="System.Core.dll_1" ComponentId="{FC4CF6D2-2351-4BB9-98B7-44B3752A22E1}" Directory_="NetStandardPatches_Dir" Attributes="0" KeyPath="System.Core.dll_1"/>
-    <ROW Component="System.Data.DataSetExtensions.dll" ComponentId="{F64B60B2-D3CD-46F6-AF55-E7522668E10B}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Data.DataSetExtensions.dll"/>
-    <ROW Component="System.Data.dll" ComponentId="{4AD1D436-873A-4406-B65F-F0DA60C2B4EF}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Data.dll"/>
-    <ROW Component="System.Diagnostics.DiagnosticSource.dll" ComponentId="{3A9EE257-9867-491B-9D72-C90FD2D64874}" Directory_="net6_Dir" Attributes="0" KeyPath="System.Diagnostics.DiagnosticSource.dll"/>
-    <ROW Component="System.Drawing.dll" ComponentId="{B5C09685-86D0-4FCE-9F45-961A3FCFB416}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Drawing.dll"/>
-    <ROW Component="System.EnterpriseServices.dll" ComponentId="{B80BDBDB-F381-4F37-AC67-4B974F30E8CA}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.EnterpriseServices.dll"/>
-    <ROW Component="System.IO.Compression.FileSystem.dll" ComponentId="{A216B963-88FD-411C-A0F8-95B5C1476782}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.IO.Compression.FileSystem.dll"/>
-    <ROW Component="System.IO.Compression.dll" ComponentId="{C7996191-0F65-4290-9940-E25184BE115E}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.IO.Compression.dll"/>
-    <ROW Component="System.Memory.dll" ComponentId="{C96D0CCA-BCBA-449E-825F-5461072540C2}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Memory.dll"/>
-    <ROW Component="System.Net.Http.dll" ComponentId="{A9AA355C-AA59-44F9-A442-FFA63D932435}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Net.Http.dll"/>
-    <ROW Component="System.Numerics.dll" ComponentId="{F21976C8-8558-44B0-8847-6188D4CF0793}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Numerics.dll"/>
-    <ROW Component="System.Runtime.CompilerServices.Unsafe.6.0.dll" ComponentId="{D6D9B9BD-4B8C-458F-AFA8-4D76F5F7BEA8}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Runtime.CompilerServices.Unsafe.6.0.dll"/>
-    <ROW Component="System.Runtime.CompilerServices.Unsafe.dll" ComponentId="{68C2F23C-FDB1-4F9E-96E8-24D1AE1B131B}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Runtime.CompilerServices.Unsafe.dll"/>
-    <ROW Component="System.Runtime.CompilerServices.Unsafe.dll_1" ComponentId="{E19D5120-0DDD-42F1-82D1-F929B52559DA}" Directory_="net6_Dir" Attributes="0" KeyPath="System.Runtime.CompilerServices.Unsafe.dll_1"/>
-    <ROW Component="System.Runtime.Serialization.dll" ComponentId="{2404524F-B2A3-41C9-AD1A-3665C6AF24D2}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Runtime.Serialization.dll"/>
-    <ROW Component="System.Runtime.dll" ComponentId="{5A91EDCB-EDEC-4E04-8C1C-6F3CAED84AAF}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Runtime.dll"/>
-    <ROW Component="System.Security.Cryptography.Cng.dll" ComponentId="{01A4A698-5609-4B7D-8E5A-EC9A9E4E178F}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Security.Cryptography.Cng.dll"/>
-    <ROW Component="System.Security.Cryptography.ProtectedData.dll" ComponentId="{E5384821-7CC1-46A3-A932-6DB5119A3D04}" Directory_="net6_Dir" Attributes="0" KeyPath="System.Security.Cryptography.ProtectedData.dll"/>
-    <ROW Component="System.Security.Permissions.dll" ComponentId="{3B8DB0D1-6EA1-4445-9A82-ADCD1E5CA47C}" Directory_="net6_Dir" Attributes="0" KeyPath="System.Security.Permissions.dll"/>
-    <ROW Component="System.Security.dll" ComponentId="{D7BCA254-C8AA-4943-B0D5-3E6CF1755553}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Security.dll"/>
-    <ROW Component="System.ServiceModel.Internals.dll" ComponentId="{30360610-F772-4B94-B127-59E0BA4D808E}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.ServiceModel.Internals.dll"/>
-    <ROW Component="System.Transactions.dll" ComponentId="{EC60F104-6D3E-48E5-ABC0-3D08E4911561}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Transactions.dll"/>
-    <ROW Component="System.Xml.Linq.dll" ComponentId="{FC8CF0C6-6A53-44FD-BF40-FE7A9C9079D5}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Xml.Linq.dll"/>
-    <ROW Component="System.Xml.dll" ComponentId="{38D7B7C5-1003-433A-B09D-FD7E0FD2E8FA}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Xml.dll"/>
-    <ROW Component="System.Xml.dll_1" ComponentId="{A85F358F-8C59-41ED-B6DB-52E7DE987073}" Directory_="NetStandardPatches_Dir" Attributes="0" KeyPath="System.Xml.dll_1"/>
-    <ROW Component="System.dll" ComponentId="{FFD81EC7-8315-4A11-B561-1702C4EC1686}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.dll"/>
-    <ROW Component="System.dll_1" ComponentId="{A8B1AB73-BBF7-450C-ADE1-268F6C06F758}" Directory_="NetStandardPatches_Dir" Attributes="0" KeyPath="System.dll_1"/>
-    <ROW Component="TGLauncher.exe" ComponentId="{7924F7D9-4C62-431E-AA68-69F05A2C0740}" Directory_="APPDIR" Attributes="256" KeyPath="TGLauncher.exe"/>
-    <ROW Component="Tomlet.dll" ComponentId="{C6B23777-4B5B-4DED-8D5C-67C39D7127C2}" Directory_="net35_Dir" Attributes="0" KeyPath="Tomlet.dll"/>
-    <ROW Component="Tomlet.dll_1" ComponentId="{2B5C0783-8429-4767-9E89-B745521574B5}" Directory_="net6_Dir" Attributes="0" KeyPath="Tomlet.dll_1"/>
-    <ROW Component="UnityEngine.Il2CppAssetBundleManager.dll" ComponentId="{731ABF8E-3301-4AE7-86E3-2A8505C05AC1}" Directory_="net6_Dir" Attributes="256" KeyPath="UnityEngine.Il2CppAssetBundleManager.dll"/>
-    <ROW Component="UnityEngine.Il2CppImageConversionManager.dll" ComponentId="{CA8B8780-E580-4A96-9472-4F9F7CA340CC}" Directory_="net6_Dir" Attributes="256" KeyPath="UnityEngine.Il2CppImageConversionManager.dll"/>
-    <ROW Component="UniversalSigBypasser.asi" ComponentId="{5ECA3C09-9D8B-4DFC-9A98-C62D2529A739}" Directory_="prerequisites_1_Dir" Attributes="256" KeyPath="UniversalSigBypasser.asi" Type="0"/>
-    <ROW Component="VI_Translation_P.pak" ComponentId="{A8E23B46-6F38-45BB-849D-2DC938316571}" Directory_="payload_Dir" Attributes="0" KeyPath="VI_Translation_P.pak" Type="0"/>
-    <ROW Component="VI_Translation_P.pak_1" ComponentId="{17E26138-113F-47F9-9AFA-968FDB36BDED}" Directory_="payload_4_Dir" Attributes="0" KeyPath="VI_Translation_P.pak_1" Type="0"/>
-    <ROW Component="ValueTupleBridge.dll" ComponentId="{2D17DD33-8564-491A-B733-D6CFECD2D877}" Directory_="net35_Dir" Attributes="0" KeyPath="ValueTupleBridge.dll"/>
-    <ROW Component="ViTranslationMod.dll" ComponentId="{ECCA706E-CC05-4493-B4EE-AE5C961BB188}" Directory_="payload_1_Dir" Attributes="0" KeyPath="ViTranslationMod.dll"/>
-    <ROW Component="WebSocketDotNet.dll" ComponentId="{A7CB3612-7D89-4D9E-A659-4DE2A63150C2}" Directory_="net35_Dir" Attributes="0" KeyPath="WebSocketDotNet.dll"/>
-    <ROW Component="WebSocketDotNet.dll_1" ComponentId="{6FD0A04D-61A3-46F4-9C0A-3F91E082D1B6}" Directory_="net6_Dir" Attributes="0" KeyPath="WebSocketDotNet.dll_1"/>
-    <ROW Component="abyssal_living_bomb.csd" ComponentId="{D530E757-1016-4B92-AE6D-D799AB192683}" Directory_="specific_skill_stat_description_Dir" Attributes="0" KeyPath="abyssal_living_bomb.csd" Type="0"/>
-    <ROW Component="achievementitemrewards.datc64" ComponentId="{811B9FC8-841E-4FE4-93CB-8CAF3D0278E4}" Directory_="thai_Dir" Attributes="0" KeyPath="achievementitemrewards.datc64" Type="0"/>
-    <ROW Component="active_skill_gem_stat_descriptions.csd" ComponentId="{895273B9-7625-4F9E-B801-21075A4A1E7E}" Directory_="statdescriptions_Dir" Attributes="0" KeyPath="active_skill_gem_stat_descriptions.csd" Type="0"/>
-    <ROW Component="bHapticsLib.dll" ComponentId="{62ACE457-F613-4245-B4FF-22F04D28ADDE}" Directory_="net35_Dir" Attributes="0" KeyPath="bHapticsLib.dll"/>
-    <ROW Component="bHapticsLib.dll_1" ComponentId="{EFDC74AE-1175-42B6-BDC0-94358E05B45D}" Directory_="net6_Dir" Attributes="0" KeyPath="bHapticsLib.dll_1"/>
-    <ROW Component="dsound.dll" ComponentId="{6A26602F-9A6C-4083-BD5E-0C16B54FA1A8}" Directory_="prerequisites_1_Dir" Attributes="256" KeyPath="dsound.dll"/>
-    <ROW Component="launcherpackage.json" ComponentId="{1DE3C6A5-A258-4665-A901-D933FA0A7177}" Directory_="launcher_2_Dir" Attributes="0" KeyPath="launcherpackage.json" Type="0"/>
-    <ROW Component="launcherpackage.json_1" ComponentId="{41AC826A-C2C8-4FE9-9F29-91E66A39034C}" Directory_="launcher_5_Dir" Attributes="0" KeyPath="launcherpackage.json_1" Type="0"/>
-    <ROW Component="launcherpackage.json_2" ComponentId="{F6DC6401-839E-45DD-91FA-2A12F4123F1A}" Directory_="launcher_6_Dir" Attributes="0" KeyPath="launcherpackage.json_2" Type="0"/>
-    <ROW Component="launcherpackage.json_3" ComponentId="{FA7403E7-56EA-432D-AC9F-97A901ECF357}" Directory_="launcher_8_Dir" Attributes="0" KeyPath="launcherpackage.json_3" Type="0"/>
-    <ROW Component="launcherpackage.json_4" ComponentId="{8CEF09FE-21F6-489E-930F-4801CC1EF503}" Directory_="launcher_9_Dir" Attributes="0" KeyPath="launcherpackage.json_4" Type="0"/>
-    <ROW Component="mscorlib.dll" ComponentId="{B5DF7D7A-7DFB-4522-8CA1-6DD05E24A98B}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="mscorlib.dll"/>
-    <ROW Component="statset_0.csd" ComponentId="{78EFA0F5-82E9-4502-B013-5D6B5FFE5429}" Directory_="ancestral_cry_Dir" Attributes="0" KeyPath="statset_0.csd" Type="0"/>
-    <ROW Component="statset_0.csd_1" ComponentId="{70B78C4A-0FDD-4B6C-9E1E-8D35E516CB56}" Directory_="azmerian_swarm_Dir" Attributes="0" KeyPath="statset_0.csd_1" Type="0"/>
-    <ROW Component="statset_0.csd_10" ComponentId="{FD6EFA68-B431-421D-ACA8-FF1908701E56}" Directory_="channelled_bloodied_blade_Dir" Attributes="0" KeyPath="statset_0.csd_10" Type="0"/>
-    <ROW Component="statset_0.csd_11" ComponentId="{184F2ADD-F3B3-4B76-AD23-E2A110309926}" Directory_="chayulas_grasp_Dir" Attributes="0" KeyPath="statset_0.csd_11" Type="0"/>
-    <ROW Component="statset_0.csd_12" ComponentId="{B3620E7C-B809-4D4B-92D1-2C7B5BEA13C0}" Directory_="concussive_trap_Dir" Attributes="0" KeyPath="statset_0.csd_12" Type="0"/>
-    <ROW Component="statset_0.csd_13" ComponentId="{74FAD445-6600-4447-90AE-81BE31881501}" Directory_="conductive_runes_Dir" Attributes="0" KeyPath="statset_0.csd_13" Type="0"/>
-    <ROW Component="statset_0.csd_14" ComponentId="{129EDE44-EE9F-404A-9B91-47776506CD9A}" Directory_="corpse_cloud_Dir" Attributes="0" KeyPath="statset_0.csd_14" Type="0"/>
-    <ROW Component="statset_0.csd_15" ComponentId="{44E5B934-1290-4CDD-80E5-3677D04A5AE5}" Directory_="cultural_banner_kalguur_rune_Dir" Attributes="0" KeyPath="statset_0.csd_15" Type="0"/>
-    <ROW Component="statset_0.csd_16" ComponentId="{7A7550E6-DA5F-47D8-A304-1439151B3552}" Directory_="cyclone_Dir" Attributes="0" KeyPath="statset_0.csd_16" Type="0"/>
-    <ROW Component="statset_0.csd_17" ComponentId="{ABA1F001-5C6B-45F8-A822-D184D3F43D50}" Directory_="dark_tempest_Dir" Attributes="0" KeyPath="statset_0.csd_17" Type="0"/>
-    <ROW Component="statset_0.csd_18" ComponentId="{73DF6ABD-3D0A-4603-BC95-53F564A2901A}" Directory_="detonate_living_Dir" Attributes="0" KeyPath="statset_0.csd_18" Type="0"/>
-    <ROW Component="statset_0.csd_19" ComponentId="{23C75ADF-D579-4E79-87EB-B439F51DBFDF}" Directory_="djinn_fire_rune_Dir" Attributes="0" KeyPath="statset_0.csd_19" Type="0"/>
-    <ROW Component="statset_0.csd_2" ComponentId="{131E873E-AA85-404C-ADB7-88CAFE820794}" Directory_="ball_lightning_Dir" Attributes="0" KeyPath="statset_0.csd_2" Type="0"/>
-    <ROW Component="statset_0.csd_20" ComponentId="{4FF143A9-0AE6-4EBA-8DC9-EF40565CD142}" Directory_="djinn_knife_throw_Dir" Attributes="0" KeyPath="statset_0.csd_20" Type="0"/>
-    <ROW Component="statset_0.csd_21" ComponentId="{89856631-0C26-4CF2-B14D-7BEC9EF8128A}" Directory_="djinn_meteor_Dir" Attributes="0" KeyPath="statset_0.csd_21" Type="0"/>
-    <ROW Component="statset_0.csd_22" ComponentId="{DCF29147-A04A-407D-86AA-6E28DC2C7CE2}" Directory_="earthquake_Dir" Attributes="0" KeyPath="statset_0.csd_22" Type="0"/>
-    <ROW Component="statset_0.csd_23" ComponentId="{5CC639DC-E201-4273-953D-08AF69AFF739}" Directory_="earthshatter_Dir" Attributes="0" KeyPath="statset_0.csd_23" Type="0"/>
-    <ROW Component="statset_0.csd_24" ComponentId="{C9A2DA2D-44F8-4D5C-939C-B8C3FA789375}" Directory_="elemental_expression_Dir" Attributes="0" KeyPath="statset_0.csd_24" Type="0"/>
-    <ROW Component="statset_0.csd_25" ComponentId="{422D6CB9-4FF4-4708-AC88-4E39596A928D}" Directory_="elemental_sundering_Dir" Attributes="0" KeyPath="statset_0.csd_25" Type="0"/>
-    <ROW Component="statset_0.csd_26" ComponentId="{8C7FD01D-9749-4313-9754-2C50DF04B16F}" Directory_="ember_fusillade_Dir" Attributes="0" KeyPath="statset_0.csd_26" Type="0"/>
-    <ROW Component="statset_0.csd_27" ComponentId="{063DC694-4D3F-4F76-B89C-FE63BBA378E4}" Directory_="entangle_Dir" Attributes="0" KeyPath="statset_0.csd_27" Type="0"/>
-    <ROW Component="statset_0.csd_28" ComponentId="{A19B26BD-DAF1-4890-91A3-30D58B3E5C37}" Directory_="explosive_spear_Dir" Attributes="0" KeyPath="statset_0.csd_28" Type="0"/>
-    <ROW Component="statset_0.csd_29" ComponentId="{BC01AE09-5CE7-4A89-8ACD-937A913E688D}" Directory_="explosive_transmutation_Dir" Attributes="0" KeyPath="statset_0.csd_29" Type="0"/>
-    <ROW Component="statset_0.csd_3" ComponentId="{795724DF-7083-4179-ADF2-2935FED2813C}" Directory_="bitter_dead_Dir" Attributes="0" KeyPath="statset_0.csd_3" Type="0"/>
-    <ROW Component="statset_0.csd_30" ComponentId="{E3CE4111-D4F8-4101-9C21-8FC5E97C006E}" Directory_="fangs_of_agnar_Dir" Attributes="0" KeyPath="statset_0.csd_30" Type="0"/>
-    <ROW Component="statset_0.csd_31" ComponentId="{65D2C5BF-901A-4D90-B980-3823587D83B8}" Directory_="firestorm_Dir" Attributes="0" KeyPath="statset_0.csd_31" Type="0"/>
-    <ROW Component="statset_0.csd_32" ComponentId="{B32044AF-AFF8-4CDE-A699-8DDB014A6B1B}" Directory_="forge_hammer_Dir" Attributes="0" KeyPath="statset_0.csd_32" Type="0"/>
-    <ROW Component="statset_0.csd_33" ComponentId="{BCE17411-84E2-484A-8DDC-50427A584B56}" Directory_="fragmentation_rounds_Dir" Attributes="0" KeyPath="statset_0.csd_33" Type="0"/>
-    <ROW Component="statset_0.csd_34" ComponentId="{F9BAF6BE-E5E7-4327-981B-B19515174CFA}" Directory_="fragments_of_the_past_Dir" Attributes="0" KeyPath="statset_0.csd_34" Type="0"/>
-    <ROW Component="statset_0.csd_35" ComponentId="{1048F0FC-1D3F-4CAF-9DBC-4DEEA1236C5F}" Directory_="frost_darts_Dir" Attributes="0" KeyPath="statset_0.csd_35" Type="0"/>
-    <ROW Component="statset_0.csd_36" ComponentId="{3F10A305-FF06-40D8-A9A4-72AB3C928982}" Directory_="frost_wall_new_Dir" Attributes="0" KeyPath="statset_0.csd_36" Type="0"/>
-    <ROW Component="statset_0.csd_37" ComponentId="{692C83CA-9D4E-43BC-B1B4-0F9CF9CEAB90}" Directory_="frozen_locus_Dir" Attributes="0" KeyPath="statset_0.csd_37" Type="0"/>
-    <ROW Component="statset_0.csd_38" ComponentId="{5D170A5D-6C43-493F-B9FA-633FDC9E026A}" Directory_="fungal_terrain_Dir" Attributes="0" KeyPath="statset_0.csd_38" Type="0"/>
-    <ROW Component="statset_0.csd_39" ComponentId="{571B08A0-491C-4ECB-A9DA-C447FEDA866B}" Directory_="gas_arrow_Dir" Attributes="0" KeyPath="statset_0.csd_39" Type="0"/>
-    <ROW Component="statset_0.csd_4" ComponentId="{F6A49280-17B6-4D50-9581-78FADAA61C29}" Directory_="blade_plunge_Dir" Attributes="0" KeyPath="statset_0.csd_4" Type="0"/>
-    <ROW Component="statset_0.csd_40" ComponentId="{0E4F3D9A-1818-4475-8D8B-50D15E660376}" Directory_="glacial_lance_Dir" Attributes="0" KeyPath="statset_0.csd_40" Type="0"/>
-    <ROW Component="statset_0.csd_41" ComponentId="{40F1C8DF-A2BD-4F72-ACE0-FF3FD1670A34}" Directory_="grim_pillars_Dir" Attributes="0" KeyPath="statset_0.csd_41" Type="0"/>
-    <ROW Component="statset_0.csd_42" ComponentId="{7FB9030D-554C-424B-B810-BC5BAA81361E}" Directory_="haemorrhage_Dir" Attributes="0" KeyPath="statset_0.csd_42" Type="0"/>
-    <ROW Component="statset_0.csd_43" ComponentId="{BD20D157-6CB7-430B-A7E4-50A1929C0A3D}" Directory_="hammer_of_ngamahu_Dir" Attributes="0" KeyPath="statset_0.csd_43" Type="0"/>
-    <ROW Component="statset_0.csd_44" ComponentId="{8D81F1A0-8607-4F6F-81E5-728524DA1240}" Directory_="herald_of_thunder_Dir" Attributes="0" KeyPath="statset_0.csd_44" Type="0"/>
-    <ROW Component="statset_0.csd_45" ComponentId="{39C26C6C-5EC4-42D6-B01B-D0F431A05DB5}" Directory_="ice_nova_Dir" Attributes="0" KeyPath="statset_0.csd_45" Type="0"/>
-    <ROW Component="statset_0.csd_46" ComponentId="{E0677C65-6634-412A-88FE-3DC36B501A01}" Directory_="incinerate_player_Dir" Attributes="0" KeyPath="statset_0.csd_46" Type="0"/>
-    <ROW Component="statset_0.csd_47" ComponentId="{ADAD93F6-33BD-4BCB-A345-91C7E73F7A6E}" Directory_="lightning_arrow_Dir" Attributes="0" KeyPath="statset_0.csd_47" Type="0"/>
-    <ROW Component="statset_0.csd_48" ComponentId="{A5001F56-B1C8-4403-8CD2-F0EE97EE8ADB}" Directory_="lightning_spear_Dir" Attributes="0" KeyPath="statset_0.csd_48" Type="0"/>
-    <ROW Component="statset_0.csd_49" ComponentId="{8691F7DC-428F-4916-8AE7-C91646A15971}" Directory_="magnetic_salvo_Dir" Attributes="0" KeyPath="statset_0.csd_49" Type="0"/>
-    <ROW Component="statset_0.csd_5" ComponentId="{33D0C703-0F84-44E5-BB92-4BB92581CED2}" Directory_="blade_vortex_Dir" Attributes="0" KeyPath="statset_0.csd_5" Type="0"/>
-    <ROW Component="statset_0.csd_50" ComponentId="{DB6F1309-8FAB-4558-B1CD-6D7C76F9E65F}" Directory_="maligaros_perfection_Dir" Attributes="0" KeyPath="statset_0.csd_50" Type="0"/>
-    <ROW Component="statset_0.csd_51" ComponentId="{B6E8CA34-C7FF-4B77-8908-938B3563527E}" Directory_="midnight_star_Dir" Attributes="0" KeyPath="statset_0.csd_51" Type="0"/>
-    <ROW Component="statset_0.csd_52" ComponentId="{3019CE05-5380-45CD-8559-737DE1058B0F}" Directory_="molten_blast_Dir" Attributes="0" KeyPath="statset_0.csd_52" Type="0"/>
-    <ROW Component="statset_0.csd_53" ComponentId="{49C0E32E-FDDD-459C-9229-7667027E6BA4}" Directory_="molten_crash_Dir" Attributes="0" KeyPath="statset_0.csd_53" Type="0"/>
-    <ROW Component="statset_0.csd_54" ComponentId="{7501C44B-E8A1-484A-8862-95601BEE820E}" Directory_="molten_forge_Dir" Attributes="0" KeyPath="statset_0.csd_54" Type="0"/>
-    <ROW Component="statset_0.csd_55" ComponentId="{05DC6414-4394-4B7F-B70E-7C1D2F1013AB}" Directory_="mounted_charge_Dir" Attributes="0" KeyPath="statset_0.csd_55" Type="0"/>
-    <ROW Component="statset_0.csd_56" ComponentId="{7B9C697F-5B95-4F69-81F5-071C1DADB1D5}" Directory_="new_sunder_Dir" Attributes="0" KeyPath="statset_0.csd_56" Type="0"/>
-    <ROW Component="statset_0.csd_57" ComponentId="{D278B549-B6B5-4144-8ED2-B72C11F7E396}" Directory_="oil_barrage_Dir" Attributes="0" KeyPath="statset_0.csd_57" Type="0"/>
-    <ROW Component="statset_0.csd_58" ComponentId="{F4785C40-DC5E-4DC7-96D0-3DBCC03E543F}" Directory_="oil_grenade_Dir" Attributes="0" KeyPath="statset_0.csd_58" Type="0"/>
-    <ROW Component="statset_0.csd_59" ComponentId="{C10C12D8-EDD6-4E56-809D-D434328F4E2B}" Directory_="perfect_draw_Dir" Attributes="0" KeyPath="statset_0.csd_59" Type="0"/>
-    <ROW Component="statset_0.csd_6" ComponentId="{06C0DCE1-C5D6-4EED-877A-0B630B66B539}" Directory_="blazing_vortex_Dir" Attributes="0" KeyPath="statset_0.csd_6" Type="0"/>
-    <ROW Component="statset_0.csd_60" ComponentId="{D5C5AF8D-16D2-4CD6-A64E-5F855BE1FA4C}" Directory_="pestilent_volley_Dir" Attributes="0" KeyPath="statset_0.csd_60" Type="0"/>
-    <ROW Component="statset_0.csd_61" ComponentId="{4E771B08-7DB6-41BA-8930-6A4646FF53DC}" Directory_="player_readied_slash_Dir" Attributes="0" KeyPath="statset_0.csd_61" Type="0"/>
-    <ROW Component="statset_0.csd_62" ComponentId="{29D0B567-CE15-42FD-B33E-CEB16F1EA427}" Directory_="righteous_descent_Dir" Attributes="0" KeyPath="statset_0.csd_62" Type="0"/>
-    <ROW Component="statset_0.csd_63" ComponentId="{6C8209B0-3004-4D01-8EDB-0DCA7A98FA2B}" Directory_="sandblast_Dir" Attributes="0" KeyPath="statset_0.csd_63" Type="0"/>
-    <ROW Component="statset_0.csd_64" ComponentId="{625D09F6-887C-4FC5-9FCF-E91FCF223820}" Directory_="scattering_calamity_Dir" Attributes="0" KeyPath="statset_0.csd_64" Type="0"/>
-    <ROW Component="statset_0.csd_65" ComponentId="{C0A06276-7204-4DAB-A79D-569166AEA41F}" Directory_="shockchain_arrow_Dir" Attributes="0" KeyPath="statset_0.csd_65" Type="0"/>
-    <ROW Component="statset_0.csd_66" ComponentId="{75DC934A-2181-46D5-874E-180E250976A4}" Directory_="snipe_Dir" Attributes="0" KeyPath="statset_0.csd_66" Type="0"/>
-    <ROW Component="statset_0.csd_67" ComponentId="{5BB66ED1-961C-4E34-9B84-A2686074812B}" Directory_="sniper_gas_shot_Dir" Attributes="0" KeyPath="statset_0.csd_67" Type="0"/>
-    <ROW Component="statset_0.csd_68" ComponentId="{530C66DD-E16D-41FA-9EDE-15ACC402079D}" Directory_="solar_orb_Dir" Attributes="0" KeyPath="statset_0.csd_68" Type="0"/>
-    <ROW Component="statset_0.csd_69" ComponentId="{C9543950-0F77-4074-9A4C-D796376BB3D1}" Directory_="spark_Dir" Attributes="0" KeyPath="statset_0.csd_69" Type="0"/>
-    <ROW Component="statset_0.csd_7" ComponentId="{F33819DF-34B4-44FA-AB95-B90CEB4765E9}" Directory_="bonespear_field_Dir" Attributes="0" KeyPath="statset_0.csd_7" Type="0"/>
-    <ROW Component="statset_0.csd_70" ComponentId="{492B1804-62EB-4759-A885-CA300442DD10}" Directory_="spearfield_Dir" Attributes="0" KeyPath="statset_0.csd_70" Type="0"/>
-    <ROW Component="statset_0.csd_71" ComponentId="{32F0FC62-2013-43C0-BE85-962AB07C8DA0}" Directory_="spear_of_solaris_Dir" Attributes="0" KeyPath="statset_0.csd_71" Type="0"/>
-    <ROW Component="statset_0.csd_72" ComponentId="{34972769-4535-4161-A88E-E0489332B17B}" Directory_="stampede_Dir" Attributes="0" KeyPath="statset_0.csd_72" Type="0"/>
-    <ROW Component="statset_0.csd_73" ComponentId="{6C82C5AE-5DBC-45CC-920F-1882C89F576C}" Directory_="starborn_onslaught_Dir" Attributes="0" KeyPath="statset_0.csd_73" Type="0"/>
-    <ROW Component="statset_0.csd_74" ComponentId="{20EA9159-44F2-4D5D-80B5-8E24D6C65070}" Directory_="stormblast_bolts_Dir" Attributes="0" KeyPath="statset_0.csd_74" Type="0"/>
-    <ROW Component="statset_0.csd_75" ComponentId="{DE1D00B4-49F7-4BA4-9050-5F81812BA212}" Directory_="storm_lance_Dir" Attributes="0" KeyPath="statset_0.csd_75" Type="0"/>
-    <ROW Component="statset_0.csd_76" ComponentId="{45FA7D2D-64C0-49B2-8D83-EAB5B4FD2E6A}" Directory_="supercharged_slam_Dir" Attributes="0" KeyPath="statset_0.csd_76" Type="0"/>
-    <ROW Component="statset_0.csd_77" ComponentId="{EFC5F5DF-DFF1-4E1F-8D0F-B94846C1A154}" Directory_="tear_through_reality_Dir" Attributes="0" KeyPath="statset_0.csd_77" Type="0"/>
-    <ROW Component="statset_0.csd_78" ComponentId="{EACD6FA6-6270-4085-B0EF-E7ED22F705CF}" Directory_="tempest_bell_Dir" Attributes="0" KeyPath="statset_0.csd_78" Type="0"/>
-    <ROW Component="statset_0.csd_79" ComponentId="{9C24197B-E711-44E2-9845-C1D781B2D388}" Directory_="tornado_shot_Dir" Attributes="0" KeyPath="statset_0.csd_79" Type="0"/>
-    <ROW Component="statset_0.csd_8" ComponentId="{17725825-0908-4A08-8E72-9FB4A0E2DEA1}" Directory_="bonestorm_Dir" Attributes="0" KeyPath="statset_0.csd_8" Type="0"/>
-    <ROW Component="statset_0.csd_80" ComponentId="{BE99E1EC-472D-4F15-8952-2DCDC56AD284}" Directory_="toxic_grenade_Dir" Attributes="0" KeyPath="statset_0.csd_80" Type="0"/>
-    <ROW Component="statset_0.csd_81" ComponentId="{B8ED988E-DE3F-4A19-80E6-A57C920FC4C3}" Directory_="toxic_growth_Dir" Attributes="0" KeyPath="statset_0.csd_81" Type="0"/>
-    <ROW Component="statset_0.csd_82" ComponentId="{72A989F9-93D4-46FF-941E-EF9161AF631D}" Directory_="triggered_blade_pillar_Dir" Attributes="0" KeyPath="statset_0.csd_82" Type="0"/>
-    <ROW Component="statset_0.csd_83" ComponentId="{85BAAE55-E377-44F2-88AB-BC7F61711C5B}" Directory_="triggered_blood_nova_Dir" Attributes="0" KeyPath="statset_0.csd_83" Type="0"/>
-    <ROW Component="statset_0.csd_84" ComponentId="{81886369-6DE6-4092-B284-FEDB785C972C}" Directory_="triggered_empowered_spark_Dir" Attributes="0" KeyPath="statset_0.csd_84" Type="0"/>
-    <ROW Component="statset_0.csd_85" ComponentId="{3A028FFF-CAD1-47A3-8EA4-A14850AC7984}" Directory_="vaulting_impact_Dir" Attributes="0" KeyPath="statset_0.csd_85" Type="0"/>
-    <ROW Component="statset_0.csd_86" ComponentId="{58144EBA-A8E7-447A-A5D0-C342B9EF2B77}" Directory_="vine_arrow_Dir" Attributes="0" KeyPath="statset_0.csd_86" Type="0"/>
-    <ROW Component="statset_0.csd_87" ComponentId="{41B53C3D-339F-4149-B9F9-D07A61AA7FB7}" Directory_="volatile_dead_Dir" Attributes="0" KeyPath="statset_0.csd_87" Type="0"/>
-    <ROW Component="statset_0.csd_88" ComponentId="{1FCA1E97-32FE-4310-8C65-BED20075D23E}" Directory_="volcano_Dir" Attributes="0" KeyPath="statset_0.csd_88" Type="0"/>
-    <ROW Component="statset_0.csd_89" ComponentId="{3C1176A1-99A5-4431-9C45-8A9109DF4420}" Directory_="weaponmaster_triggered_blade_pi_Dir" Attributes="0" KeyPath="statset_0.csd_89" Type="0"/>
-    <ROW Component="statset_0.csd_9" ComponentId="{BDF3277B-A2D0-48A1-8ACE-17470DFDCE0B}" Directory_="candlemakers_incinerate_player_Dir" Attributes="0" KeyPath="statset_0.csd_9" Type="0"/>
-    <ROW Component="statset_0.csd_90" ComponentId="{A634A90A-87F6-4E08-8A3C-95AB8FA70E76}" Directory_="wind_serpents_fury_Dir" Attributes="0" KeyPath="statset_0.csd_90" Type="0"/>
-    <ROW Component="statset_0.csd_91" ComponentId="{70FCD692-21B2-41C6-B95B-D6A5EC7E3931}" Directory_="wing_blast_Dir" Attributes="0" KeyPath="statset_0.csd_91" Type="0"/>
-    <ROW Component="statset_0.csd_92" ComponentId="{E58BC7E9-4A76-45CE-AB22-CFA501505AE0}" Directory_="wolf_pounce_Dir" Attributes="0" KeyPath="statset_0.csd_92" Type="0"/>
-    <ROW Component="statset_0.csd_93" ComponentId="{B92EC251-D77D-4170-AA65-26F6961BA073}" Directory_="worldcutter_Dir" Attributes="0" KeyPath="statset_0.csd_93" Type="0"/>
-    <ROW Component="statset_1.csd" ComponentId="{6347324C-2619-4B7B-B512-8A2D5812CBE4}" Directory_="channelled_sand_scour_Dir" Attributes="0" KeyPath="statset_1.csd_9" Type="0"/>
-    <ROW Component="statset_1.csd_1" ComponentId="{371F1636-A212-41E9-A3A2-37FFC9EF435D}" Directory_="crackling_palm_Dir" Attributes="0" KeyPath="statset_1.csd_13" Type="0"/>
-    <ROW Component="statset_1.csd_2" ComponentId="{527DD123-B775-452B-835A-B041FB798CEC}" Directory_="crushing_fear_Dir" Attributes="0" KeyPath="statset_1.csd_14" Type="0"/>
-    <ROW Component="statset_1.csd_3" ComponentId="{BB4B3EB0-1630-4128-AC99-9B630D41A3BF}" Directory_="dash_parry_Dir" Attributes="0" KeyPath="statset_1.csd_18" Type="0"/>
-    <ROW Component="statset_1.csd_4" ComponentId="{56AC8C1B-3359-4E89-BF4E-508286758693}" Directory_="death_blast_Dir" Attributes="0" KeyPath="statset_1.csd_19" Type="0"/>
-    <ROW Component="statset_1.csd_5" ComponentId="{83851FA8-E4C5-41CE-A70F-20CDD8E2AF91}" Directory_="ethereal_knives_Dir" Attributes="0" KeyPath="statset_1.csd_30" Type="0"/>
-    <ROW Component="statset_1.csd_6" ComponentId="{C5F8749A-1718-4156-A320-540092255C9F}" Directory_="gelid_palm_Dir" Attributes="0" KeyPath="statset_1.csd_43" Type="0"/>
-    <ROW Component="statset_1.csd_7" ComponentId="{7FA139BB-B8FF-47CF-A58B-026B8D0908E0}" Directory_="gladiators_prowess_Dir" Attributes="0" KeyPath="statset_1.csd_45" Type="0"/>
-    <ROW Component="statset_1.csd_8" ComponentId="{C63533B4-3D5D-4E3E-90F9-BE22B2E85EEA}" Directory_="perfect_squall_Dir" Attributes="0" KeyPath="statset_1.csd_63" Type="0"/>
-    <ROW Component="statset_1.csd_9" ComponentId="{9E13DACA-40DA-49BF-ADDC-E7BA8BE2A4ED}" Directory_="tasalios_charge_Dir" Attributes="0" KeyPath="statset_1.csd_80" Type="0"/>
-    <ROW Component="statset_2.csd" ComponentId="{02D52330-52B5-4923-9A3D-100438B2B7BA}" Directory_="gathering_storm_Dir" Attributes="0" KeyPath="statset_2.csd_16" Type="0"/>
-    <ROW Component="statset_2.csd_1" ComponentId="{58055019-FE66-417D-B5F9-E9E7194DD2F2}" Directory_="player_melee_1hsword_Dir" Attributes="0" KeyPath="statset_2.csd_25" Type="0"/>
-    <ROW Component="statset_2.csd_2" ComponentId="{21C987FE-E21C-4E99-863B-DEA6404ADFCF}" Directory_="player_melee_2hsword_Dir" Attributes="0" KeyPath="statset_2.csd_26" Type="0"/>
-    <ROW Component="statset_2.csd_3" ComponentId="{14116ED3-08B5-4BC2-A108-357BE5D3C251}" Directory_="player_melee_sword_shield_Dir" Attributes="0" KeyPath="statset_2.csd_27" Type="0"/>
-    <ROW Component="statset_2.csd_4" ComponentId="{2B555C83-1D0E-4D8C-81B8-A8D44A0BC682}" Directory_="player_melee_sword_sword_Dir" Attributes="0" KeyPath="statset_2.csd_28" Type="0"/>
-    <ROW Component="statset_3.csd" ComponentId="{32D504EC-39FA-4CBE-9EE0-8C22C3E889E8}" Directory_="perforate_Dir" Attributes="0" KeyPath="statset_3.csd_7" Type="0"/>
-    <ROW Component="tgdragonintro.mp4" ComponentId="{8FC78B21-E305-454D-8FC0-898A4F317166}" Directory_="Media_Dir" Attributes="0" KeyPath="tgdragonintro.mp4" Type="0"/>
-    <ROW Component="version.dll" ComponentId="{5588C9B8-949C-411E-BC7A-657C47173BD4}" Directory_="melonloader_Dir" Attributes="256" KeyPath="version.dll"/>
-    <ROW Component="vidictionarybyid.json" ComponentId="{69A04DD1-FA8F-4EB1-AFB7-D9C571ED112B}" Directory_="payload_1_Dir" Attributes="0" KeyPath="vidictionarybyid.json" Type="0"/>
+    <ROW Component="Stress_Level_Zero_Il2Cpp.dll" ComponentId="{A419C0AB-AE07-40FA-958E-7951F66C52F0}" Directory_="CompatibilityLayers_Dir" Attributes="256" KeyPath="Stress_Level_Zero_Il2Cpp.dll"/>
+    <ROW Component="System.Buffers.dll" ComponentId="{A15F1BF0-20F6-4FFC-98B9-7F4A0458B38E}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Buffers.dll"/>
+    <ROW Component="System.Collections.Immutable.dll" ComponentId="{B0E6F976-780E-4849-BE3F-5C32E8E8BFBA}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Collections.Immutable.dll"/>
+    <ROW Component="System.ComponentModel.Composition.dll" ComponentId="{B8F8DC07-2C94-4410-BF82-9C517B11F956}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.ComponentModel.Composition.dll"/>
+    <ROW Component="System.Configuration.ConfigurationManager.dll" ComponentId="{21D20AB2-C0FC-4BDC-A8B4-06C6E65A6C23}" Directory_="net6_Dir" Attributes="0" KeyPath="System.Configuration.ConfigurationManager.dll"/>
+    <ROW Component="System.Configuration.dll" ComponentId="{A4164AE5-04B7-4725-AA94-2CC2DE1ABBE8}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Configuration.dll"/>
+    <ROW Component="System.Configuration.dll_1" ComponentId="{A9EEB4E8-41A1-47A9-9CA5-85D6BFD4CB42}" Directory_="NetStandardPatches_Dir" Attributes="0" KeyPath="System.Configuration.dll_1"/>
+    <ROW Component="System.Core.dll" ComponentId="{234C4EBD-8483-48C8-8E6C-613BDDB97087}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Core.dll"/>
+    <ROW Component="System.Core.dll_1" ComponentId="{AF1E10EE-EA4E-43FB-95B9-DDA8253250D8}" Directory_="NetStandardPatches_Dir" Attributes="0" KeyPath="System.Core.dll_1"/>
+    <ROW Component="System.Data.DataSetExtensions.dll" ComponentId="{5AA58D94-3C1E-4934-90C0-07605018299F}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Data.DataSetExtensions.dll"/>
+    <ROW Component="System.Data.dll" ComponentId="{4698BA5B-2309-4E10-9DEE-66046FD0E55F}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Data.dll"/>
+    <ROW Component="System.Diagnostics.DiagnosticSource.dll" ComponentId="{650CD4D6-D929-4D7C-95D0-32952C40E587}" Directory_="net6_Dir" Attributes="0" KeyPath="System.Diagnostics.DiagnosticSource.dll"/>
+    <ROW Component="System.Drawing.dll" ComponentId="{F8638833-7FE4-4FB7-935B-45E860D5DB46}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Drawing.dll"/>
+    <ROW Component="System.EnterpriseServices.dll" ComponentId="{0602705D-1425-47AD-AF73-A21CC5CE99DD}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.EnterpriseServices.dll"/>
+    <ROW Component="System.IO.Compression.FileSystem.dll" ComponentId="{8514B7F5-F2CC-42D4-AB60-D0CE9A323116}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.IO.Compression.FileSystem.dll"/>
+    <ROW Component="System.IO.Compression.dll" ComponentId="{052E4707-C686-41A1-9C8A-228751B10929}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.IO.Compression.dll"/>
+    <ROW Component="System.Memory.dll" ComponentId="{DFB95858-01B7-4AF9-8A7A-54CE84B35782}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Memory.dll"/>
+    <ROW Component="System.Net.Http.dll" ComponentId="{BFED46A2-1276-4C09-AEFD-37F23E1AD42B}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Net.Http.dll"/>
+    <ROW Component="System.Numerics.dll" ComponentId="{2A9D3B09-4989-4A13-94DF-72CCE9ED38AF}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Numerics.dll"/>
+    <ROW Component="System.Runtime.CompilerServices.Unsafe.6.0.dll" ComponentId="{7E15D9E5-7EDC-401C-869A-1466262811FC}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Runtime.CompilerServices.Unsafe.6.0.dll"/>
+    <ROW Component="System.Runtime.CompilerServices.Unsafe.dll" ComponentId="{B3B6ABA5-1906-4400-B64A-D3135B2515C1}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Runtime.CompilerServices.Unsafe.dll"/>
+    <ROW Component="System.Runtime.CompilerServices.Unsafe.dll_1" ComponentId="{FAD19FC6-9A7C-46BA-88B8-22C5F7003DBB}" Directory_="net6_Dir" Attributes="0" KeyPath="System.Runtime.CompilerServices.Unsafe.dll_1"/>
+    <ROW Component="System.Runtime.Serialization.dll" ComponentId="{8E6C77E9-574C-4C66-BE8F-8BA0F8684D35}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Runtime.Serialization.dll"/>
+    <ROW Component="System.Runtime.dll" ComponentId="{707AF0D2-4511-4311-AD26-6111E73696CB}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Runtime.dll"/>
+    <ROW Component="System.Security.Cryptography.Cng.dll" ComponentId="{70A46A24-24EF-4DFA-97AD-612AF210C463}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Security.Cryptography.Cng.dll"/>
+    <ROW Component="System.Security.Cryptography.ProtectedData.dll" ComponentId="{EA6F0999-40F5-4583-83A2-392C2E0655EB}" Directory_="net6_Dir" Attributes="0" KeyPath="System.Security.Cryptography.ProtectedData.dll"/>
+    <ROW Component="System.Security.Permissions.dll" ComponentId="{9E9E09DC-E3B7-4EEE-AABB-853030CC3056}" Directory_="net6_Dir" Attributes="0" KeyPath="System.Security.Permissions.dll"/>
+    <ROW Component="System.Security.dll" ComponentId="{BFD6F96E-8384-4FBA-9FAF-A1CDDE9F0770}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Security.dll"/>
+    <ROW Component="System.ServiceModel.Internals.dll" ComponentId="{CA7826EF-EAE2-4EE6-82D1-243562818817}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.ServiceModel.Internals.dll"/>
+    <ROW Component="System.Transactions.dll" ComponentId="{7F877DF6-C95A-46BF-A753-9A35D43017B9}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Transactions.dll"/>
+    <ROW Component="System.Xml.Linq.dll" ComponentId="{39C00E97-E9D9-4882-AB53-058E89C4CAAD}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Xml.Linq.dll"/>
+    <ROW Component="System.Xml.dll" ComponentId="{91D25184-EA51-403E-91E6-448C8A115034}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.Xml.dll"/>
+    <ROW Component="System.Xml.dll_1" ComponentId="{3FA97E12-FA71-4442-9251-645B5BAB8FCB}" Directory_="NetStandardPatches_Dir" Attributes="0" KeyPath="System.Xml.dll_1"/>
+    <ROW Component="System.dll" ComponentId="{95EF4800-84CE-49AD-A6C8-59F196E2938C}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="System.dll"/>
+    <ROW Component="System.dll_1" ComponentId="{656F1491-B46E-4CF7-82F8-EB3FE7C658CA}" Directory_="NetStandardPatches_Dir" Attributes="0" KeyPath="System.dll_1"/>
+    <ROW Component="TGLauncher.exe" ComponentId="{338909DA-D022-4738-84C7-A488E11F6DA2}" Directory_="APPDIR" Attributes="256" KeyPath="TGLauncher.exe"/>
+    <ROW Component="Tomlet.dll" ComponentId="{AE9A89B2-AB28-4FA6-ADCC-2963A0D4F355}" Directory_="net35_Dir" Attributes="0" KeyPath="Tomlet.dll"/>
+    <ROW Component="Tomlet.dll_1" ComponentId="{9916913E-DCC6-4D0B-96D9-C3A16B8D65C2}" Directory_="net6_Dir" Attributes="0" KeyPath="Tomlet.dll_1"/>
+    <ROW Component="UnityEngine.Il2CppAssetBundleManager.dll" ComponentId="{CC3D0801-5FC8-4BDF-B729-27A1098AF831}" Directory_="net6_Dir" Attributes="256" KeyPath="UnityEngine.Il2CppAssetBundleManager.dll"/>
+    <ROW Component="UnityEngine.Il2CppImageConversionManager.dll" ComponentId="{3E26391E-235A-42F6-A554-F7BCF772D8FE}" Directory_="net6_Dir" Attributes="256" KeyPath="UnityEngine.Il2CppImageConversionManager.dll"/>
+    <ROW Component="UniversalSigBypasser.asi" ComponentId="{1D324B1C-AF24-4E81-B452-BDD6653C45C2}" Directory_="prerequisites_1_Dir" Attributes="256" KeyPath="UniversalSigBypasser.asi" Type="0"/>
+    <ROW Component="VI_Translation_P.pak" ComponentId="{7C5D7E88-F274-44B2-8CEB-90FF8F398CCC}" Directory_="payload_Dir" Attributes="0" KeyPath="VI_Translation_P.pak" Type="0"/>
+    <ROW Component="VI_Translation_P.pak_1" ComponentId="{8B5B563B-CDE7-4D1B-BB9C-AF6E1732F51E}" Directory_="payload_4_Dir" Attributes="0" KeyPath="VI_Translation_P.pak_1" Type="0"/>
+    <ROW Component="ValueTupleBridge.dll" ComponentId="{8648A0E1-5B00-499C-8615-4AD6B4EFC099}" Directory_="net35_Dir" Attributes="0" KeyPath="ValueTupleBridge.dll"/>
+    <ROW Component="ViTranslationMod.dll" ComponentId="{4DA7E224-B9EE-4A79-92CA-9A43D3A2C398}" Directory_="payload_1_Dir" Attributes="0" KeyPath="ViTranslationMod.dll"/>
+    <ROW Component="WebSocketDotNet.dll" ComponentId="{FBF36E59-6A87-4880-BCF3-50320541AB73}" Directory_="net35_Dir" Attributes="0" KeyPath="WebSocketDotNet.dll"/>
+    <ROW Component="WebSocketDotNet.dll_1" ComponentId="{1A383078-6587-4525-A8B4-2D4EAA27EB48}" Directory_="net6_Dir" Attributes="0" KeyPath="WebSocketDotNet.dll_1"/>
+    <ROW Component="abyssal_living_bomb.csd" ComponentId="{80ECF7D9-74C5-4099-890F-A25D94AEC952}" Directory_="specific_skill_stat_description_Dir" Attributes="0" KeyPath="abyssal_living_bomb.csd" Type="0"/>
+    <ROW Component="achievementitemrewards.datc64" ComponentId="{A201BAC6-7D47-4403-BAC3-1FF42135E1BF}" Directory_="thai_Dir" Attributes="0" KeyPath="achievementitemrewards.datc64" Type="0"/>
+    <ROW Component="active_skill_gem_stat_descriptions.csd" ComponentId="{D8CE43F1-D955-4DBA-A74F-32817BF56AD1}" Directory_="statdescriptions_Dir" Attributes="0" KeyPath="active_skill_gem_stat_descriptions.csd" Type="0"/>
+    <ROW Component="bHapticsLib.dll" ComponentId="{399B3C7A-1C21-49AF-AC39-16B09DDAF05E}" Directory_="net35_Dir" Attributes="0" KeyPath="bHapticsLib.dll"/>
+    <ROW Component="bHapticsLib.dll_1" ComponentId="{0BBD6956-8703-4112-834B-31B40C111B10}" Directory_="net6_Dir" Attributes="0" KeyPath="bHapticsLib.dll_1"/>
+    <ROW Component="dsound.dll" ComponentId="{6FC7333D-7EE8-4B46-909E-6D568F87D418}" Directory_="prerequisites_1_Dir" Attributes="256" KeyPath="dsound.dll"/>
+    <ROW Component="launcherpackage.json" ComponentId="{0CB84799-2B57-48FC-9838-542008E10DFB}" Directory_="launcher_2_Dir" Attributes="0" KeyPath="launcherpackage.json" Type="0"/>
+    <ROW Component="launcherpackage.json_1" ComponentId="{276B6154-71FF-4FE0-913F-AEA2A733766A}" Directory_="launcher_5_Dir" Attributes="0" KeyPath="launcherpackage.json_1" Type="0"/>
+    <ROW Component="launcherpackage.json_2" ComponentId="{C44812E2-6D97-483D-99FA-736AA2484986}" Directory_="launcher_6_Dir" Attributes="0" KeyPath="launcherpackage.json_2" Type="0"/>
+    <ROW Component="launcherpackage.json_3" ComponentId="{F21B55A1-E841-4F5A-AC6B-A6AFEF6ECEB4}" Directory_="launcher_8_Dir" Attributes="0" KeyPath="launcherpackage.json_3" Type="0"/>
+    <ROW Component="launcherpackage.json_4" ComponentId="{1F668A0D-F842-420A-A60F-1E20044358FC}" Directory_="launcher_9_Dir" Attributes="0" KeyPath="launcherpackage.json_4" Type="0"/>
+    <ROW Component="mscorlib.dll" ComponentId="{E02EEDF3-462E-431C-84DD-651DB574C1FE}" Directory_="MonoBleedingEdgePatches_Dir" Attributes="0" KeyPath="mscorlib.dll"/>
+    <ROW Component="statset_0.csd" ComponentId="{BC284CD3-98D4-4B78-8992-D05615A94E37}" Directory_="ancestral_cry_Dir" Attributes="0" KeyPath="statset_0.csd" Type="0"/>
+    <ROW Component="statset_0.csd_1" ComponentId="{3A86A438-491B-4F47-AA46-94406071651C}" Directory_="azmerian_swarm_Dir" Attributes="0" KeyPath="statset_0.csd_1" Type="0"/>
+    <ROW Component="statset_0.csd_10" ComponentId="{F4D112C5-A68E-4B5C-AD98-8FB721103835}" Directory_="channelled_bloodied_blade_Dir" Attributes="0" KeyPath="statset_0.csd_10" Type="0"/>
+    <ROW Component="statset_0.csd_11" ComponentId="{4E7D2442-F96C-4A5C-9346-9CEDE989FC8D}" Directory_="chayulas_grasp_Dir" Attributes="0" KeyPath="statset_0.csd_11" Type="0"/>
+    <ROW Component="statset_0.csd_12" ComponentId="{E8BDE8C3-65E9-47A2-929F-99CF12069F87}" Directory_="concussive_trap_Dir" Attributes="0" KeyPath="statset_0.csd_12" Type="0"/>
+    <ROW Component="statset_0.csd_13" ComponentId="{6844F769-9C09-42A2-BAD0-1F71C0ED3157}" Directory_="conductive_runes_Dir" Attributes="0" KeyPath="statset_0.csd_13" Type="0"/>
+    <ROW Component="statset_0.csd_14" ComponentId="{30049F16-23EC-4AD9-901B-2187CFE1EE00}" Directory_="corpse_cloud_Dir" Attributes="0" KeyPath="statset_0.csd_14" Type="0"/>
+    <ROW Component="statset_0.csd_15" ComponentId="{C8C4BD0F-0DBB-47B0-8177-AF9C06893F37}" Directory_="cultural_banner_kalguur_rune_Dir" Attributes="0" KeyPath="statset_0.csd_15" Type="0"/>
+    <ROW Component="statset_0.csd_16" ComponentId="{4B50A594-3BBA-4D51-AB5C-920B8623A816}" Directory_="cyclone_Dir" Attributes="0" KeyPath="statset_0.csd_16" Type="0"/>
+    <ROW Component="statset_0.csd_17" ComponentId="{A45D3EF2-75F4-4427-A89C-2FE7CADB5B44}" Directory_="dark_tempest_Dir" Attributes="0" KeyPath="statset_0.csd_17" Type="0"/>
+    <ROW Component="statset_0.csd_18" ComponentId="{F08A5B4F-1761-4CFA-9995-78377858F5E3}" Directory_="detonate_living_Dir" Attributes="0" KeyPath="statset_0.csd_18" Type="0"/>
+    <ROW Component="statset_0.csd_19" ComponentId="{C801C813-77C1-4DB8-9487-9664909578A4}" Directory_="djinn_fire_rune_Dir" Attributes="0" KeyPath="statset_0.csd_19" Type="0"/>
+    <ROW Component="statset_0.csd_2" ComponentId="{68C9472C-BC91-4989-8B92-FB7746A90E2B}" Directory_="ball_lightning_Dir" Attributes="0" KeyPath="statset_0.csd_2" Type="0"/>
+    <ROW Component="statset_0.csd_20" ComponentId="{A0A01478-6391-4472-90AC-D5F9A4F883B5}" Directory_="djinn_knife_throw_Dir" Attributes="0" KeyPath="statset_0.csd_20" Type="0"/>
+    <ROW Component="statset_0.csd_21" ComponentId="{39843C7D-E890-4882-BFFE-653914EB909D}" Directory_="djinn_meteor_Dir" Attributes="0" KeyPath="statset_0.csd_21" Type="0"/>
+    <ROW Component="statset_0.csd_22" ComponentId="{86F1A1B3-F54C-41FA-BBDD-55CC234F1463}" Directory_="earthquake_Dir" Attributes="0" KeyPath="statset_0.csd_22" Type="0"/>
+    <ROW Component="statset_0.csd_23" ComponentId="{F3A0C4A5-5EB0-4F9B-BAB5-0FBF0ADED3E9}" Directory_="earthshatter_Dir" Attributes="0" KeyPath="statset_0.csd_23" Type="0"/>
+    <ROW Component="statset_0.csd_24" ComponentId="{1102CC83-24D9-4299-B54B-E2AA32EC88DB}" Directory_="elemental_expression_Dir" Attributes="0" KeyPath="statset_0.csd_24" Type="0"/>
+    <ROW Component="statset_0.csd_25" ComponentId="{565B811F-3781-49F9-99D4-2B7CEC0C4C73}" Directory_="elemental_sundering_Dir" Attributes="0" KeyPath="statset_0.csd_25" Type="0"/>
+    <ROW Component="statset_0.csd_26" ComponentId="{73AC8850-CDBA-4313-BF86-3E37CF0D1E7E}" Directory_="ember_fusillade_Dir" Attributes="0" KeyPath="statset_0.csd_26" Type="0"/>
+    <ROW Component="statset_0.csd_27" ComponentId="{692B87B2-6E4F-4649-AF4C-22D3C2E7FE5D}" Directory_="entangle_Dir" Attributes="0" KeyPath="statset_0.csd_27" Type="0"/>
+    <ROW Component="statset_0.csd_28" ComponentId="{65D77137-41C1-4D82-A159-07E07BED06F4}" Directory_="explosive_spear_Dir" Attributes="0" KeyPath="statset_0.csd_28" Type="0"/>
+    <ROW Component="statset_0.csd_29" ComponentId="{5B06A86F-F99D-4B07-A554-FCE190BDCAD0}" Directory_="explosive_transmutation_Dir" Attributes="0" KeyPath="statset_0.csd_29" Type="0"/>
+    <ROW Component="statset_0.csd_3" ComponentId="{6A2E25B3-D000-48DA-98A2-F514CA0946FF}" Directory_="bitter_dead_Dir" Attributes="0" KeyPath="statset_0.csd_3" Type="0"/>
+    <ROW Component="statset_0.csd_30" ComponentId="{2CDC10DF-9187-49EB-A775-9F50FE89FA56}" Directory_="fangs_of_agnar_Dir" Attributes="0" KeyPath="statset_0.csd_30" Type="0"/>
+    <ROW Component="statset_0.csd_31" ComponentId="{BDF06D48-4B7C-4215-9223-F1E0C9CFCF07}" Directory_="firestorm_Dir" Attributes="0" KeyPath="statset_0.csd_31" Type="0"/>
+    <ROW Component="statset_0.csd_32" ComponentId="{C46F5E34-8BD5-4236-811B-E1A7BFFC045D}" Directory_="forge_hammer_Dir" Attributes="0" KeyPath="statset_0.csd_32" Type="0"/>
+    <ROW Component="statset_0.csd_33" ComponentId="{0E3D34B0-7FF4-4324-AEA8-45F17B9566D2}" Directory_="fragmentation_rounds_Dir" Attributes="0" KeyPath="statset_0.csd_33" Type="0"/>
+    <ROW Component="statset_0.csd_34" ComponentId="{D91DCF7F-065A-4D9E-8FA3-B51F3368FDBD}" Directory_="fragments_of_the_past_Dir" Attributes="0" KeyPath="statset_0.csd_34" Type="0"/>
+    <ROW Component="statset_0.csd_35" ComponentId="{D958A828-3ECF-4DB4-B285-4E540E2143AA}" Directory_="frost_darts_Dir" Attributes="0" KeyPath="statset_0.csd_35" Type="0"/>
+    <ROW Component="statset_0.csd_36" ComponentId="{EC71E7F6-313B-48D0-99DA-68817510721F}" Directory_="frost_wall_new_Dir" Attributes="0" KeyPath="statset_0.csd_36" Type="0"/>
+    <ROW Component="statset_0.csd_37" ComponentId="{1EAEAC0D-1E72-40DB-8A4D-A29214B1B36C}" Directory_="frozen_locus_Dir" Attributes="0" KeyPath="statset_0.csd_37" Type="0"/>
+    <ROW Component="statset_0.csd_38" ComponentId="{1395B0FB-A171-4554-BF6D-F151C78E89ED}" Directory_="fungal_terrain_Dir" Attributes="0" KeyPath="statset_0.csd_38" Type="0"/>
+    <ROW Component="statset_0.csd_39" ComponentId="{FE5687E3-9FBE-4343-BF17-55E15D0F5822}" Directory_="gas_arrow_Dir" Attributes="0" KeyPath="statset_0.csd_39" Type="0"/>
+    <ROW Component="statset_0.csd_4" ComponentId="{7B644435-29C7-45C2-82ED-44799FADC695}" Directory_="blade_plunge_Dir" Attributes="0" KeyPath="statset_0.csd_4" Type="0"/>
+    <ROW Component="statset_0.csd_40" ComponentId="{0DA144AF-CE1A-4801-97BD-55393399B77B}" Directory_="glacial_lance_Dir" Attributes="0" KeyPath="statset_0.csd_40" Type="0"/>
+    <ROW Component="statset_0.csd_41" ComponentId="{7BA26EE6-E6F7-426F-AF72-2BE8DE0A41EC}" Directory_="grim_pillars_Dir" Attributes="0" KeyPath="statset_0.csd_41" Type="0"/>
+    <ROW Component="statset_0.csd_42" ComponentId="{C82EF336-9051-4158-B173-81957200AB48}" Directory_="haemorrhage_Dir" Attributes="0" KeyPath="statset_0.csd_42" Type="0"/>
+    <ROW Component="statset_0.csd_43" ComponentId="{340A3618-4784-4BE6-B21E-789AAE47ACE5}" Directory_="hammer_of_ngamahu_Dir" Attributes="0" KeyPath="statset_0.csd_43" Type="0"/>
+    <ROW Component="statset_0.csd_44" ComponentId="{FCEB2749-ED40-482A-931B-EBD05DB1D65C}" Directory_="herald_of_thunder_Dir" Attributes="0" KeyPath="statset_0.csd_44" Type="0"/>
+    <ROW Component="statset_0.csd_45" ComponentId="{448EEE63-4691-4785-88FA-8C755E3F7FA3}" Directory_="ice_nova_Dir" Attributes="0" KeyPath="statset_0.csd_45" Type="0"/>
+    <ROW Component="statset_0.csd_46" ComponentId="{FF01E716-B40B-497C-A433-CDC110CED81D}" Directory_="incinerate_player_Dir" Attributes="0" KeyPath="statset_0.csd_46" Type="0"/>
+    <ROW Component="statset_0.csd_47" ComponentId="{E5DCE308-BF0D-4FBE-B1F6-C3CDE2FE27FD}" Directory_="lightning_arrow_Dir" Attributes="0" KeyPath="statset_0.csd_47" Type="0"/>
+    <ROW Component="statset_0.csd_48" ComponentId="{2A58323D-8927-4543-8F1E-02BD006AAA64}" Directory_="lightning_spear_Dir" Attributes="0" KeyPath="statset_0.csd_48" Type="0"/>
+    <ROW Component="statset_0.csd_49" ComponentId="{0F1038EA-6679-4694-BD39-AF2A01C041CF}" Directory_="magnetic_salvo_Dir" Attributes="0" KeyPath="statset_0.csd_49" Type="0"/>
+    <ROW Component="statset_0.csd_5" ComponentId="{6BBE4A25-5DEB-4CE2-8A6C-0380B2FC19CF}" Directory_="blade_vortex_Dir" Attributes="0" KeyPath="statset_0.csd_5" Type="0"/>
+    <ROW Component="statset_0.csd_50" ComponentId="{F7C4C729-0934-4B19-BE9E-E0571892FBFB}" Directory_="maligaros_perfection_Dir" Attributes="0" KeyPath="statset_0.csd_50" Type="0"/>
+    <ROW Component="statset_0.csd_51" ComponentId="{7FF13253-FA72-498D-9744-D33717B3FA05}" Directory_="midnight_star_Dir" Attributes="0" KeyPath="statset_0.csd_51" Type="0"/>
+    <ROW Component="statset_0.csd_52" ComponentId="{EFA53DF4-D5B3-44C3-94D5-824334EF9265}" Directory_="molten_blast_Dir" Attributes="0" KeyPath="statset_0.csd_52" Type="0"/>
+    <ROW Component="statset_0.csd_53" ComponentId="{D309BD70-D9FC-4E4D-A1E2-F0F7668DB859}" Directory_="molten_crash_Dir" Attributes="0" KeyPath="statset_0.csd_53" Type="0"/>
+    <ROW Component="statset_0.csd_54" ComponentId="{87EE11B7-A23A-4468-BAD9-51D551D62DC9}" Directory_="molten_forge_Dir" Attributes="0" KeyPath="statset_0.csd_54" Type="0"/>
+    <ROW Component="statset_0.csd_55" ComponentId="{5461D969-D36A-4A5C-9E6D-F9FB408D3B73}" Directory_="mounted_charge_Dir" Attributes="0" KeyPath="statset_0.csd_55" Type="0"/>
+    <ROW Component="statset_0.csd_56" ComponentId="{994F9D23-4403-449C-86FB-2F8EB2AE6A87}" Directory_="new_sunder_Dir" Attributes="0" KeyPath="statset_0.csd_56" Type="0"/>
+    <ROW Component="statset_0.csd_57" ComponentId="{A08266E8-985A-4F79-AD2D-7DF6EBAF8424}" Directory_="oil_barrage_Dir" Attributes="0" KeyPath="statset_0.csd_57" Type="0"/>
+    <ROW Component="statset_0.csd_58" ComponentId="{B724F3F7-4E43-401A-9A31-005DEBF0E4AA}" Directory_="oil_grenade_Dir" Attributes="0" KeyPath="statset_0.csd_58" Type="0"/>
+    <ROW Component="statset_0.csd_59" ComponentId="{1757CBAC-BE4D-4835-AC3B-362DD6DDACB0}" Directory_="perfect_draw_Dir" Attributes="0" KeyPath="statset_0.csd_59" Type="0"/>
+    <ROW Component="statset_0.csd_6" ComponentId="{29D61D0A-19BA-414C-AE54-A93ED67C56DE}" Directory_="blazing_vortex_Dir" Attributes="0" KeyPath="statset_0.csd_6" Type="0"/>
+    <ROW Component="statset_0.csd_60" ComponentId="{0C9777DE-10C3-49B4-9CFA-00C6DA4411C9}" Directory_="pestilent_volley_Dir" Attributes="0" KeyPath="statset_0.csd_60" Type="0"/>
+    <ROW Component="statset_0.csd_61" ComponentId="{8C2F7FAF-6AD4-46DF-A1B9-A482F800BF81}" Directory_="player_readied_slash_Dir" Attributes="0" KeyPath="statset_0.csd_61" Type="0"/>
+    <ROW Component="statset_0.csd_62" ComponentId="{1526900D-9313-499E-9747-62D0E14EA087}" Directory_="righteous_descent_Dir" Attributes="0" KeyPath="statset_0.csd_62" Type="0"/>
+    <ROW Component="statset_0.csd_63" ComponentId="{DC683D42-EEF6-4A54-BD20-15C51A983063}" Directory_="sandblast_Dir" Attributes="0" KeyPath="statset_0.csd_63" Type="0"/>
+    <ROW Component="statset_0.csd_64" ComponentId="{78A4661A-1DFC-41EE-9FC9-8B330F5E58BA}" Directory_="scattering_calamity_Dir" Attributes="0" KeyPath="statset_0.csd_64" Type="0"/>
+    <ROW Component="statset_0.csd_65" ComponentId="{44869834-C56C-4F4A-9B63-3B1E7A1C611C}" Directory_="shockchain_arrow_Dir" Attributes="0" KeyPath="statset_0.csd_65" Type="0"/>
+    <ROW Component="statset_0.csd_66" ComponentId="{1EA292B2-0683-4B97-B981-30A223D6664D}" Directory_="snipe_Dir" Attributes="0" KeyPath="statset_0.csd_66" Type="0"/>
+    <ROW Component="statset_0.csd_67" ComponentId="{81D3A2B2-0BEF-4534-A436-C9E1C7E75D59}" Directory_="sniper_gas_shot_Dir" Attributes="0" KeyPath="statset_0.csd_67" Type="0"/>
+    <ROW Component="statset_0.csd_68" ComponentId="{ECD548E6-7C8E-45C9-BC6F-0B754A823BD9}" Directory_="solar_orb_Dir" Attributes="0" KeyPath="statset_0.csd_68" Type="0"/>
+    <ROW Component="statset_0.csd_69" ComponentId="{6B6586E1-0BB9-48C5-82A3-BF1774920038}" Directory_="spark_Dir" Attributes="0" KeyPath="statset_0.csd_69" Type="0"/>
+    <ROW Component="statset_0.csd_7" ComponentId="{32499E0E-2E03-436A-A1BB-924D9AF7B018}" Directory_="bonespear_field_Dir" Attributes="0" KeyPath="statset_0.csd_7" Type="0"/>
+    <ROW Component="statset_0.csd_70" ComponentId="{9DF8FA2C-4841-4509-9181-72D05FBA8688}" Directory_="spearfield_Dir" Attributes="0" KeyPath="statset_0.csd_70" Type="0"/>
+    <ROW Component="statset_0.csd_71" ComponentId="{8F4B1495-B82B-46C8-A6FA-3023899EB79B}" Directory_="spear_of_solaris_Dir" Attributes="0" KeyPath="statset_0.csd_71" Type="0"/>
+    <ROW Component="statset_0.csd_72" ComponentId="{26FD3DDF-559D-40A6-8026-0636B1345AE7}" Directory_="stampede_Dir" Attributes="0" KeyPath="statset_0.csd_72" Type="0"/>
+    <ROW Component="statset_0.csd_73" ComponentId="{3521AFA7-3237-4862-9601-8AACCFB401E5}" Directory_="starborn_onslaught_Dir" Attributes="0" KeyPath="statset_0.csd_73" Type="0"/>
+    <ROW Component="statset_0.csd_74" ComponentId="{1FF240B2-C3C3-4499-834B-D6A8743871BC}" Directory_="stormblast_bolts_Dir" Attributes="0" KeyPath="statset_0.csd_74" Type="0"/>
+    <ROW Component="statset_0.csd_75" ComponentId="{4DFDF01E-96B8-490A-ACBD-9E5F3EF5B574}" Directory_="storm_lance_Dir" Attributes="0" KeyPath="statset_0.csd_75" Type="0"/>
+    <ROW Component="statset_0.csd_76" ComponentId="{EFFA8E7B-5DC8-4837-8374-300B3C10079E}" Directory_="supercharged_slam_Dir" Attributes="0" KeyPath="statset_0.csd_76" Type="0"/>
+    <ROW Component="statset_0.csd_77" ComponentId="{EA7D1DA1-A344-4D61-B63D-39F958884DFE}" Directory_="tear_through_reality_Dir" Attributes="0" KeyPath="statset_0.csd_77" Type="0"/>
+    <ROW Component="statset_0.csd_78" ComponentId="{1CA59A79-BAAC-4A84-83A2-EE10E6201C8F}" Directory_="tempest_bell_Dir" Attributes="0" KeyPath="statset_0.csd_78" Type="0"/>
+    <ROW Component="statset_0.csd_79" ComponentId="{D0C09BB1-9593-4DC7-A824-AA950A7D99A3}" Directory_="tornado_shot_Dir" Attributes="0" KeyPath="statset_0.csd_79" Type="0"/>
+    <ROW Component="statset_0.csd_8" ComponentId="{89522C3A-9F32-4452-8BAA-940402C5B9E4}" Directory_="bonestorm_Dir" Attributes="0" KeyPath="statset_0.csd_8" Type="0"/>
+    <ROW Component="statset_0.csd_80" ComponentId="{0CC2785A-B789-419C-A1EF-A4CE1A9A5D90}" Directory_="toxic_grenade_Dir" Attributes="0" KeyPath="statset_0.csd_80" Type="0"/>
+    <ROW Component="statset_0.csd_81" ComponentId="{36718D03-E264-4748-A354-DF43CC9F06EC}" Directory_="toxic_growth_Dir" Attributes="0" KeyPath="statset_0.csd_81" Type="0"/>
+    <ROW Component="statset_0.csd_82" ComponentId="{9E517652-28EF-4426-A1FD-83DDA1147662}" Directory_="triggered_blade_pillar_Dir" Attributes="0" KeyPath="statset_0.csd_82" Type="0"/>
+    <ROW Component="statset_0.csd_83" ComponentId="{E6D5E4AF-3D09-47F6-95B3-B19463C575B8}" Directory_="triggered_blood_nova_Dir" Attributes="0" KeyPath="statset_0.csd_83" Type="0"/>
+    <ROW Component="statset_0.csd_84" ComponentId="{186F68B4-9D09-4822-8550-233331FA3372}" Directory_="triggered_empowered_spark_Dir" Attributes="0" KeyPath="statset_0.csd_84" Type="0"/>
+    <ROW Component="statset_0.csd_85" ComponentId="{2F5CC6AF-3E76-4748-BA4D-07F91E166471}" Directory_="vaulting_impact_Dir" Attributes="0" KeyPath="statset_0.csd_85" Type="0"/>
+    <ROW Component="statset_0.csd_86" ComponentId="{33FB97D4-B70A-43CB-8EB3-48AF81F234E0}" Directory_="vine_arrow_Dir" Attributes="0" KeyPath="statset_0.csd_86" Type="0"/>
+    <ROW Component="statset_0.csd_87" ComponentId="{A584B5B7-2702-464B-B82E-16B0393F1003}" Directory_="volatile_dead_Dir" Attributes="0" KeyPath="statset_0.csd_87" Type="0"/>
+    <ROW Component="statset_0.csd_88" ComponentId="{E9C9CD81-BC3C-43D3-A6EB-47907451C2B3}" Directory_="volcano_Dir" Attributes="0" KeyPath="statset_0.csd_88" Type="0"/>
+    <ROW Component="statset_0.csd_89" ComponentId="{50E5903C-F4D0-44D0-A922-0CA9359C6BAC}" Directory_="weaponmaster_triggered_blade_pi_Dir" Attributes="0" KeyPath="statset_0.csd_89" Type="0"/>
+    <ROW Component="statset_0.csd_9" ComponentId="{0C849CC1-2089-4BE0-A1DC-232F29DB42AF}" Directory_="candlemakers_incinerate_player_Dir" Attributes="0" KeyPath="statset_0.csd_9" Type="0"/>
+    <ROW Component="statset_0.csd_90" ComponentId="{09CDE769-42B7-4203-8D40-165ECFA9B4B7}" Directory_="wind_serpents_fury_Dir" Attributes="0" KeyPath="statset_0.csd_90" Type="0"/>
+    <ROW Component="statset_0.csd_91" ComponentId="{0DCF7399-FDE2-4DDF-AC83-01F5F54E2FE3}" Directory_="wing_blast_Dir" Attributes="0" KeyPath="statset_0.csd_91" Type="0"/>
+    <ROW Component="statset_0.csd_92" ComponentId="{EF86481E-D17F-4E98-848E-E5E730003FF2}" Directory_="wolf_pounce_Dir" Attributes="0" KeyPath="statset_0.csd_92" Type="0"/>
+    <ROW Component="statset_0.csd_93" ComponentId="{66DF9018-38F9-4494-8ADA-0F921A95DE12}" Directory_="worldcutter_Dir" Attributes="0" KeyPath="statset_0.csd_93" Type="0"/>
+    <ROW Component="statset_1.csd" ComponentId="{7F532CE7-1239-42A8-8AC1-91133B009E8D}" Directory_="channelled_sand_scour_Dir" Attributes="0" KeyPath="statset_1.csd_9" Type="0"/>
+    <ROW Component="statset_1.csd_1" ComponentId="{0845D9A3-853D-4A42-AB3D-14C00D89C9DE}" Directory_="crackling_palm_Dir" Attributes="0" KeyPath="statset_1.csd_13" Type="0"/>
+    <ROW Component="statset_1.csd_2" ComponentId="{87E85EEB-4CE0-4D0D-BD2C-32B27CA0A995}" Directory_="crushing_fear_Dir" Attributes="0" KeyPath="statset_1.csd_14" Type="0"/>
+    <ROW Component="statset_1.csd_3" ComponentId="{F79570B7-2507-45B8-BBFE-C9DA1C498B03}" Directory_="dash_parry_Dir" Attributes="0" KeyPath="statset_1.csd_18" Type="0"/>
+    <ROW Component="statset_1.csd_4" ComponentId="{17B6FA63-3480-4A17-960A-4941703D0683}" Directory_="death_blast_Dir" Attributes="0" KeyPath="statset_1.csd_19" Type="0"/>
+    <ROW Component="statset_1.csd_5" ComponentId="{9AC2379B-B1CA-43E0-8EF1-FC79AF376BEE}" Directory_="ethereal_knives_Dir" Attributes="0" KeyPath="statset_1.csd_30" Type="0"/>
+    <ROW Component="statset_1.csd_6" ComponentId="{8DC6F862-1955-4986-9155-B1C37C046092}" Directory_="gelid_palm_Dir" Attributes="0" KeyPath="statset_1.csd_43" Type="0"/>
+    <ROW Component="statset_1.csd_7" ComponentId="{B9C8261F-6984-400F-8F6E-27415DEF6E40}" Directory_="gladiators_prowess_Dir" Attributes="0" KeyPath="statset_1.csd_45" Type="0"/>
+    <ROW Component="statset_1.csd_8" ComponentId="{AB9A80C3-AD7E-4FEB-A85F-1B683B68709B}" Directory_="perfect_squall_Dir" Attributes="0" KeyPath="statset_1.csd_63" Type="0"/>
+    <ROW Component="statset_1.csd_9" ComponentId="{B312CD04-5D49-4754-B27A-41506C81E0B3}" Directory_="tasalios_charge_Dir" Attributes="0" KeyPath="statset_1.csd_80" Type="0"/>
+    <ROW Component="statset_2.csd" ComponentId="{E774E336-15B3-4A69-A1F0-6693A162110F}" Directory_="gathering_storm_Dir" Attributes="0" KeyPath="statset_2.csd_16" Type="0"/>
+    <ROW Component="statset_2.csd_1" ComponentId="{6EA93BAF-FC6C-442D-870D-84F8B421A52B}" Directory_="player_melee_1hsword_Dir" Attributes="0" KeyPath="statset_2.csd_25" Type="0"/>
+    <ROW Component="statset_2.csd_2" ComponentId="{84C641EF-16EF-4D8E-A76B-E5E333750789}" Directory_="player_melee_2hsword_Dir" Attributes="0" KeyPath="statset_2.csd_26" Type="0"/>
+    <ROW Component="statset_2.csd_3" ComponentId="{26D24030-3EC1-48CE-99FE-C37F94CF4735}" Directory_="player_melee_sword_shield_Dir" Attributes="0" KeyPath="statset_2.csd_27" Type="0"/>
+    <ROW Component="statset_2.csd_4" ComponentId="{7BF67E47-C540-497E-AA87-E9AC6AEA5B78}" Directory_="player_melee_sword_sword_Dir" Attributes="0" KeyPath="statset_2.csd_28" Type="0"/>
+    <ROW Component="statset_3.csd" ComponentId="{5DCB8805-DE12-4682-9BA7-0AF64216EE09}" Directory_="perforate_Dir" Attributes="0" KeyPath="statset_3.csd_7" Type="0"/>
+    <ROW Component="tgdragonintro.mp4" ComponentId="{B46227A9-B372-4B75-9490-FC943F6DF9B4}" Directory_="Media_Dir" Attributes="0" KeyPath="tgdragonintro.mp4" Type="0"/>
+    <ROW Component="version.dll" ComponentId="{6A1A4F4D-15AC-476F-ABDF-AFD336CCB2A8}" Directory_="melonloader_Dir" Attributes="256" KeyPath="version.dll"/>
+    <ROW Component="vidictionarybyid.json" ComponentId="{CEB76562-613E-4B06-A921-1DC8C514FF75}" Directory_="payload_1_Dir" Attributes="0" KeyPath="vidictionarybyid.json" Type="0"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiFeatsComponent">
     <ROW Feature="MainFeature" Title="MainFeature" Description="Description" Display="1" Level="1" Directory_="APPDIR" Attributes="0"/>
@@ -1850,7 +1850,7 @@
     <ROW BootstrOptKey="GlobalOptions" DownloadFolder="[AppDataFolder][|Manufacturer]\[|ProductName]\prerequisites" Options="2"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.BuildComponent">
-    <ROW BuildKey="DefaultBuild" BuildName="DefaultBuild" BuildOrder="1" BuildType="0" PackageFolder="..\..\Installer" Languages="en" InstallationType="4" CabsLocation="1" PackageType="1" FilesInsideExe="true" ExeIconPath="..\..\..\images\logo\tg-dragon-satin.ico" ExtractionFolder="[AppDataFolder][|Manufacturer]\[|ProductName] [|ProductVersion]\install" ExtUI="true" UseLargeSchema="true" ExeName="TGLauncherSetup-1.2.0" MsiPackageType="x64"/>
+    <ROW BuildKey="DefaultBuild" BuildName="DefaultBuild" BuildOrder="1" BuildType="0" PackageFolder="..\..\Installer" Languages="en" InstallationType="4" CabsLocation="1" PackageType="1" FilesInsideExe="true" ExeIconPath="..\..\..\images\logo\tg-dragon-satin.ico" ExtractionFolder="[AppDataFolder][|Manufacturer]\[|ProductName] [|ProductVersion]\install" ExtUI="true" UseLargeSchema="true" ExeName="TGLauncherSetup-1.2.1" MsiPackageType="x64"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.DictionaryComponent">
     <ROW Path="&lt;AI_DICTS&gt;ui.ail"/>
