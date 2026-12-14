@@ -28,6 +28,11 @@ public sealed class JsonGamePackageRepository : IGamePackageRepository
             bufferSize: 4096,
             FileOptions.Asynchronous | FileOptions.SequentialScan);
 
+        return await ReadAsync(stream, manifestPath, cancellationToken);
+    }
+
+    internal static async Task<GamePackage> ReadAsync(Stream stream, string manifestPath, CancellationToken cancellationToken)
+    {
         GamePackageDocument? document;
         try
         {

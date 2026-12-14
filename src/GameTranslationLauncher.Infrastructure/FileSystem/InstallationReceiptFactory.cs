@@ -29,7 +29,7 @@ internal static class InstallationReceiptFactory
             files);
     }
 
-    private static InstalledFileReceipt CreateFileReceipt(InstallPlanFile file)
+    internal static InstalledFileReceipt CreateFileReceipt(InstallPlanFile file)
     {
         var ownership = file.PreviousFile?.Ownership ?? file.Action switch
         {

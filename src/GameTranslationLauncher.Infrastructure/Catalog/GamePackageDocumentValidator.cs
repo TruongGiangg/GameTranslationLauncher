@@ -54,32 +54,10 @@ internal static class GamePackageDocumentValidator
             return;
         }
 
-        if (detection.RequiredPaths is null || detection.RequiredPaths.Count == 0)
+        ValidateMarkers(detection.RequiredPaths, "installDetection.requiredPaths", errors);
+        foreach (var set in detection.AlternativeRequiredPaths ?? [])
         {
-            errors.Add("installDetection.requiredPaths phải có ít nhất một marker");
-        }
-        else
-        {
-            var markerPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var marker in detection.RequiredPaths)
-            {
-                if (marker is null)
-                {
-                    errors.Add("installDetection.requiredPaths không được chứa null");
-                    continue;
-                }
-
-                ValidateRelativePath(marker.Path, "installDetection.requiredPaths.path", errors);
-                if (!markerPaths.Add(marker.Path))
-                {
-                    errors.Add($"Marker bị trùng: '{marker.Path}'");
-                }
-
-                if (marker.Kind is not ("file" or "directory"))
-                {
-                    errors.Add($"Loại marker không hợp lệ: '{marker.Kind}'");
-                }
-            }
+            ValidateMarkers(set, "installDetection.alternativeRequiredPaths", errors);
         }
 
         if (detection.BlockedProcessNames is null)
@@ -101,6 +79,37 @@ internal static class GamePackageDocumentValidator
             if (!processNames.Add(processName))
             {
                 errors.Add($"Tên process bị trùng: '{processName}'");
+            }
+        }
+    }
+
+    private static void ValidateMarkers(List<DetectionMarkerDocument>? markers, string field, List<string> errors)
+    {
+        if (markers is null || markers.Count == 0)
+        {
+            errors.Add($"{field} phải có ít nhất một marker");
+        }
+        else
+        {
+            var markerPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var marker in markers)
+            {
+                if (marker is null)
+                {
+                    errors.Add($"{field} không được chứa null");
+                    continue;
+                }
+
+                ValidateRelativePath(marker.Path, $"{field}.path", errors);
+                if (!markerPaths.Add(marker.Path))
+                {
+                    errors.Add($"Marker bị trùng: '{marker.Path}'");
+                }
+
+                if (marker.Kind is not ("file" or "directory"))
+                {
+                    errors.Add($"Loại marker không hợp lệ: '{marker.Kind}'");
+                }
             }
         }
     }

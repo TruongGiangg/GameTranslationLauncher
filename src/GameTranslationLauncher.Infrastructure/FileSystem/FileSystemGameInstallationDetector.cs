@@ -19,23 +19,18 @@ public sealed class FileSystemGameInstallationDetector : IGameInstallationDetect
             return Task.FromResult(false);
         }
 
-        foreach (var marker in detection.RequiredPaths)
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(detection.MarkerSets.Any(set => set.All(marker => Exists(gameRoot, marker))));
+    }
+
+    private static bool Exists(string gameRoot, GameDetectionMarker marker)
+    {
+        var path = SafeGamePathResolver.Resolve(gameRoot, marker.Path);
+        return marker.Kind switch
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            var path = SafeGamePathResolver.Resolve(gameRoot, marker.Path);
-            var exists = marker.Kind switch
-            {
-                GameDetectionMarkerKind.File => File.Exists(path),
-                GameDetectionMarkerKind.Directory => Directory.Exists(path),
-                _ => false
-            };
-
-            if (!exists)
-            {
-                return Task.FromResult(false);
-            }
-        }
-
-        return Task.FromResult(true);
+            GameDetectionMarkerKind.File => File.Exists(path),
+            GameDetectionMarkerKind.Directory => Directory.Exists(path),
+            _ => false
+        };
     }
 }

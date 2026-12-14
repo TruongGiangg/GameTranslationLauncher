@@ -17,6 +17,9 @@ public sealed class GameArtworkResolver
             ["no-rest-for-the-wicked"] = (
                 "Resources/Artwork/no-rest-for-the-wicked/no-rest-for-the-wicked-hero-v2.png",
                 "Resources/Artwork/no-rest-for-the-wicked/no-rest-for-the-wicked-cover.jpg"),
+            ["path-of-exile-2"] = (
+                "Resources/Artwork/path-of-exile-2/path-of-exile-2-hero.jpg",
+                "Resources/Artwork/path-of-exile-2/path-of-exile-2-cover.jpg"),
             ["phantom-blade-zero"] = (
                 "Resources/Artwork/phantom-blade-zero/phantom-blade-zero-hero-v2.png",
                 "Resources/Artwork/phantom-blade-zero/phantom-blade-zero-cover.jpg"),
@@ -104,7 +107,10 @@ public sealed class GameArtworkResolver
 
         try
         {
-            var heroImage = CreateImage(paths.Hero);
+            // Keep the figure on the right of the 3:2 detail area in the ultrawide Steam banner.
+            var heroImage = string.Equals(gameId, "path-of-exile-2", StringComparison.OrdinalIgnoreCase)
+                ? CreateImage(paths.Hero, new System.Windows.Int32Rect(1320, 0, 1860, 1240))
+                : CreateImage(paths.Hero);
             var coverImage = string.Equals(paths.Hero, paths.Cover, StringComparison.Ordinal)
                 ? heroImage
                 : CreateImage(paths.Cover);
@@ -137,12 +143,13 @@ public sealed class GameArtworkResolver
         }
     }
 
-    private static ImageSource CreateImage(string resourcePath)
+    private static ImageSource CreateImage(string resourcePath, System.Windows.Int32Rect sourceRect = default)
     {
         var assemblyName = typeof(GameArtworkResolver).Assembly.GetName().Name
             ?? throw new InvalidOperationException("Không xác định được assembly chứa artwork.");
         var image = new BitmapImage();
         image.BeginInit();
+        image.SourceRect = sourceRect;
         image.UriSource = new Uri(
             $"pack://application:,,,/{assemblyName};component/{resourcePath}",
             UriKind.Absolute);

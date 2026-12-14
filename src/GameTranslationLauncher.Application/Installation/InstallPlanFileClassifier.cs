@@ -102,6 +102,11 @@ internal sealed class InstallPlanFileClassifier
             return CreateExternalReplacement(packageFile, state);
         }
 
+        if (packageFile.IsGgpkDestination() && packageFile.HasUnknownGameHash(state.Sha256))
+        {
+            throw Conflict(packageFile.Destination);
+        }
+
         if (request.ApprovedReplacementDestinations?.Contains(packageFile.Destination) == true)
         {
             return CreateExternalReplacement(packageFile, state);

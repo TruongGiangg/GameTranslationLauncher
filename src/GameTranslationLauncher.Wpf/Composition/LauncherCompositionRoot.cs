@@ -1,11 +1,13 @@
 using System.IO;
 using System.Reflection;
+using System.Net.Http;
 using GameTranslationLauncher.Application.Catalog;
 using GameTranslationLauncher.Application.Installation;
 using GameTranslationLauncher.Application.Settings;
 using GameTranslationLauncher.Application.Updates;
 using GameTranslationLauncher.Infrastructure.Catalog;
 using GameTranslationLauncher.Infrastructure.FileSystem;
+using GameTranslationLauncher.Infrastructure.Ggpk;
 using GameTranslationLauncher.Infrastructure.Logging;
 using GameTranslationLauncher.Infrastructure.Persistence;
 using GameTranslationLauncher.Infrastructure.Updates;
@@ -28,7 +30,9 @@ public static class LauncherCompositionRoot
         var settingsRepository = new JsonLauncherSettingsRepository(storagePaths);
         var receiptRepository = new JsonInstallationReceiptRepository(storagePaths);
         var installationDetector = new FileSystemGameInstallationDetector();
-        var installedFileStateReader = new Sha256InstalledFileStateReader();
+        // Gói ghi vào Content.ggpk (Path of Exile 2) đi qua công cụ cài kèm Launcher tại tools/ggpk.
+        var ggpkTool = new GgpkPatcherTool(Path.Combine(AppContext.BaseDirectory, "tools", "ggpk", "poe2-ggpk-cli.exe"));
+        var installedFileStateReader = new GgpkAwareInstalledFileStateReader(new Sha256InstalledFileStateReader(), ggpkTool);
         var packageIntegrityVerifier = new Sha256PackageIntegrityVerifier();
         var operationLogger = new JsonLinesInstallationOperationLogger(storagePaths);
         var buildInstallPlan = new BuildInstallPlanUseCase(
@@ -40,27 +44,38 @@ public static class LauncherCompositionRoot
         var installPreflight = new FileSystemInstallPlanPreflight(
             packageIntegrityVerifier,
             storagePaths);
-        var installExecutor = new FileSystemInstallPlanExecutor(
-            installPreflight,
+        var installExecutor = new GgpkInstallPlanExecutor(
+            new FileSystemInstallPlanExecutor(
+                installPreflight,
+                receiptRepository,
+                storagePaths,
+                operationLogger),
+            ggpkTool,
             receiptRepository,
-            storagePaths,
-            operationLogger);
+            storagePaths);
         var uninstallPreflight = new FileSystemUninstallPlanPreflight(storagePaths);
-        var uninstallExecutor = new FileSystemUninstallPlanExecutor(
-            uninstallPreflight,
+        var uninstallExecutor = new GgpkUninstallPlanExecutor(
+            new FileSystemUninstallPlanExecutor(
+                uninstallPreflight,
+                receiptRepository,
+                storagePaths,
+                operationLogger),
+            ggpkTool,
             receiptRepository,
-            storagePaths,
-            operationLogger);
+            storagePaths);
         var detectStatus = new DetectInstallationStatusUseCase(
             installationDetector,
             receiptRepository,
             installedFileStateReader);
+        var remote = new GitHubPackageRepository(UpdateFeedOwner, UpdateFeedRepository, storagePaths,
+            new HttpClient { MaxResponseContentBufferSize = 8 * 1024 * 1024 });
         var catalogRepository = new LocalGameCatalogRepository(
             FindGamesRoots(),
-            new JsonGamePackageRepository());
+            new JsonGamePackageRepository(), storagePaths.PackagesDirectory);
         var loadCatalogUseCase = new LoadGameCatalogUseCase(
             catalogRepository,
-            settingsRepository);
+            settingsRepository,
+            remote);
         var checkGameStatusUseCase = new CheckGameStatusUseCase(detectStatus);
         var settings = new LauncherSettingsViewModel(
             new LoadLauncherPreferencesUseCase(settingsRepository),
@@ -85,7 +100,8 @@ public static class LauncherCompositionRoot
                 operationLock,
                 operationLogger),
             new WindowsGameFolderPicker(),
-            new WindowsGameShell());
+            new WindowsGameShell(),
+            new DownloadGamePackageUseCase(remote));
 
         return new GameLibraryViewModel(
             loadCatalogUseCase,

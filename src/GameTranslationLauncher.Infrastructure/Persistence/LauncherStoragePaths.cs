@@ -21,6 +21,8 @@ public sealed class LauncherStoragePaths
 
     public string UpdatesDirectory => Path.Combine(RootDirectory, "updates");
 
+    public string PackagesDirectory => Path.Combine(RootDirectory, "packages");
+
     public static LauncherStoragePaths CreateDefault()
     {
         var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);

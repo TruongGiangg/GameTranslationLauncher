@@ -8,4 +8,7 @@ namespace GameTranslationLauncher.Application.Catalog;
 public sealed record AvailableGamePackage(
     GamePackage Package,
     string ManifestPath,
-    string ManifestSha256);
+    string ManifestSha256)
+{
+    public RemotePackageEntry? Remote { get; init; }
+}

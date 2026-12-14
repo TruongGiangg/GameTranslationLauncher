@@ -53,17 +53,21 @@ public sealed class WindowsGameShell
             return false;
         }
 
-        var executableMarker = game.AvailablePackage.Package.InstallDetection.RequiredPaths
-            .FirstOrDefault(marker => marker.Kind == GameDetectionMarkerKind.File
-                && marker.Path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase));
-        if (executableMarker is null)
+        var executablePaths = game.AvailablePackage.Package.InstallDetection.MarkerSets
+            .SelectMany(set => set)
+            .Where(marker => marker.Kind == GameDetectionMarkerKind.File
+                && marker.Path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+            .Select(marker => ResolveUnderGameRoot(gameRoot, marker.Path))
+            .ToArray();
+        if (executablePaths.Length == 0)
         {
             message = text.LaunchExecutableNotConfigured;
             return false;
         }
 
-        var executablePath = ResolveUnderGameRoot(gameRoot, executableMarker.Path);
-        if (!File.Exists(executablePath))
+        // Standalone and Steam builds ship different exe names; start whichever is installed.
+        var executablePath = executablePaths.FirstOrDefault(File.Exists);
+        if (executablePath is null)
         {
             message = text.LaunchExecutableNotFound;
             return false;

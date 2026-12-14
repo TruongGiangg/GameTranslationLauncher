@@ -27,6 +27,30 @@ public sealed class FileSystemStateTests
     }
 
     [TestMethod]
+    public async Task IsMatchAsync_OnlyAlternativeSetExists_ReturnsTrue()
+    {
+        using var temporaryDirectory = new TemporaryDirectory();
+        Directory.CreateDirectory(temporaryDirectory.GetPath("Bundles2"));
+        File.WriteAllText(temporaryDirectory.GetPath("GameSteam.exe"), "marker");
+        File.WriteAllText(temporaryDirectory.GetPath("Bundles2", "_.index.bin"), "marker");
+        var detection = new GameInstallDetection(
+            [new GameDetectionMarker("Game.exe", GameDetectionMarkerKind.File)],
+            [])
+        {
+            AlternativeRequiredPaths =
+            [[
+                new GameDetectionMarker("GameSteam.exe", GameDetectionMarkerKind.File),
+                new GameDetectionMarker("Bundles2/_.index.bin", GameDetectionMarkerKind.File)
+            ]]
+        };
+        var detector = new FileSystemGameInstallationDetector();
+
+        Assert.IsTrue(await detector.IsMatchAsync(temporaryDirectory.RootPath, detection));
+        File.Delete(temporaryDirectory.GetPath("Bundles2", "_.index.bin"));
+        Assert.IsFalse(await detector.IsMatchAsync(temporaryDirectory.RootPath, detection));
+    }
+
+    [TestMethod]
     public async Task ReadAsync_FileExists_ReturnsSizeAndSha256()
     {
         using var temporaryDirectory = new TemporaryDirectory();

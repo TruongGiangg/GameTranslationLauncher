@@ -137,6 +137,38 @@ public sealed class DetectInstallationStatusUseCaseTests
         Assert.AreEqual(InstallationStatus.Conflict, status);
     }
 
+    [TestMethod]
+    [DataRow(true, InstallationStatus.GameUpdated)]
+    [DataRow(false, InstallationStatus.GameUpdated)]
+    public async Task ExecuteAsync_UnknownGgpkHashOverridesEarlierMismatch(bool hasReceipt, InstallationStatus expected)
+    {
+        var available = CreatePackage(originalSha256: [ManifestHash]);
+        var first = available.Package.PayloadFiles.Single() with { Destination = "Content.ggpk/data/a" };
+        var second = first with { Destination = "Content.ggpk/data/b" };
+        available = available with { Package = available.Package with { PayloadFiles = [first, second] } };
+        var receipt = CreateReceipt();
+        var file = receipt.Files.Single();
+        receipt = receipt with { Files = [file with { Destination = first.Destination }, file with { Destination = second.Destination }] };
+        var reader = new FakeInstalledFileStateReader();
+        reader.States[first.Destination] = new InstalledFileState(true, 10, hasReceipt ? ManifestHash : InstalledHash);
+        reader.States[second.Destination] = new InstalledFileState(true, 12, new string('c', 64));
+        var useCase = CreateUseCase(true, hasReceipt ? receipt : null, reader);
+
+        Assert.AreEqual(expected, await useCase.ExecuteAsync(available, CreateInstallation()));
+    }
+
+    [TestMethod]
+    [DataRow(ManifestHash, InstallationStatus.Damaged)]
+    [DataRow(InstalledHash, InstallationStatus.Damaged)]
+    public async Task ExecuteAsync_ReceiptMismatchWithKnownHash_ReturnsDamaged(string hash, InstallationStatus expected)
+    {
+        var reader = CreateMatchingFileReader();
+        reader.States["Game/Mods/vi.pak"] = new InstalledFileState(true, 11, hash);
+        var useCase = CreateUseCase(true, CreateReceipt(), reader);
+
+        Assert.AreEqual(expected, await useCase.ExecuteAsync(CreatePackage(originalSha256: [ManifestHash]), CreateInstallation()));
+    }
+
     private static DetectInstallationStatusUseCase CreateUseCase(
         bool isMatchingGame,
         InstallationReceipt? receipt = null,

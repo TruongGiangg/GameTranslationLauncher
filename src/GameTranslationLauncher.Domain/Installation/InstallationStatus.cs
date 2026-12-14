@@ -10,5 +10,6 @@ public enum InstallationStatus
     UpdateAvailable,
     Damaged,
     Conflict,
-    Unknown
+    Unknown,
+    GameUpdated
 }

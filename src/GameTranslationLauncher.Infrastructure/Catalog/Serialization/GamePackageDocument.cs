@@ -25,6 +25,9 @@ internal sealed class InstallDetectionDocument
 {
     public required List<DetectionMarkerDocument> RequiredPaths { get; init; }
 
+    /// <summary>Optional other marker sets (e.g. Steam build); the game matches if any one set fully exists.</summary>
+    public List<List<DetectionMarkerDocument>>? AlternativeRequiredPaths { get; init; }
+
     public required List<string> BlockedProcessNames { get; init; }
 }
 

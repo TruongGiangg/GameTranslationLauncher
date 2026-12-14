@@ -60,9 +60,10 @@ public sealed class DetectInstallationStatusUseCase
             return InstallationStatus.Unknown;
         }
 
-        if (!await ReceiptFilesAreIntactAsync(receipt, cancellationToken))
+        var fileStatus = await CheckReceiptFilesAsync(receipt, availablePackage.Package, cancellationToken);
+        if (fileStatus != InstallationStatus.Installed)
         {
-            return InstallationStatus.Damaged;
+            return fileStatus;
         }
 
         var availableVersion = Version.Parse(availablePackage.Package.PackageVersion);
@@ -89,6 +90,7 @@ public sealed class DetectInstallationStatusUseCase
         string gameRoot,
         CancellationToken cancellationToken)
     {
+        var status = InstallationStatus.NotInstalled;
         foreach (var file in GamePackageFileEnumerator.Enumerate(package))
         {
             var state = await fileStateReader.ReadAsync(gameRoot, file.Destination, cancellationToken);
@@ -110,16 +112,24 @@ public sealed class DetectInstallationStatusUseCase
                 continue;
             }
 
-            return InstallationStatus.Conflict;
+            if (file.IsGgpkDestination() && file.HasUnknownGameHash(state.Sha256))
+            {
+                return InstallationStatus.GameUpdated;
+            }
+
+            status = InstallationStatus.Conflict;
         }
 
-        return InstallationStatus.NotInstalled;
+        return status;
     }
 
-    private async Task<bool> ReceiptFilesAreIntactAsync(
+    private async Task<InstallationStatus> CheckReceiptFilesAsync(
         InstallationReceipt receipt,
+        GamePackage package,
         CancellationToken cancellationToken)
     {
+        var payload = package.PayloadFiles.ToDictionary(file => file.Destination, StringComparer.OrdinalIgnoreCase);
+        var status = InstallationStatus.Installed;
         foreach (var file in receipt.Files)
         {
             var state = await fileStateReader.ReadAsync(
@@ -130,11 +140,20 @@ public sealed class DetectInstallationStatusUseCase
                 || state.SizeBytes != file.InstalledSizeBytes
                 || !string.Equals(state.Sha256, file.InstalledSha256, StringComparison.OrdinalIgnoreCase))
             {
-                return false;
+                if (state.Exists
+                    && !string.Equals(state.Sha256, file.InstalledSha256, StringComparison.OrdinalIgnoreCase)
+                    && payload.TryGetValue(file.Destination, out var target)
+                    && target.HasUnknownGameHash(state.Sha256))
+                {
+                    return InstallationStatus.GameUpdated;
+                }
+
+                // Steam có thể chỉ thay một phần gói. Kiểm tra tiếp để ưu tiên GameUpdated.
+                status = InstallationStatus.Damaged;
             }
         }
 
-        return true;
+        return status;
     }
 
     private static bool ReceiptMatchesInstallation(

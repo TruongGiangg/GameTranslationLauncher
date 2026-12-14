@@ -16,6 +16,8 @@
     <Resource Include="..\..\..\images\logo\tg-dragon-satin-icon.png" Link="Resources\tg-dragon-satin-icon.png" />
     <Resource Include="..\..\..\images\logo\tg-dragon-satin.ico" Link="Resources\tg-dragon-satin.ico" />
     <Content Include="..\..\..\images\logo\tg-dragon-intro.mp4" Link="Resources\Media\tg-dragon-intro.mp4" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\..\tools\poe2-ggpk-cli\publish\poe2-ggpk-cli.exe" Link="tools\ggpk\poe2-ggpk-cli.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\..\tools\poe2-ggpk-cli\publish\oo2core.dll" Link="tools\ggpk\oo2core.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Resource Include="..\..\..\images\tiny-eden\tiny-eden-hero-logo.jpg" Link="Resources\Artwork\tiny-eden\tiny-eden-hero-logo.jpg" />
     <Resource Include="..\..\..\images\tiny-eden\tiny-eden-hero-v2.png" Link="Resources\Artwork\tiny-eden\tiny-eden-hero-v2.png" />
     <Resource Include="..\..\..\images\no-rest-for-the-wicked\no-rest-for-the-wicked-hero.jpg" Link="Resources\Artwork\no-rest-for-the-wicked\no-rest-for-the-wicked-hero.jpg" />
@@ -57,6 +59,9 @@
     <Resource Include="..\..\..\images\black-myth-wukong\black-myth-wukong-hero-v2.png" Link="Resources\Artwork\black-myth-wukong\black-myth-wukong-hero-v2.png" />
     <Resource Include="..\..\..\images\resonance-a-plague-tale-legacy\resonance-a-plague-tale-legacy-cover.jpg" Link="Resources\Artwork\resonance-a-plague-tale-legacy\resonance-a-plague-tale-legacy-cover.jpg" />
     <Resource Include="..\..\..\images\resonance-a-plague-tale-legacy\resonance-a-plague-tale-legacy-hero-v2.png" Link="Resources\Artwork\resonance-a-plague-tale-legacy\resonance-a-plague-tale-legacy-hero-v2.png" />
+    <Resource Include="..\..\..\images\path-of-exile-2\path-of-exile-2-cover.jpg" Link="Resources\Artwork\path-of-exile-2\path-of-exile-2-cover.jpg" />
+    <Resource Include="..\..\..\images\path-of-exile-2\path-of-exile-2-hero.jpg" Link="Resources\Artwork\path-of-exile-2\path-of-exile-2-hero.jpg" />
+    <Resource Include="..\..\..\images\path-of-exile-2\path-of-exile-2-logo.png" Link="Resources\Artwork\path-of-exile-2\path-of-exile-2-logo.png" />
     <Resource Include="..\..\..\images\planet-zoo\planet-zoo-cover.jpg" Link="Resources\Artwork\planet-zoo\planet-zoo-cover.jpg" />
     <Resource Include="..\..\..\images\planet-zoo\planet-zoo-hero.jpg" Link="Resources\Artwork\planet-zoo\planet-zoo-hero.jpg" />
     <Resource Include="..\..\..\images\planet-zoo\planet-zoo-logo.png" Link="Resources\Artwork\planet-zoo\planet-zoo-logo.png" />
@@ -81,7 +86,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <AssemblyVersion>$(Version)</AssemblyVersion>
     <FileVersion>$(Version)</FileVersion>
   </PropertyGroup>

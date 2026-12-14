@@ -50,6 +50,15 @@ public sealed class GamePresentationResolver
     private static readonly IReadOnlyList<UntranslatedGameDefinition> UntranslatedGames =
     [
         new(
+            "path-of-exile-2",
+            "Path of Exile 2",
+            new GamePresentation(
+                string.Empty,
+                "Trong Path of Exile 2, bạn trở lại lục địa Wraeclast để ngăn thế lực hắc ám đang lan rộng. Hãy kết hợp kỹ năng và trang bị theo cách riêng, chiến đấu một mình hoặc lập nhóm tối đa sáu người. TG Launcher chưa có bản Việt hóa cho game này.",
+                "Return to Wraeclast in Path of Exile 2 to stop the spread of corruption. Combine skills and gear to shape your own playstyle, then fight alone or in a party of up to six. A Vietnamese translation is not yet available in TG Launcher.",
+                string.Empty,
+                string.Empty)),
+        new(
             "phantom-blade-zero",
             "Phantom Blade Zero",
             new GamePresentation(

@@ -11,10 +11,14 @@ public sealed class LoadGameCatalogUseCase
 {
     private readonly IGameCatalogRepository catalogRepository;
     private readonly ILauncherSettingsRepository settingsRepository;
+    private readonly IRemotePackageRepository? remote;
+
     public LoadGameCatalogUseCase(
         IGameCatalogRepository catalogRepository,
-        ILauncherSettingsRepository settingsRepository)
+        ILauncherSettingsRepository settingsRepository,
+        IRemotePackageRepository? remote = null)
     {
+        this.remote = remote;
         this.catalogRepository = catalogRepository;
         this.settingsRepository = settingsRepository;
     }
@@ -42,6 +46,53 @@ public sealed class LoadGameCatalogUseCase
         }
 
         return new GameCatalogResult(items, catalog.Errors);
+    }
+
+    public async Task<GameCatalogResult?> CheckForUpdatesAsync(
+        GameCatalogResult local, CancellationToken cancellationToken = default)
+    {
+        if (remote is null)
+        {
+            return null;
+        }
+
+        try
+        {
+            var entries = await remote.LoadCatalogAsync(cancellationToken);
+            var items = local.Items.ToDictionary(item => item.AvailablePackage.Package.GameId, StringComparer.OrdinalIgnoreCase);
+            var settings = await settingsRepository.LoadAsync(cancellationToken);
+            var changed = false;
+            foreach (var entry in entries)
+            {
+                if (items.TryGetValue(entry.GameId, out var current)
+                    && Version.Parse(current.AvailablePackage.Package.PackageVersion) >= Version.Parse(entry.PackageVersion))
+                {
+                    continue;
+                }
+
+                AvailableGamePackage package;
+                try
+                {
+                    package = await remote.LoadManifestAsync(entry, cancellationToken);
+                }
+                catch (Exception) when (!cancellationToken.IsCancellationRequested)
+                {
+                    // One missing or invalid release asset should not hide other games.
+                    continue;
+                }
+                var installation = FindMostRecentInstallation(settings, entry.GameId);
+                items[entry.GameId] = new GameCatalogItem(package, installation?.InstallationId,
+                    installation?.GameRoot, Domain.Installation.InstallationStatus.NotInstalled);
+                changed = true;
+            }
+
+            return changed ? new GameCatalogResult(items.Values.ToArray(), local.Errors) : null;
+        }
+        catch (Exception) when (!cancellationToken.IsCancellationRequested)
+        {
+            // A timeout or invalid feed must leave the local library usable offline.
+            return null;
+        }
     }
 
     private static GameInstallationSetting? FindMostRecentInstallation(

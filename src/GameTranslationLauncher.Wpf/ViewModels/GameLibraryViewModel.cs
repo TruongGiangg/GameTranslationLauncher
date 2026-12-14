@@ -21,6 +21,7 @@ public sealed class GameLibraryViewModel : ObservableObject
     private readonly LauncherSettingsViewModel settings;
     private readonly UpdateViewModel update;
     private GameLibraryItemViewModel? selectedGame;
+    private int catalogGeneration;
     private bool isLoading;
     private bool isSettingsVisible;
     private bool isInfoVisible;
@@ -160,6 +161,7 @@ public sealed class GameLibraryViewModel : ObservableObject
 
     public async Task LoadAsync()
     {
+        var generation = ++catalogGeneration;
         IsLoading = true;
         try
         {
@@ -176,6 +178,7 @@ public sealed class GameLibraryViewModel : ObservableObject
             catalogLoadFailed = false;
             UpdateCatalogMessage();
             _ = RefreshInstalledStatusesAsync();
+            _ = RefreshPackagesAsync(result, generation);
         }
         catch (Exception)
         {
@@ -191,6 +194,60 @@ public sealed class GameLibraryViewModel : ObservableObject
         {
             IsLoading = false;
         }
+    }
+
+    private async Task RefreshPackagesAsync(GameCatalogResult local, int generation)
+    {
+        var result = await loadCatalogUseCase.CheckForUpdatesAsync(local);
+        if (result is null || generation != catalogGeneration)
+        {
+            return;
+        }
+
+        var changes = new List<GameCatalogItem>();
+        foreach (var item in result.Items.Where(item => item.AvailablePackage.Remote is not null))
+        {
+            try
+            {
+                changes.Add(item.GameRoot is null ? item : await checkGameStatusUseCase.ExecuteAsync(item));
+            }
+            catch (Exception)
+            {
+                // Keep the existing item when its installation cannot be checked.
+            }
+        }
+
+        if (changes.Count == 0 || generation != catalogGeneration
+            || operations.IsOperationInProgress || operations.IsConfirmationVisible)
+        {
+            return;
+        }
+
+        foreach (var item in changes)
+        {
+            var id = item.AvailablePackage.Package.GameId;
+            var game = new GameLibraryItemViewModel(item, artworkResolver.Resolve(id), presentationResolver.Resolve(id));
+            var previous = Games.FirstOrDefault(candidate => candidate.Id == id);
+            if (previous is null)
+            {
+                Games.Add(game);
+            }
+            else
+            {
+                var selected = previous == SelectedGame;
+                Games[Games.IndexOf(previous)] = game;
+                if (selected)
+                {
+                    SelectedGame = game;
+                }
+            }
+        }
+
+        SelectedGame ??= Games.FirstOrDefault();
+        catalogGameCount = Games.Count(game => game.HasTranslationPackage);
+        settings.SetAvailableGames(Games.Select(game => new ReportGameOption(game.Id, game.DisplayName)));
+        UpdateCatalogMessage();
+        Browse.Refresh();
     }
 
     public Task InitializeAsync() => settings.InitializeAsync();

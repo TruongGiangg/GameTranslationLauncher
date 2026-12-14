@@ -1,4 +1,5 @@
 using System.Windows.Input;
+using GameTranslationLauncher.Application.Catalog;
 using GameTranslationLauncher.Application.Installation;
 using GameTranslationLauncher.Application.Settings;
 using GameTranslationLauncher.Domain.Installation;
@@ -37,6 +38,7 @@ public sealed class GameOperationViewModel : ObservableObject
     private string operationStageLabel = string.Empty;
     private string operationGameName = string.Empty;
     private bool isOperationCompleted;
+    private readonly DownloadGamePackageUseCase downloadPackage;
 
     public GameOperationViewModel(
         SelectGameInstallationUseCase selectInstallationUseCase,
@@ -45,8 +47,10 @@ public sealed class GameOperationViewModel : ObservableObject
         UpdateTranslationUseCase updateTranslationUseCase,
         UninstallTranslationUseCase uninstallTranslationUseCase,
         IGameFolderPicker folderPicker,
-        WindowsGameShell gameShell)
+        WindowsGameShell gameShell,
+        DownloadGamePackageUseCase downloadPackage)
     {
+        this.downloadPackage = downloadPackage;
         this.selectInstallationUseCase = selectInstallationUseCase;
         this.prepareTranslationPlanUseCase = prepareTranslationPlanUseCase;
         this.installTranslationUseCase = installTranslationUseCase;
@@ -187,6 +191,7 @@ public sealed class GameOperationViewModel : ObservableObject
                 && game.CatalogItem is { InstallationId: not null, GameRoot: not null }
                 && (game.CatalogItem.Status is InstallationStatus.Installed
                     or InstallationStatus.UpdateAvailable
+                    or InstallationStatus.GameUpdated
                     or InstallationStatus.Damaged
                     or InstallationStatus.Conflict)
                 && !IsOperationInProgress;
@@ -340,10 +345,30 @@ public sealed class GameOperationViewModel : ObservableObject
         OperationProgress = 5;
         OperationGameName = game.DisplayName;
         OperationStageLabel = text.StageLabels[0];
-        ShowResult(false, text.PreparingPlan);
+        var downloading = catalogItem.AvailablePackage.Remote is not null;
         operationCancellation = new CancellationTokenSource();
         try
         {
+            if (downloading)
+            {
+                OperationProgress = 0;
+                OperationStageLabel = text.DownloadingPackage;
+                ShowResult(false, text.DownloadingPackage);
+                var progress = new Progress<int>(value =>
+                {
+                    if (IsOperationInProgress && downloading)
+                    {
+                        OperationProgress = value;
+                    }
+                });
+                await downloadPackage.ExecuteAsync(catalogItem.AvailablePackage, progress, operationCancellation.Token);
+                downloading = false;
+                OperationStageLabel = text.StageLabels[0];
+                OperationProgress = 5;
+            }
+
+            ShowResult(false, text.PreparingPlan);
+
             var package = catalogItem.AvailablePackage.Package;
             var acceptedPrerequisites = package.Prerequisites
                 .Where(prerequisite => prerequisite.RequiresExplicitConsent)
@@ -368,13 +393,18 @@ public sealed class GameOperationViewModel : ObservableObject
         {
             ShowResult(true, exception.Message);
         }
-        catch (OperationCanceledException)
+        catch (OperationCanceledException) when (operationCancellation.IsCancellationRequested)
         {
             ShowResult(false, text.CancelledBeforeFileOperation);
         }
+        catch (System.IO.InvalidDataException exception) when (downloading)
+        {
+            // Download checks throw InvalidDataException with a user-readable Vietnamese reason.
+            ShowResult(true, $"{text.DownloadFailed} {exception.Message}");
+        }
         catch (Exception)
         {
-            ShowResult(true, text.PlanPreparationFailed);
+            ShowResult(true, downloading ? text.DownloadFailed : text.PlanPreparationFailed);
         }
         finally
         {
@@ -393,8 +423,9 @@ public sealed class GameOperationViewModel : ObservableObject
             return;
         }
 
+        var forget = catalogItem.Status == InstallationStatus.GameUpdated;
         pendingOperation = new PendingOperation(
-            PendingOperationKind.Uninstall,
+            forget ? PendingOperationKind.ForgetReceipt : PendingOperationKind.Uninstall,
             game,
             new GameInstallationSetting(
                 game.Id,
@@ -402,9 +433,9 @@ public sealed class GameOperationViewModel : ObservableObject
                 catalogItem.GameRoot,
                 DateTimeOffset.UtcNow),
             null);
-        ConfirmationTitle = text.UninstallConfirmationTitle;
-        ConfirmationMessage = text.UninstallConfirmationMessage;
-        ConfirmationActionLabel = text.UninstallConfirmationAction;
+        ConfirmationTitle = forget ? text.ForgetReceiptTitle : text.UninstallConfirmationTitle;
+        ConfirmationMessage = forget ? text.ForgetReceiptMessage : text.UninstallConfirmationMessage;
+        ConfirmationActionLabel = forget ? text.ForgetReceiptAction : text.UninstallConfirmationAction;
         IsConfirmationVisible = true;
     }
 
@@ -433,9 +464,10 @@ public sealed class GameOperationViewModel : ObservableObject
                     operation.Request!, progress, operationCancellation.Token),
                 PendingOperationKind.Update => await updateTranslationUseCase.ExecuteAsync(
                     operation.Request!, progress, operationCancellation.Token),
-                PendingOperationKind.Uninstall => await uninstallTranslationUseCase.ExecuteAsync(
+                PendingOperationKind.Uninstall or PendingOperationKind.ForgetReceipt => await uninstallTranslationUseCase.ExecuteAsync(
                     operation.Game.Id,
                     operation.Installation.InstallationId,
+                    operation.Kind == PendingOperationKind.ForgetReceipt,
                     progress,
                     operationCancellation.Token),
                 _ => throw new ArgumentOutOfRangeException()
@@ -649,6 +681,7 @@ public sealed class GameOperationViewModel : ObservableObject
     {
         Install,
         Update,
+        ForgetReceipt,
         Uninstall
     }
 }

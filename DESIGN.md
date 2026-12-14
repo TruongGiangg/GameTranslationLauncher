@@ -400,6 +400,18 @@ Nếu lỗi trước bước 8, rollback các operation đã commit theo thứ t
 
 Staging và file rollback tạm được đặt cạnh destination để thao tác commit nằm cùng volume. Backup gốc bền vững vẫn đặt trong `%LOCALAPPDATA%`; executor xác minh hash backup trước khi dùng. Executor chịu trách nhiệm cả thay đổi file và commit receipt để không có trạng thái "file mới nhưng receipt cũ". Tên file tạm chứa operation ID, không dùng glob để cleanup.
 
+### Package ghi vào container Content.ggpk
+
+Path of Exile 2 giữ chữ bên trong `Content.ggpk` (khoảng 150 GB), không chép đè được như file thường. Contract không đổi: destination dạng `Content.ggpk/<đường dẫn trong ggpk>` (segment đầu kết thúc bằng `.ggpk`), `originalSha256` là hash bản gốc của đúng bản game đã dùng để dịch.
+
+- `GgpkAwareInstalledFileStateReader` hash file bên trong container qua `tools/ggpk/poe2-ggpk-cli.exe` (cài kèm Launcher), cache theo kích thước + thời điểm ghi của container; destination thường vẫn dùng reader file system.
+- `GgpkInstallPlanExecutor`/`GgpkUninstallPlanExecutor` bọc executor file system: plan không có destination ggpk thì chuyển nguyên cho executor cũ. Plan ggpk không được trộn file thường, chỉ một container, không `Create`/`DeleteOwned` (tool chỉ thay file đã có).
+- Cài: kiểm tra process game → trích bản gốc ra backup trong `%LOCALAPPDATA%` và so hash → gom payload đã xác minh vào thư mục tạm → tool ghi một lần → hash lại trong container → ghi receipt.
+- Game cập nhật làm file gốc đổi hash: classifier trả `Conflict`, không ghi gì. Game cập nhật đè mất bản Việt hóa: status `Damaged`.
+- Rollback: ggpk không có journal; lỗi sau khi bắt đầu ghi thì ghi lại mọi bản gốc đã backup và xóa receipt cũ (trạng thái cuối "chưa cài"). Rollback cũng lỗi → `RollbackFailed`, hướng dẫn chạy Check files của game.
+- Gỡ: ghi lại backup vào container, xác minh, rồi mới xóa receipt và backup.
+- Chỉ bản standalone (`Content.ggpk`); bản Steam/Epic dùng `Bundles2` rời chưa được hỗ trợ.
+
 ## 10. Luồng cập nhật
 
 1. Yêu cầu receipt hiện tại hợp lệ hoặc xử lý conflict rõ ràng.
@@ -462,6 +474,17 @@ Application trả lỗi có cấu trúc thay vì bắt ViewModel phân tích mes
 - `Unexpected`: lỗi không dự kiến, có operation ID để tra log.
 
 Các mã trên được trả qua `InstallationOperationResult`; `InstallationOperationException` chỉ chuyển lỗi có cấu trúc giữa Application và Infrastructure, không tạo hierarchy exception theo từng lỗi.
+
+### Catalog bản dịch từ GitHub Releases
+
+Sau khi hiển thị catalog local, Application kiểm tra tag `packages` cùng repo với self-update.
+Chỉ lấy manifest có phiên bản cao hơn hoặc game mới. Lỗi mạng giữ nguyên dữ liệu local.
+Khi cài/cập nhật, Infrastructure kiểm tra kích thước và SHA-256 ZIP, giải nén trong
+thư mục tạm riêng, kiểm tra manifest và từng file trước khi đổi tên sang
+`packages/<gameId>/<packageVersion>` trong storage. Bản cao nhất giữa cache và
+bundle thắng, cùng phiên bản ưu tiên bundle. Không chạy nội dung ZIP.
+HTTPS và quyền phát hành của repo là gốc tin cậy. SHA-256 kiểm tra toàn vẹn,
+chưa có chữ ký độc lập. Xem [hướng dẫn phát hành](docs/remote-packages.md).
 
 ## 15. Quy tắc thay đổi thiết kế
 

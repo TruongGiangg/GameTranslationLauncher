@@ -18,4 +18,16 @@ public sealed record GamePackageFile(
     public bool IsOriginalFile(string? sha256) =>
         sha256 is not null
         && OriginalSha256?.Contains(sha256, StringComparer.OrdinalIgnoreCase) == true;
+
+    public bool HasUnknownGameHash(string? sha256) =>
+        OriginalSha256 is { Count: > 0 }
+        && !string.IsNullOrEmpty(sha256)
+        && !IsOriginalFile(sha256)
+        && !string.Equals(Sha256, sha256, StringComparison.OrdinalIgnoreCase);
+
+    public bool IsGgpkDestination()
+    {
+        var slash = Destination.IndexOf('/');
+        return slash > 0 && Destination[..slash].EndsWith(".ggpk", StringComparison.OrdinalIgnoreCase);
+    }
 }

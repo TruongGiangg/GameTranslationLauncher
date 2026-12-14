@@ -14,7 +14,7 @@ File này là nguồn chính cho trình tự thực hiện công việc, lộ tr
 | Catalog và kiểm tra trạng thái | Hoàn thành | Catalog local tải nhanh chỉ đọc manifest/settings; trạng thái receipt/file/hash được kiểm tra theo yêu cầu cho từng game |
 | Install/update/uninstall engine | Hoàn thành | Install plan, preflight, transaction, rollback và uninstall theo receipt đã có test |
 | Giao diện WPF/MVVM | Đang thực hiện | Shell, catalog, thao tác file, modal Settings, preference giao diện, report mailto, liên kết dự án, tab game chưa Việt hóa và modal giải thích trạng thái xung đột file đã được nối qua use case/dịch vụ UI; artwork được quản lý theo `images/<game-id>/`; còn thiếu test ViewModel và kiểm thử thao tác file thật |
-| Update online | Chưa lên lịch | Ngoài phạm vi MVP local |
+| Update online | Đang kiểm thử | [Catalog bản dịch](docs/remote-packages.md) qua GitHub Releases |
 
 Quy ước trạng thái: `Chưa bắt đầu` → `Đang thực hiện` → `Bị chặn` hoặc `Hoàn thành`. Chỉ đánh dấu `Hoàn thành` khi đáp ứng tiêu chí và có bằng chứng kiểm thử tương ứng.
 

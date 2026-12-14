@@ -13,6 +13,7 @@ public sealed record LauncherApplicationText(
     string StatusUpdateAvailable,
     string StatusNotInstalled,
     string StatusDamaged,
+    string StatusGameUpdated,
     string StatusConflict,
     string StatusTranslationUnavailable,
     string StatusFolderNotSelected,

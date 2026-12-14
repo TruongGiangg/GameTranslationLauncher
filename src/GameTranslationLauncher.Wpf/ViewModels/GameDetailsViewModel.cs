@@ -37,7 +37,7 @@ public sealed class GameDetailsViewModel : ObservableObject
         InstallationStatus.Installed => "✓",
         InstallationStatus.UpdateAvailable => "↻",
         InstallationStatus.NotInstalled => "↓",
-        InstallationStatus.Damaged => "!",
+        InstallationStatus.Damaged or InstallationStatus.GameUpdated => "!",
         InstallationStatus.Conflict => "!",
         _ => game?.HasTranslationPackage == false ? "⌛" : HasGameRoot ? "?" : "⌂"
     };
@@ -48,6 +48,7 @@ public sealed class GameDetailsViewModel : ObservableObject
         InstallationStatus.UpdateAvailable => text.StatusUpdateAvailable,
         InstallationStatus.NotInstalled => text.StatusNotInstalled,
         InstallationStatus.Damaged => text.StatusDamaged,
+        InstallationStatus.GameUpdated => text.StatusGameUpdated,
         InstallationStatus.Conflict => text.StatusConflict,
         _ => game?.HasTranslationPackage == false ? text.StatusTranslationUnavailable : HasGameRoot ? text.StatusNotChecked : text.StatusFolderNotSelected
     };
@@ -89,7 +90,7 @@ public sealed class GameDetailsViewModel : ObservableObject
         InstallationStatus.Installed => text.PrimaryLaunchGame,
         InstallationStatus.UpdateAvailable => text.PrimaryUpdate,
         InstallationStatus.NotInstalled => text.PrimaryInstallTranslation,
-        InstallationStatus.Damaged => text.PrimaryVerifyAgain,
+        InstallationStatus.Damaged or InstallationStatus.GameUpdated => text.PrimaryVerifyAgain,
         InstallationStatus.Conflict => text.PrimaryViewDetails,
         _ => HasGameRoot ? text.PrimaryCheckGameStatus : text.PrimaryChooseGameFolder
     };
@@ -98,7 +99,7 @@ public sealed class GameDetailsViewModel : ObservableObject
     {
         InstallationStatus.Installed => text.SecondaryCheckUpdates,
         InstallationStatus.UpdateAvailable => text.PrimaryLaunchGame,
-        InstallationStatus.NotInstalled => text.SecondaryOpenGameFolder,
+        InstallationStatus.NotInstalled => HasGameRoot ? text.SecondaryOpenGameFolder : string.Empty,
         InstallationStatus.Damaged => text.SecondaryUninstallTranslation,
         InstallationStatus.Conflict => text.SecondaryOpenFolder,
         _ => HasGameRoot ? text.SecondaryOpenGameFolder : string.Empty

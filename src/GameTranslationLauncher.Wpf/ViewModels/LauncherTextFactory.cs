@@ -103,7 +103,7 @@ public static class LauncherTextFactory
     private static LauncherApplicationText CreateVietnameseApplicationText() => new(
         "vi", "THƯ VIỆN GAME", "Chưa tìm thấy package bản Việt hóa trong catalog local.",
         "Thêm package hợp lệ vào thư mục games để bắt đầu quản lý bản Việt hóa.",
-        "Bản việt hóa: {0}", "ĐÃ CÀI", "CÓ CẬP NHẬT", "CHƯA CÀI", "CẦN KIỂM TRA", "XUNG ĐỘT FILE", "CHƯA CÓ BẢN DỊCH", "CHƯA CHỌN THƯ MỤC", "CHƯA KIỂM TRA",
+        "Bản việt hóa: {0}", "ĐÃ CÀI", "CÓ CẬP NHẬT", "CHƯA CÀI", "CẦN KIỂM TRA", "Game đã cập nhật, chờ bản Việt hóa mới", "XUNG ĐỘT FILE", "CHƯA CÓ BẢN DỊCH", "CHƯA CHỌN THƯ MỤC", "CHƯA KIỂM TRA",
         "Tiếng Việt", "ĐÃ VIỆT HÓA", "CHƯA VIỆT HÓA", "{0} FILE TRONG GÓI", "CHƠI GAME", "CẬP NHẬT", "CÀI BẢN DỊCH", "KIỂM TRA LẠI", "XEM CHI TIẾT", "CHỌN THƯ MỤC GAME", "KIỂM TRA TRẠNG THÁI",
         "KIỂM TRA CẬP NHẬT", "MỞ THƯ MỤC GAME", "GỠ BẢN DỊCH", "MỞ THƯ MỤC", "ĐỔI THƯ MỤC GAME", "Hỗ trợ: ", "Ngôn ngữ: ", "Xác minh: ",
         "TRẠNG THÁI", "DUNG LƯỢNG", "PACKAGE", "GỠ BẢN VIỆT HÓA", "Đang tải catalog local…", "Chưa có package hợp lệ trong catalog local.", "Không thể tải catalog local. Hãy kiểm tra lại package và thử tải lại.",
@@ -119,7 +119,7 @@ public static class LauncherTextFactory
     private static LauncherApplicationText CreateEnglishApplicationText() => new(
         "en", "GAME LIBRARY", "No translation package was found in the local catalog.",
         "Add a valid package to the games folder to manage its translation.",
-        "Translation: {0}", "INSTALLED", "UPDATE AVAILABLE", "NOT INSTALLED", "NEEDS CHECKING", "FILE CONFLICT", "TRANSLATION NOT AVAILABLE", "NO FOLDER SELECTED", "NOT CHECKED",
+        "Translation: {0}", "INSTALLED", "UPDATE AVAILABLE", "NOT INSTALLED", "NEEDS CHECKING", "Game updated, waiting for a new translation", "FILE CONFLICT", "TRANSLATION NOT AVAILABLE", "NO FOLDER SELECTED", "NOT CHECKED",
         "Vietnamese", "TRANSLATED", "NOT TRANSLATED", "{0} FILES IN PACKAGE", "PLAY GAME", "UPDATE", "INSTALL TRANSLATION", "VERIFY AGAIN", "VIEW DETAILS", "CHOOSE GAME FOLDER", "CHECK STATUS",
         "CHECK FOR UPDATES", "OPEN GAME FOLDER", "UNINSTALL TRANSLATION", "OPEN FOLDER", "CHANGE GAME FOLDER", "Support: ", "Language: ", "Verified: ",
         "STATUS", "SIZE", "PACKAGE", "UNINSTALL TRANSLATION", "Loading local catalog…", "No valid package was found in the local catalog.", "Unable to load the local catalog. Check the packages and try again.",
@@ -134,7 +134,9 @@ public static class LauncherTextFactory
 
     private static LauncherOperationText CreateVietnameseOperationText() => new(
         "Đã kiểm tra trạng thái game.", "Đã kiểm tra bản dịch và trạng thái file.", "Không thể kiểm tra trạng thái game.", "Chưa thay đổi thư mục game.", "Đã xác nhận và lưu thư mục game.",
-        "Không thể xác nhận thư mục game đã chọn.", "Đang kiểm tra package và lập kế hoạch an toàn.", "Đã hủy trước khi thao tác file.", "Không thể lập kế hoạch cài đặt an toàn.",
+        "Không thể xác nhận thư mục game đã chọn.", "Đang tải bản Việt hóa", "Không thể tải hoặc xác minh bản Việt hóa.",
+        "Đang kiểm tra package và lập kế hoạch an toàn.", "Đã hủy trước khi thao tác file.", "Không thể lập kế hoạch cài đặt an toàn.",
+        "Xóa thông tin cài đặt?", "Game đã cập nhật. Launcher chỉ xóa thông tin cài đặt, giữ nguyên file game và bản sao lưu.", "XÓA THÔNG TIN",
         "Gỡ bản Việt hóa?", "Launcher chỉ gỡ các file có trong receipt và khôi phục backup gốc nếu có. File đã bị chỉnh sửa ngoài Launcher sẽ không bị xóa âm thầm.",
         "GỠ BẢN DỊCH", "Đang chuẩn bị thao tác file.", "Không thể hoàn tất thao tác. Kiểm tra log Launcher để biết thêm chi tiết.",
         "Cần chọn thư mục game trước khi cài bản Việt hóa.", "Cài bản Việt hóa?", "Cập nhật bản Việt hóa?",
@@ -153,7 +155,9 @@ public static class LauncherTextFactory
 
     private static LauncherOperationText CreateEnglishOperationText() => new(
         "Game status was checked.", "Translation and file status were checked.", "Unable to check the game status.", "The game folder was not changed.", "The game folder was verified and saved.",
-        "The selected game folder could not be verified.", "Checking the package and preparing a safe plan.", "Cancelled before changing any files.", "Unable to prepare a safe installation plan.",
+        "The selected game folder could not be verified.", "Downloading translation", "Unable to download or verify the translation.",
+        "Checking the package and preparing a safe plan.", "Cancelled before changing any files.", "Unable to prepare a safe installation plan.",
+        "Forget installation?", "The game has updated. Only the installation record will be removed. Game files and backups will stay unchanged.", "FORGET INSTALLATION",
         "Uninstall translation?", "Launcher only removes files in its receipt and restores original backups where available. Files changed outside Launcher are never removed silently.",
         "UNINSTALL", "Preparing the file operation.", "The operation could not be completed. Check the Launcher log for details.",
         "Choose a game folder before installing the translation.", "Install translation?", "Update translation?",

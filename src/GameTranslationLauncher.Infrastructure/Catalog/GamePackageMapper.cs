@@ -36,10 +36,13 @@ internal static class GamePackageMapper
             .ToArray();
 
         var detection = new GameInstallDetection(
-            document.InstallDetection.RequiredPaths
-                .Select(marker => new GameDetectionMarker(marker.Path, MapMarkerKind(marker.Kind)))
-                .ToArray(),
-            document.InstallDetection.BlockedProcessNames.ToArray());
+            MapMarkers(document.InstallDetection.RequiredPaths),
+            document.InstallDetection.BlockedProcessNames.ToArray())
+        {
+            AlternativeRequiredPaths = (document.InstallDetection.AlternativeRequiredPaths ?? [])
+                .Select(MapMarkers)
+                .ToArray()
+        };
 
         return new GamePackage(
             document.SchemaVersion,
@@ -65,6 +68,9 @@ internal static class GamePackageMapper
             _ => throw new InvalidOperationException($"Payload role '{role}' chưa được kiểm tra.")
         };
     }
+
+    private static GameDetectionMarker[] MapMarkers(List<DetectionMarkerDocument> markers) =>
+        markers.Select(marker => new GameDetectionMarker(marker.Path, MapMarkerKind(marker.Kind))).ToArray();
 
     private static GameDetectionMarkerKind MapMarkerKind(string kind)
     {

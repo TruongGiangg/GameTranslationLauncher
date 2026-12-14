@@ -22,9 +22,17 @@ public sealed class UninstallTranslationUseCase
         this.logger = logger;
     }
 
+    public Task<InstallationOperationResult> ExecuteAsync(
+        string gameId,
+        Guid installationId,
+        IProgress<InstallationProgress>? progress = null,
+        CancellationToken cancellationToken = default) =>
+        ExecuteAsync(gameId, installationId, false, progress, cancellationToken);
+
     public async Task<InstallationOperationResult> ExecuteAsync(
         string gameId,
         Guid installationId,
+        bool forgetReceiptOnly,
         IProgress<InstallationProgress>? progress = null,
         CancellationToken cancellationToken = default)
     {
@@ -58,6 +66,14 @@ public sealed class UninstallTranslationUseCase
                 return InstallationOperationResult.Success(
                     operationId,
                     "Không có bản cài do Launcher quản lý.");
+            }
+
+            if (forgetReceiptOnly)
+            {
+                await receiptRepository.DeleteAsync(gameId, installationId, cancellationToken);
+                const string message = "Đã xóa thông tin cài đặt. File game và bản sao lưu được giữ nguyên.";
+                await WriteLogAsync(operationId, gameId, installationId, InstallationProgressStage.Completed, message);
+                return InstallationOperationResult.Success(operationId, message);
             }
 
             var plan = await buildPlanUseCase.ExecuteAsync(operationId, receipt, cancellationToken);
