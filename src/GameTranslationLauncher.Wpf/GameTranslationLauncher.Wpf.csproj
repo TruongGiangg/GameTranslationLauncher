@@ -16,8 +16,8 @@
     <Resource Include="..\..\..\images\logo\tg-dragon-satin-icon.png" Link="Resources\tg-dragon-satin-icon.png" />
     <Resource Include="..\..\..\images\logo\tg-dragon-satin.ico" Link="Resources\tg-dragon-satin.ico" />
     <Content Include="..\..\..\images\logo\tg-dragon-intro.mp4" Link="Resources\Media\tg-dragon-intro.mp4" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="..\..\..\tools\poe2-ggpk-cli\publish\poe2-ggpk-cli.exe" Link="tools\ggpk\poe2-ggpk-cli.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="..\..\..\tools\poe2-ggpk-cli\publish\oo2core.dll" Link="tools\ggpk\oo2core.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\..\tools\poe2-ggpk-cli\publish\poe2-ggpk-cli.exe" Link="tools\ggpk\poe2-ggpk-cli.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="..\..\..\tools\poe2-ggpk-cli\publish\oo2core.dll" Link="tools\ggpk\oo2core.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
     <Resource Include="..\..\..\images\tiny-eden\tiny-eden-hero-logo.jpg" Link="Resources\Artwork\tiny-eden\tiny-eden-hero-logo.jpg" />
     <Resource Include="..\..\..\images\tiny-eden\tiny-eden-hero-v2.png" Link="Resources\Artwork\tiny-eden\tiny-eden-hero-v2.png" />
     <Resource Include="..\..\..\images\no-rest-for-the-wicked\no-rest-for-the-wicked-hero.jpg" Link="Resources\Artwork\no-rest-for-the-wicked\no-rest-for-the-wicked-hero.jpg" />
@@ -86,7 +86,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <Version>1.2.1</Version>
+    <Version>1.2.2</Version>
     <AssemblyVersion>$(Version)</AssemblyVersion>
     <FileVersion>$(Version)</FileVersion>
   </PropertyGroup>
