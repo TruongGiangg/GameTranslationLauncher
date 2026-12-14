@@ -18,7 +18,8 @@ public sealed class GitHubPackageRepository(
 
     public async Task<IReadOnlyList<RemotePackageEntry>> LoadCatalogAsync(CancellationToken cancellationToken)
     {
-        var bytes = await client.GetByteArrayAsync(release + "catalog.json", cancellationToken).ConfigureAwait(false);
+        // catalog-v2: packages that write the English slot need the 1.2.4+ ggpk tool; launchers <= 1.2.3 keep reading catalog.json.
+        var bytes = await client.GetByteArrayAsync(release + "catalog-v2.json", cancellationToken).ConfigureAwait(false);
         var entries = JsonSerializer.Deserialize<RemotePackageEntry[]>(bytes, Options)
             ?? throw new InvalidDataException("Danh mục gói trống.");
         var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

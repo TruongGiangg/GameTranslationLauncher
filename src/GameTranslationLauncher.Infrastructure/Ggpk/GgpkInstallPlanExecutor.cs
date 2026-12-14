@@ -1,4 +1,4 @@
-using GameTranslationLauncher.Application.Installation;
+﻿using GameTranslationLauncher.Application.Installation;
 using GameTranslationLauncher.Domain.Installation;
 using GameTranslationLauncher.Infrastructure.FileSystem;
 using GameTranslationLauncher.Infrastructure.Persistence;
@@ -68,7 +68,7 @@ public sealed class GgpkInstallPlanExecutor : IInstallPlanExecutor
 
             Report(progress, InstallationProgressStage.Installing, $"Đang ghi {batch.Count} file vào Content.ggpk.");
             patchStarted = true;
-            await batch.PatchAndVerifyAsync();
+            await batch.PatchAndVerifyAsync(done => ReportFiles(progress, InstallationProgressStage.Installing, done, batch.Count));
 
             var receipt = InstallationReceiptFactory.Create(plan, [], launcherVersion);
             await receiptRepository.SaveAsync(receipt, CancellationToken.None);
@@ -249,6 +249,11 @@ public sealed class GgpkInstallPlanExecutor : IInstallPlanExecutor
 
     private static void Report(IProgress<InstallationProgress>? progress, InstallationProgressStage stage, string message) =>
         progress?.Report(new InstallationProgress(stage, 0, 1, message));
+
+    internal static void ReportFiles(IProgress<InstallationProgress>? progress, InstallationProgressStage stage, int done, int total) =>
+        progress?.Report(done < total
+            ? new InstallationProgress(stage, done, total, $"Đang ghi {done}/{total} file vào Content.ggpk.")
+            : new InstallationProgress(InstallationProgressStage.Verifying, total, total, "Đang xác minh file trong Content.ggpk."));
 
     private static void TryDeleteDirectory(string directory)
     {

@@ -176,7 +176,7 @@ public sealed class RemotePackageTests
         {
             var bytes = request.RequestUri!.AbsoluteUri switch
             {
-                Release + "catalog.json" => JsonSerializer.SerializeToUtf8Bytes(entries, JsonSerializerOptions.Web),
+                Release + "catalog-v2.json" => JsonSerializer.SerializeToUtf8Bytes(entries, JsonSerializerOptions.Web),
                 Stem + ".json" => Manifest,
                 Stem + ".zip" => zip,
                 _ => throw new HttpRequestException()

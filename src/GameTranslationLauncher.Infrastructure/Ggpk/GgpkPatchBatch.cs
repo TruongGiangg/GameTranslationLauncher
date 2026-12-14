@@ -1,4 +1,4 @@
-using GameTranslationLauncher.Application.Installation;
+﻿using GameTranslationLauncher.Application.Installation;
 using GameTranslationLauncher.Infrastructure.FileSystem;
 
 namespace GameTranslationLauncher.Infrastructure.Ggpk;
@@ -46,14 +46,16 @@ internal sealed class GgpkPatchBatch : IDisposable
         expected[innerPath] = (sizeBytes, sha256);
     }
 
-    public async Task PatchAndVerifyAsync()
+    /// <param name="onProgress">Nhận số file đã ghi; gọi thêm một lần với <see cref="Count"/> trước bước xác minh.</param>
+    public async Task PatchAndVerifyAsync(Action<int>? onProgress = null)
     {
         if (expected.Count == 0)
         {
             return;
         }
 
-        await tool.PatchAsync(ContainerFile, stagingDirectory);
+        var patched = 0;
+        await tool.PatchAsync(ContainerFile, stagingDirectory, () => onProgress?.Invoke(++patched));
         var prefixes = expected.Keys
             .Select(inner => new GgpkContainerPath(ContainerFile, inner).HashPrefix)
             .Distinct(StringComparer.OrdinalIgnoreCase)

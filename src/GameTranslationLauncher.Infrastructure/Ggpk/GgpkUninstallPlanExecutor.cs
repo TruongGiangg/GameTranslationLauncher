@@ -1,4 +1,4 @@
-using GameTranslationLauncher.Application.Installation;
+﻿using GameTranslationLauncher.Application.Installation;
 using GameTranslationLauncher.Infrastructure.FileSystem;
 using GameTranslationLauncher.Infrastructure.Persistence;
 
@@ -80,7 +80,7 @@ public sealed class GgpkUninstallPlanExecutor : IUninstallPlanExecutor
             InstallationProgressStage.Uninstalling, 0, 1, $"Đang ghi lại {batch.Count} file gốc vào Content.ggpk."));
         try
         {
-            await batch.PatchAndVerifyAsync();
+            await batch.PatchAndVerifyAsync(done => GgpkInstallPlanExecutor.ReportFiles(progress, InstallationProgressStage.Uninstalling, done, batch.Count));
         }
         catch (Exception exception) when (exception is not InstallationOperationException)
         {

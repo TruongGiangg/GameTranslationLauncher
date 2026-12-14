@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using GameTranslationLauncher.Application.Installation;
 
 namespace GameTranslationLauncher.Infrastructure.Ggpk;
@@ -46,11 +46,16 @@ public sealed class GgpkPatcherTool
     /// <summary>
     /// Ghi mọi file trong <paramref name="sourceDirectory"/> (đường dẫn tương đối = đường dẫn trong ggpk).
     /// </summary>
-    public Task PatchAsync(string ggpkPath, string sourceDirectory) =>
+    /// <param name="onFilePatched">Gọi mỗi khi tool báo đã ghi xong một file (dòng "patched ...").</param>
+    public Task PatchAsync(string ggpkPath, string sourceDirectory, Action? onFilePatched = null) =>
         // NOTE(ggpk-no-cancel): không hủy giữa lúc tool đang ghi; dừng giữa chừng có thể để index dở dang.
-        RunAsync([ggpkPath, "patch", sourceDirectory], CancellationToken.None);
+        RunAsync([ggpkPath, "patch", sourceDirectory], CancellationToken.None,
+            line => { if (line.StartsWith("patched ", StringComparison.Ordinal)) onFilePatched?.Invoke(); });
 
-    private async Task<string> RunAsync(IReadOnlyList<string> arguments, CancellationToken cancellationToken)
+    private async Task<string> RunAsync(
+        IReadOnlyList<string> arguments,
+        CancellationToken cancellationToken,
+        Action<string>? onOutputLine = null)
     {
         if (!File.Exists(executablePath))
         {
@@ -73,7 +78,7 @@ public sealed class GgpkPatcherTool
 
         using var process = Process.Start(startInfo)
             ?? throw new IOException("Không khởi động được công cụ ggpk.");
-        var stdout = process.StandardOutput.ReadToEndAsync(CancellationToken.None);
+        var stdout = ReadLinesAsync(process.StandardOutput, onOutputLine);
         var stderr = process.StandardError.ReadToEndAsync(CancellationToken.None);
         try
         {
@@ -102,5 +107,17 @@ public sealed class GgpkPatcherTool
         }
 
         return output;
+    }
+
+    private static async Task<string> ReadLinesAsync(StreamReader reader, Action<string>? onLine)
+    {
+        var output = new System.Text.StringBuilder();
+        while (await reader.ReadLineAsync() is { } line)
+        {
+            output.Append(line).Append('\n');
+            onLine?.Invoke(line);
+        }
+
+        return output.ToString();
     }
 }

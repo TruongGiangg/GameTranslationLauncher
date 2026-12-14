@@ -2,7 +2,9 @@
 
 Dùng release công khai có tag cố định `packages` trong cùng repo với bản cập nhật Launcher.
 Đặt release này là **pre-release**, không đánh dấu Latest để không che bản setup trong `releases/latest`.
-Launcher tải `https://github.com/TruongGiangg/GameTranslationLauncher/releases/download/packages/catalog.json`.
+Launcher 1.2.4+ tải `https://github.com/TruongGiangg/GameTranslationLauncher/releases/download/packages/catalog-v2.json`.
+Launcher 1.2.0–1.2.3 đọc `catalog.json`; file này được giữ nguyên ở PoE2 1.0.1 (chỗ tiếng Thái) vì công cụ ggpk cũ
+chỉ ghi được `data/balance/thai/`. Không tải gói ghi chỗ tiếng Anh lên `catalog.json`.
 
 1. Tạo lại từng thư mục `games/<slug>/dist/launcher` bằng pipeline tương ứng.
    Chỉ giữ file phát hành trong thư mục này. Tăng `packageVersion` dạng `major.minor.patch` khi thay đổi nội dung.
@@ -29,7 +31,8 @@ gh release upload packages dist/remote/tiny-eden-1.0.0.json dist/remote/tiny-ede
    Chỉ sau khi đủ tất cả asset, tải catalog lên cuối cùng:
 
 ```powershell
-gh release upload packages dist/remote/catalog.json --repo $repo --clobber
+cp dist/remote/catalog.json dist/remote/catalog-v2.json
+gh release upload packages dist/remote/catalog-v2.json --repo $repo --clobber
 ```
 
 Mở lại Launcher để kiểm tra game mới và cập nhật. Khi mất mạng, Launcher dùng gói đi kèm
