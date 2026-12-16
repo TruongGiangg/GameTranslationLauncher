@@ -43,6 +43,7 @@ internal static class GamePackageMapper
                 .Select(MapMarkers)
                 .ToArray()
         };
+        detection = WithPathOfExile2EpicBuild(document.GameId, detection);
 
         return new GamePackage(
             document.SchemaVersion,
@@ -57,6 +58,29 @@ internal static class GamePackageMapper
             detection,
             payloadFiles,
             prerequisites);
+    }
+
+    // shortcut: PoE2 packages <= 1.1.1 declare no Epic build; remove once the package ships its own Epic marker set.
+    private static GameInstallDetection WithPathOfExile2EpicBuild(string gameId, GameInstallDetection detection)
+    {
+        const string epicExe = "PathOfExileEGS.exe";
+        if (gameId != "path-of-exile-2"
+            || detection.MarkerSets.Any(set => set.Any(marker => marker.Path == epicExe)))
+        {
+            return detection;
+        }
+
+        GameDetectionMarker[] epicSet =
+        [
+            new(epicExe, GameDetectionMarkerKind.File),
+            new("Bundles2/_.index.bin", GameDetectionMarkerKind.File)
+        ];
+        return new GameInstallDetection(
+            detection.RequiredPaths,
+            [.. detection.BlockedProcessNames, "PathOfExileEGS", "PathOfExile_x64EGS"])
+        {
+            AlternativeRequiredPaths = [.. detection.AlternativeRequiredPaths, epicSet]
+        };
     }
 
     private static PackageFileRole MapRole(string role)
